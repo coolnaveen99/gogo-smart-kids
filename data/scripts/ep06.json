@@ -5,7 +5,7 @@
   "youtube_title": "ABC and Letter Sounds | GoGo Smart Kids | Ages 2-10",
   "short_title": "ABC and letter sounds | Ages 2-10",
   "board": "A B C — a, b, c",
-  "teaser": "Next time, bigger kids go on a magnet treasure hunt.",
+  "teaser": "Next time: a magnet treasure hunt.",
   "safety": "We say letters with our voices. We do not put letter cards or blocks in our mouth. Sit with a grown-up if you like.",
   "description": "Gobika, Gokul Raam and Ms. Leela teach A, B, C and simple letter sounds, with repetition, a sing-song recap and 'Can you say it?' For kids, ages 2-10.",
   "lines": [
@@ -383,7 +383,7 @@
     },
     {
       "who": "leela",
-      "text": "Sing the letter sounds on the full video. For kids, ages 2 to 10.",
+      "text": "Sing the letter sounds on the full video.",
       "scene": "quiz"
     },
     {

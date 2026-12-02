@@ -5,7 +5,7 @@
   "youtube_title": "Numbers 1 to 10 | GoGo Smart Kids | Ages 2-10",
   "short_title": "Count 1 to 10 with us! | Ages 2-10",
   "board": "1 2 3 4 5 6 7 8 9 10",
-  "teaser": "Next time, bigger kids grow a bean in a jar.",
+  "teaser": "Next time: we grow a bean in a jar.",
   "safety": "We count with our voices and our fingers. We do not put small counters in our mouth. Sit with a grown-up if you like.",
   "description": "Gobika, Gokul Raam and Ms. Leela count from 1 to 10 with slow, simple words, finger counting, a sing-song recap and 'Can you say it?' For kids, ages 2-10.",
   "lines": [
@@ -433,7 +433,7 @@
     },
     {
       "who": "leela",
-      "text": "Count slowly with us on the full video. For kids, ages 2 to 10.",
+      "text": "Count slowly with us on the full video.",
       "scene": "quiz"
     },
     {

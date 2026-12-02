@@ -165,7 +165,7 @@ def title_card(ep: dict) -> Image.Image:
     for line in lines[:3]:
         d.text((380, y), line, font=tf, fill=NAVY)
         y += 86 if is_little(ep) else 80
-    sub = "GoGo Smart Kids  ·  for Kids  ·  Ages 2-10"
+    sub = "GoGo Smart Kids  ·  a study-help story"
     d.text((380, y + 8), sub, font=font(True, c["sub"]), fill=c["teal"])
     _paste(im, cutout("gobika"), (420, 430), 620)
     _paste(im, cutout("gokul"), (900, 460), 590)
@@ -305,7 +305,7 @@ def short_frame(ep: dict, scene: str, who: str, caption: str) -> Image.Image:
     c = pal(ep)
     d.rectangle((0, 0, SW, 160), fill=c["teal"] + (255,))
     # Keep main text out of Shorts overlays (top 15% = 288px, bottom 25% = 1440px).
-    d.text((40, 310), "GoGo Smart Kids  ·  Ages 2-10", font=font(True, 36), fill=c["teal"])
+    d.text((40, 310), "GoGo Smart Kids", font=font(True, 36), fill=c["teal"])
     title = ep.get("short_title") or ep.get("title") or ""
     y = 360
     tf = font(True, 50 if is_little(ep) else 44)

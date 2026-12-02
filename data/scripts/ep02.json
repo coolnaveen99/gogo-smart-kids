@@ -5,7 +5,7 @@
   "youtube_title": "Let's Learn Colours! | GoGo Smart Kids | Ages 2-10",
   "short_title": "Let's Learn Colours! | Ages 2-10",
   "board": "Red, blue, yellow, green",
-  "teaser": "Next time, bigger kids: rain in a bag. Then we count to ten!",
+  "teaser": "Next time: rain in a bag. Then we count to ten!",
   "safety": "We look with our eyes. We do not put paint or small things in our mouth. Sit with a grown-up if you like.",
   "description": "Gobika, Gokul Raam and Ms. Leela teach colours with simple words, a sing-song recap and 'Can you say it?' For kids, ages 2-10. Little learners: ages 2-5.",
   "lines": [
@@ -21,7 +21,7 @@
     },
     {
       "who": "leela",
-      "text": "Yes, little friends. Colours are all around us. Can you say colours?",
+      "text": "Yes. Colours are all around us. Can you say colours?",
       "scene": "hook"
     },
     {
@@ -452,7 +452,7 @@
     },
     {
       "who": "gobika",
-      "text": "Full colour song, slowly, on our channel. For kids, ages 2 to 10.",
+      "text": "Full colour song, slowly, on our channel.",
       "scene": "quiz"
     },
     {
