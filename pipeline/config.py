@@ -15,7 +15,7 @@ CHANNEL_ID = "UCPuF9N6npxcGVcYZUfb4e4w"
 CHANNEL_TITLE = "GoGo Smart Kids"
 CHANNEL_HANDLE = "@gogosmartkids"
 CATEGORY_EDUCATION = "27"
-PRIVACY_STATUS = "private"
+PRIVACY_STATUS = "public"
 DEFAULT_LANG = "en"
 DEFAULT_AUDIO = "en-IN"
 
