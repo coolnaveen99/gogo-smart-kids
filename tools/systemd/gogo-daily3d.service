@@ -1,0 +1,10 @@
+[Unit]
+Description=GoGo Smart Kids daily 3D tutorial Short
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/workspace/repos/gogo-smart-kids
+ExecStart=/workspace/repos/gogo-smart-kids/tools/run_daily3d.sh
+Nice=10
+# The job reads secrets from disk; they must never be passed as argv or printed.

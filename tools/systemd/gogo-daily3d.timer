@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the GoGo daily 3D Short at 02:00 Asia/Kolkata (IST)
+
+[Timer]
+# Box /etc/localtime is UTC. Pin the timezone explicitly so 02:00 means IST.
+OnCalendar=*-*-* 02:00:00
+AccuracySec=1m
+Persistent=true
+Unit=gogo-daily3d.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,147 @@
+{
+  "id": "rocket_lab_02",
+  "series": "Rocket Lab",
+  "band": "both",
+  "queue": 4,
+  "title_on_screen": "Why a Rocket Needs a Nozzle",
+  "youtube_title": "Why a Rocket Needs a Nozzle #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "The Sun and the Planets",
+  "next_spoken": "Next time in Rocket Lab: the Sun and the planets.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Rocket Lab"
+  ],
+  "description": "A nozzle points the gas so the rocket goes the other way. Without it, gas spreads and the push is weaker.",
+  "safety": "Balloon demo only with a grown-up. No homemade fuel.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Why does a rocket need a nozzle?",
+      "caption": "Hello! Why does a rocket need a {k}nozzle{/k}?",
+      "scene": 1
+    },
+    {
+      "who": "gokul",
+      "text": "Is it just a pretty tip?",
+      "caption": "{k}Is it just a pretty tip?{/k}",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "No. A nozzle points the gas.",
+      "caption": "No. A nozzle {k}points the gas{/k}.",
+      "scene": 2
+    },
+    {
+      "who": "gobika",
+      "text": "The gas goes one way, fast.",
+      "caption": "The gas goes {k}one way{/k}, fast.",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "So the rocket goes the other way.",
+      "caption": "So the rocket goes {k}the other way{/k}.",
+      "scene": 4
+    },
+    {
+      "who": "gobika",
+      "text": "Without a nozzle, the gas spreads out.",
+      "caption": "Without a nozzle, the gas {k}spreads out{/k}.",
+      "scene": 5
+    },
+    {
+      "who": "gokul",
+      "text": "And the push is weaker!",
+      "caption": "And the push is {k}weaker{/k}!",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "A nozzle makes a stronger, pointed push.",
+      "caption": "A nozzle makes a {k}stronger, pointed push{/k}.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which helps more? A pointed nozzle, or a wide open end?",
+      "caption": "Which helps more? A {k}pointed nozzle{/k}, or a wide open end?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "A pointed nozzle!",
+      "caption": "A {k}pointed nozzle{/k}!",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Point the gas, and the rocket goes.",
+      "caption": "{k}Yes. Point the gas, and the rocket goes.{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Try a balloon only with a grown-up.",
+      "caption": "Try a balloon only with a {k}grown-up{/k}.",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Rocket Lab: the Sun and the planets.",
+      "caption": "{k}Next time in Rocket Lab: the Sun and the planets.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Workshop greet around a model rocket with a clear nozzle. Casual Rocket Lab clothes.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Close-up of the nozzle.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Steam shoots in a tight line from the nozzle.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "The rocket rises the other way.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "A wide-open model: steam spreads and it barely moves.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "Side-by-side: pointed nozzle vs wide end.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: both models on the table.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Balloon on the table, grown-up nearby.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

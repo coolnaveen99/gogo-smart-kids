@@ -1,0 +1,140 @@
+{
+  "id": "art_hold_crayon",
+  "series": "Art Table",
+  "band": "both",
+  "queue": 12,
+  "title_on_screen": "Hold a Crayon and Draw",
+  "youtube_title": "Hold a Crayon and Draw #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Primary Colours",
+  "next_spoken": "Next time at the Art Table: primary colours.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Art Table"
+  ],
+  "description": "Pinch a crayon gently. Draw a line, a circle, and a face.",
+  "safety": "Crayons on paper, sitting at a table.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Pinch a crayon gently.",
+      "caption": "Hello! Pinch a {k}crayon{/k} gently.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Pinch a crayon gently. Draw a line, a circle, and a face",
+      "caption": "Pinch a {k}crayon{/k} gently. Draw a line, a circle, and a face",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: pinch a crayon gently.",
+      "caption": "Remember: pinch a {k}crayon{/k} gently.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about pinch a crayon gently — yes, or no?",
+      "caption": "Which is right? Think about pinch a {k}crayon{/k} gently — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Pinch a crayon gently.",
+      "caption": "Yes. Pinch a {k}crayon{/k} gently.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Crayons on paper, sitting at a table.",
+      "caption": "{k}Crayon{/k}s on paper, sitting at a table.",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time at the Art Table: primary colours.",
+      "caption": "{k}Next time at the Art Table: primary colours.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: paper, crayons.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: paper, crayons.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "everyday_wash_hands",
+  "series": "Everyday Superpowers",
+  "band": "little",
+  "queue": 10,
+  "title_on_screen": "Wash Your Hands",
+  "youtube_title": "Wash Your Hands #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Brush Your Teeth",
+  "next_spoken": "Next time in Everyday Superpowers: brush your teeth.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Everyday Superpowers"
+  ],
+  "description": "Wet, soap, rub fronts backs and between fingers, rinse, dry.",
+  "safety": "Use soap and water at a sink, with help if needed.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Wet, soap, rub fronts backs and between fingers, rinse, dry.",
+      "caption": "Hello! Wet, soap, rub fronts backs and {k}between{/k} fingers, rinse, dry.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Wet, soap, rub fronts backs and between fingers, rinse, dry",
+      "caption": "Wet, soap, rub fronts backs and {k}between{/k} fingers, rinse, dry",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: wet, soap, rub fronts backs and between fingers, rinse, dry.",
+      "caption": "Remember: wet, soap, rub fronts backs and {k}between{/k} fingers, rinse, dry.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about wet, soap, rub fronts backs and between fingers, rinse, dry — yes, or no?",
+      "caption": "Which is right? Think about wet, soap, rub fronts backs and {k}between{/k} fingers, rinse, dry — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Wet, soap, rub fronts backs and between fingers, rinse, dry.",
+      "caption": "Yes. Wet, soap, rub fronts backs and {k}between{/k} fingers, rinse, dry.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Use soap and water at a sink, with help if needed.",
+      "caption": "Use {k}soap{/k} and water at a sink, with help if needed.",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Everyday Superpowers: brush your teeth.",
+      "caption": "{k}Next time in Everyday Superpowers: brush your teeth.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: sink, soap, towel.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: sink, soap, towel.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

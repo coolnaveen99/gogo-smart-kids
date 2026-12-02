@@ -1,0 +1,141 @@
+{
+  "id": "count_more_less",
+  "series": "Count with GoGo",
+  "band": "little",
+  "queue": 3,
+  "title_on_screen": "More, Less, or the Same?",
+  "youtube_title": "More, Less, or the Same? #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Make a Pattern",
+  "next_spoken": "Next time in Count with GoGo: make a pattern.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Learn Colours, Numbers & Shapes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Count with GoGo"
+  ],
+  "description": "Compare two plates of grapes: more, less, or the same. Count, then compare.",
+  "safety": "Try at home: two plates of snacks, with a grown-up.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Today we compare. More, less, or the same?",
+      "caption": "Hello! Today we compare. More, less, or {k}the same{/k}?",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "This plate has four grapes.",
+      "caption": "This plate has {k}four grapes{/k}.",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "This plate has two grapes.",
+      "caption": "This plate has {k}two grapes{/k}.",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Four is more. Two is less.",
+      "caption": "Four is {k}more{/k}. Two is less.",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "Now both plates have three.",
+      "caption": "Now both plates have {k}three{/k}.",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "They are the same!",
+      "caption": "They are {k}the same{/k}!",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "We count, then we compare.",
+      "caption": "We {k}count{/k}, then we compare.",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Which plate has more? The four, or the two?",
+      "caption": "Which plate has {k}more{/k}? The four, or the two?",
+      "scene": 6
+    },
+    {
+      "who": "gokul",
+      "text": "The four!",
+      "caption": "{k}The four!{/k}",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Four is more than two.",
+      "caption": "Yes. Four is {k}more{/k} than two.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "More, less, or the same.",
+      "caption": "More, less, or {k}the same{/k}.",
+      "scene": 7
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Count with GoGo: make a pattern.",
+      "caption": "Next time in {k}Count{/k} with GoGo: make a pattern.",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Two plates and a bowl of grapes. They greet us.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Four grapes vs two grapes, clearly counted.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela gestures from the fuller plate to the smaller one.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "Both plates now have three grapes.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "They count, touching one grape at a time.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "Quiz: the four-grape plate and the two-grape plate.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Recap smile at the plates.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "All three wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

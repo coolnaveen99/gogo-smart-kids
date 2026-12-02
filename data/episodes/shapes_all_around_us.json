@@ -1,0 +1,162 @@
+{
+  "id": "shapes_all_around_us",
+  "series": "Count with GoGo",
+  "band": "little",
+  "queue": 2,
+  "title_on_screen": "Shapes All Around Us",
+  "youtube_title": "Learn Shapes: Circle, Square, Triangle, Rectangle #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "More, Less, or the Same?",
+  "next_spoken": "Next time: more, less, or the same?",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Learn Colours, Numbers & Shapes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shapes",
+    "learn shapes",
+    "Count with GoGo",
+    "shorts",
+    "kids",
+    "English"
+  ],
+  "description": "Learn four shapes: a circle is round with no corners, a square has four equal sides, a triangle has three sides, and a rectangle has two long sides and two short sides.",
+  "safety": "Try at home: look around the room. No tools needed.",
+  "local_video": "/workspace/kids-channel/daily/shapes/shapes_all_around_us_1080x1920.mp4",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Shapes are all around us.",
+      "caption": "Hello! {k}Shapes are all around us.{/k}",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "A circle is round. It has no corners.",
+      "caption": "A {k}circle{/k} is round. It has {k}no corners{/k}.",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "Like this clock!",
+      "caption": "Like this {k}clock{/k}!",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "A square has four equal sides and four corners.",
+      "caption": "A {k}square{/k} has {k}four equal sides{/k} and four corners.",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "Like this window. All sides are the same.",
+      "caption": "Like this {k}window{/k}. All sides are the same.",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "A triangle has three sides and three corners.",
+      "caption": "A {k}triangle{/k} has {k}three sides{/k} and three corners.",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Like this sandwich. One, two, three!",
+      "caption": "Like this sandwich. {k}One, two, three!{/k}",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "A rectangle has four sides. Two long, two short.",
+      "caption": "A {k}rectangle{/k} has four sides. {k}Two long, two short.{/k}",
+      "scene": 5
+    },
+    {
+      "who": "gobika",
+      "text": "Like this door. It is not a square.",
+      "caption": "Like this {k}door{/k}. It is not a square.",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "We look for sides and corners.",
+      "caption": "We look for {k}sides and corners{/k}.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which one is a circle? The clock, or the book?",
+      "caption": "Which one is a {k}circle{/k}? The clock, or the book?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "The clock!",
+      "caption": "{k}The clock!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. The clock is a circle.",
+      "caption": "Yes. The clock is a {k}circle{/k}.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Circle, square, triangle, rectangle.",
+      "caption": "{k}Circle, square, triangle, rectangle.{/k}",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time: more, less, or the same?",
+      "caption": "Next time: {k}more, less, or the same?{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Bright classroom. School uniforms. Ms. Leela opens her hands; Gobika and Gokul wave. A blank-mark clock, a square window, and a rectangular door are visible.",
+      "motion_prompt": "Friendly wave; slight push-in."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at a large round wall clock with blank marks and no numerals. Gokul traces a circle in the air.",
+      "motion_prompt": "Gobika traces the round edge slowly."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Gobika points at a square classroom window with four equal sides. Gokul looks closely.",
+      "motion_prompt": "Gobika points to the window; Gokul leans in."
+    },
+    {
+      "id": 4,
+      "still_prompt": "Gokul holds a triangular sandwich and taps each of the three corners. Gobika watches and smiles.",
+      "motion_prompt": "Gokul taps three corners: one, two, three."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gobika stands by a tall rectangular door, showing a long side and a short top. Gokul understands.",
+      "motion_prompt": "Gobika traces a long side, then a short side."
+    },
+    {
+      "id": 6,
+      "still_prompt": "Table close-up: triangular sandwich, small square tile, rectangular picture-book with no title text.",
+      "motion_prompt": "Very slight push-in on the three objects."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Ms. Leela holds a round clock (screen left) and a rectangular book (screen right). Green tick only after the answer.",
+      "motion_prompt": "Leela looks at the camera; later Gokul points at the clock."
+    },
+    {
+      "id": 8,
+      "still_prompt": "All three at the table with clock, square tile, sandwich, and book. Recap smiles.",
+      "motion_prompt": "Gentle look at the four objects, then at the camera."
+    }
+  ]
+}

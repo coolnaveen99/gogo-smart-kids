@@ -1,0 +1,140 @@
+{
+  "id": "facts_indian_flag",
+  "series": "Smart Facts",
+  "band": "both",
+  "queue": 22,
+  "title_on_screen": "The Indian Flag",
+  "youtube_title": "The Indian Flag #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Festivals We Can Explain",
+  "next_spoken": "Next time in Smart Facts: a festival we can explain fairly.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Smart Facts"
+  ],
+  "description": "Three bands: saffron, white, green. A navy wheel in the middle. Treat the flag with respect.",
+  "safety": "Treat the flag with respect. No flag on the floor or as a costume.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Three bands: saffron, white, green.",
+      "caption": "Hello! Three bands: {k}saffron{/k}, white, green.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Three bands: saffron, white, green. A navy wheel in the middle. Treat the flag with respect",
+      "caption": "Three bands: {k}saffron{/k}, white, green. A navy wheel in the middle. Treat the flag with respect",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: three bands: saffron, white, green.",
+      "caption": "Remember: three bands: {k}saffron{/k}, white, green.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about three bands: saffron, white, green — yes, or no?",
+      "caption": "Which is right? Think about three bands: {k}saffron{/k}, white, green — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Three bands: saffron, white, green.",
+      "caption": "Yes. Three bands: {k}saffron{/k}, white, green.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Treat the flag with respect.",
+      "caption": "{k}Treat the flag with respect.{/k}",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Smart Facts: a festival we can explain fairly.",
+      "caption": "{k}Next time in Smart Facts: a festival we can explain fairly.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: properly displayed Indian flag on a stand.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: properly displayed Indian flag on a stand.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

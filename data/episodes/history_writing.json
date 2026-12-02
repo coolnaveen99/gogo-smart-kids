@@ -1,0 +1,140 @@
+{
+  "id": "history_writing",
+  "series": "Time Machine Tales",
+  "band": "big",
+  "queue": 23,
+  "title_on_screen": "How Writing Began",
+  "youtube_title": "How Writing Began #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "The Wheel That Changed Work",
+  "next_spoken": "Next time in Time Machine Tales: the wheel that changed work.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Time Machine Tales"
+  ],
+  "description": "Writing began as pictures, then simpler marks, then letters we know.",
+  "safety": "Look at pictures and marks. No copying sacred texts as decoration.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Writing began as pictures, then simpler marks, then letters we know.",
+      "caption": "Hello! Writing began as {k}pictures{/k}, then simpler marks, then letters we know.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Writing began as pictures, then simpler marks, then letters we know",
+      "caption": "Writing began as {k}pictures{/k}, then simpler marks, then letters we know",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: writing began as pictures, then simpler marks, then letters we know.",
+      "caption": "Remember: writing began as {k}pictures{/k}, then simpler marks, then letters we know.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about writing began as pictures, then simpler marks, then letters we know — yes, or no?",
+      "caption": "Which is right? Think about writing began as {k}pictures{/k}, then simpler marks, then letters we know — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Writing began as pictures, then simpler marks, then letters we know.",
+      "caption": "Yes. Writing began as {k}pictures{/k}, then simpler marks, then letters we know.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Look at pictures and marks.",
+      "caption": "Look at {k}pictures{/k} and marks.",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Time Machine Tales: the wheel that changed work.",
+      "caption": "{k}Next time in Time Machine Tales: the wheel that changed work.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: clay tablet, simple pictorial marks, letter card.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: clay tablet, simple pictorial marks, letter card.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

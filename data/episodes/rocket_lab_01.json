@@ -1,0 +1,156 @@
+{
+  "id": "rocket_lab_01",
+  "series": "Rocket Lab",
+  "band": "both",
+  "queue": 1,
+  "title_on_screen": "How Does a Rocket Fly?",
+  "youtube_title": "How Does a Rocket Fly? Rocket Science for Kids #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Why a Rocket Needs a Nozzle",
+  "next_spoken": "Next time in Rocket Lab: why a rocket needs a nozzle.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "rockets",
+    "rocket science",
+    "Rocket Lab",
+    "shorts",
+    "kids",
+    "English"
+  ],
+  "description": "How do rockets fly? A rocket carries its own push. Gas goes one way, and the rocket goes the other way — even in space. Try a balloon only with a grown-up.",
+  "safety": "Try a balloon only with a grown-up. Do not make homemade fuel or fireworks.",
+  "local_video": "/workspace/kids-channel/daily/rockets/how_does_a_rocket_fly_1080x1920.mp4",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! How do rockets fly?",
+      "caption": "Hello! {k}How do rockets fly?{/k}",
+      "scene": 1
+    },
+    {
+      "who": "gokul",
+      "text": "Do they push on the air?",
+      "caption": "Do they {k}push on the air?{/k}",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Almost. A rocket carries its own push.",
+      "caption": "Almost. A rocket carries its {k}own push{/k}.",
+      "scene": 2
+    },
+    {
+      "who": "gobika",
+      "text": "It makes gas and sends the gas out the back.",
+      "caption": "It makes {k}gas{/k} and sends the gas out the back.",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Gas goes one way. The rocket goes the other way.",
+      "caption": "{k}Gas goes one way.{/k} The rocket goes the other way.",
+      "scene": 4
+    },
+    {
+      "who": "gobika",
+      "text": "Like this balloon. Air goes out, and it goes forward.",
+      "caption": "Like this {k}balloon{/k}. Air goes out, and it goes forward.",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "A nozzle points the gas down, so the rocket goes up.",
+      "caption": "A {k}nozzle{/k} points the gas down, so the rocket goes up.",
+      "scene": 6
+    },
+    {
+      "who": "gobika",
+      "text": "It works in space too. No air needed.",
+      "caption": "It works in {k}space{/k} too. No air needed.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "The rocket pushes its own gas.",
+      "caption": "The rocket pushes its {k}own gas{/k}.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Push on air, or push its own gas?",
+      "caption": "Which is right? Push on air, or push its {k}own gas{/k}?",
+      "scene": 8
+    },
+    {
+      "who": "gokul",
+      "text": "Push its own gas!",
+      "caption": "{k}Push its own gas!{/k}",
+      "scene": 8
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Gas one way, rocket the other way.",
+      "caption": "Yes. {k}Gas one way{/k}, rocket the other way.",
+      "scene": 8
+    },
+    {
+      "who": "leela",
+      "text": "Try a balloon only with a grown-up.",
+      "caption": "Try a balloon only with a {k}grown-up{/k}.",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Rocket Lab: why a rocket needs a nozzle.",
+      "caption": "Next time in Rocket Lab: {k}why a rocket needs a nozzle{/k}.",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Rocket Lab workshop. Ms. Leela, Gobika in a teal star t-shirt, and Gokul in an orange hoodie greet the camera around a small model rocket.",
+      "motion_prompt": "All three face the camera with a small friendly wave; slight push-in."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Close on a cutaway model rocket showing a fuel section. Gobika points at it.",
+      "motion_prompt": "Gobika points slowly at the fuel section."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Indoor lift: the model rocket sends white steam out the back and rises a little. Keep faces clear early.",
+      "motion_prompt": "Steam flows out the back; the rocket lifts slightly."
+    },
+    {
+      "id": 4,
+      "still_prompt": "Outdoor: rocket goes up, steam goes down. Gokul looks up, delighted.",
+      "motion_prompt": "Rocket rises; steam goes the other way."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Table demo: a blown-up red balloon drifts slowly forward as air comes out. A grown-up is nearby.",
+      "motion_prompt": "The balloon drifts slowly forward. No sudden zoom."
+    },
+    {
+      "id": 6,
+      "still_prompt": "Outdoor close on the rocket nozzle pointing down as the rocket goes up. Gokul stays in frame.",
+      "motion_prompt": "Gentle lift; nozzle clearly pointing down."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Friendly toy rocket in space with Earth behind it, steam one way, rocket the other. No children in frame.",
+      "motion_prompt": "Soft drift; steam one way, rocket the other."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Workshop quiz: two table rockets — cartoon wind on the left, real steam on the right. Gokul points at the steam rocket after the answer.",
+      "motion_prompt": "Ms. Leela looks at the camera; Gokul later points at the steam rocket."
+    }
+  ]
+}

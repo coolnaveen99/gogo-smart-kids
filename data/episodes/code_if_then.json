@@ -1,0 +1,140 @@
+{
+  "id": "code_if_then",
+  "series": "Code Play",
+  "band": "both",
+  "queue": 18,
+  "title_on_screen": "If the Light is Red, We Stop",
+  "youtube_title": "If the Light is Red, We Stop #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Sequences and Bugs",
+  "next_spoken": "Next time in Code Play: sequences and bugs.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Code Play"
+  ],
+  "description": "If/then: red means stop, green means go.",
+  "safety": "Indoor game. Real roads only with a grown-up.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! If/then: red means stop, green means go.",
+      "caption": "Hello! If/then: red {k}means{/k} stop, green means go.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "If/then: red means stop, green means go",
+      "caption": "If/then: red {k}means{/k} stop, green means go",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: if/then: red means stop, green means go.",
+      "caption": "Remember: if/then: red {k}means{/k} stop, green means go.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about if/then: red means stop, green means go — yes, or no?",
+      "caption": "Which is right? Think about if/then: red {k}means{/k} stop, green means go — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. If/then: red means stop, green means go.",
+      "caption": "Yes. If/then: red {k}means{/k} stop, green means go.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Indoor game.",
+      "caption": "{k}Indoor game.{/k}",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Code Play: sequences and bugs.",
+      "caption": "{k}Next time in Code Play: sequences and bugs.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: play traffic light, red and green lamps.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: play traffic light, red and green lamps.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

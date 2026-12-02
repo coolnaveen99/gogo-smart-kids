@@ -1,0 +1,140 @@
+{
+  "id": "letter_lab_a",
+  "series": "Letter Lab",
+  "band": "little",
+  "queue": 5,
+  "title_on_screen": "Letter A",
+  "youtube_title": "Letter A #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Letter B",
+  "next_spoken": "Next time in Letter Lab: the letter B.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Letter Lab"
+  ],
+  "description": "Letter A says ah. Words: apple, ant, and.",
+  "safety": "Say the words with us.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Letter A says ah.",
+      "caption": "Hello! {k}Letter{/k} A says ah.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Letter A says ah. Words: apple, ant, and",
+      "caption": "{k}Letter{/k} A says ah. Words: apple, ant, and",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: letter a says ah.",
+      "caption": "Remember: {k}letter{/k} a says ah.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about letter a says ah — yes, or no?",
+      "caption": "Which is right? Think about {k}letter{/k} a says ah — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Letter A says ah.",
+      "caption": "Yes. {k}Letter{/k} A says ah.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Say the words with us.",
+      "caption": "{k}Say the words with us.{/k}",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Letter Lab: the letter B.",
+      "caption": "Next time in {k}Letter{/k} Lab: the letter B.",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: letter card A, apple, toy ant.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: letter card A, apple, toy ant.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

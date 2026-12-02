@@ -1,0 +1,244 @@
+{
+  "episodes": [
+    {
+      "id": "rocket_lab_01",
+      "series": "Rocket Lab",
+      "band": "both",
+      "queue": 1,
+      "title_on_screen": "How Does a Rocket Fly?",
+      "has_local_video": true
+    },
+    {
+      "id": "shapes_all_around_us",
+      "series": "Count with GoGo",
+      "band": "little",
+      "queue": 2,
+      "title_on_screen": "Shapes All Around Us",
+      "has_local_video": true
+    },
+    {
+      "id": "count_more_less",
+      "series": "Count with GoGo",
+      "band": "little",
+      "queue": 3,
+      "title_on_screen": "More, Less, or the Same?",
+      "has_local_video": false
+    },
+    {
+      "id": "rocket_lab_02",
+      "series": "Rocket Lab",
+      "band": "both",
+      "queue": 4,
+      "title_on_screen": "Why a Rocket Needs a Nozzle",
+      "has_local_video": false
+    },
+    {
+      "id": "letter_lab_a",
+      "series": "Letter Lab",
+      "band": "little",
+      "queue": 5,
+      "title_on_screen": "Letter A",
+      "has_local_video": false
+    },
+    {
+      "id": "number_tens_ones",
+      "series": "Number Workshop",
+      "band": "big",
+      "queue": 6,
+      "title_on_screen": "Tens and Ones",
+      "has_local_video": false
+    },
+    {
+      "id": "letter_lab_b",
+      "series": "Letter Lab",
+      "band": "little",
+      "queue": 7,
+      "title_on_screen": "Letter B",
+      "has_local_video": false
+    },
+    {
+      "id": "word_sentence",
+      "series": "Word Builders",
+      "band": "big",
+      "queue": 8,
+      "title_on_screen": "A Sentence Needs a Who and a Do",
+      "has_local_video": false
+    },
+    {
+      "id": "science_mix_colours",
+      "series": "Science Step-by-Step",
+      "band": "both",
+      "queue": 9,
+      "title_on_screen": "Mix Colours: Yellow and Blue",
+      "has_local_video": false
+    },
+    {
+      "id": "everyday_wash_hands",
+      "series": "Everyday Superpowers",
+      "band": "little",
+      "queue": 10,
+      "title_on_screen": "Wash Your Hands",
+      "has_local_video": false
+    },
+    {
+      "id": "code_three_steps",
+      "series": "Code Play",
+      "band": "both",
+      "queue": 11,
+      "title_on_screen": "Three Steps to Put On Shoes",
+      "has_local_video": false
+    },
+    {
+      "id": "art_hold_crayon",
+      "series": "Art Table",
+      "band": "both",
+      "queue": 12,
+      "title_on_screen": "Hold a Crayon and Draw",
+      "has_local_video": false
+    },
+    {
+      "id": "make_paper_plane",
+      "series": "Make It Safely",
+      "band": "both",
+      "queue": 13,
+      "title_on_screen": "A Paper Aeroplane",
+      "has_local_video": false
+    },
+    {
+      "id": "body_five_senses",
+      "series": "Body Wise",
+      "band": "both",
+      "queue": 14,
+      "title_on_screen": "Our Five Senses",
+      "has_local_video": false
+    },
+    {
+      "id": "count_pattern",
+      "series": "Count with GoGo",
+      "band": "little",
+      "queue": 15,
+      "title_on_screen": "Make a Pattern",
+      "has_local_video": false
+    },
+    {
+      "id": "earth_who_helps",
+      "series": "Our Home, Our Earth",
+      "band": "both",
+      "queue": 16,
+      "title_on_screen": "People Who Help Us",
+      "has_local_video": false
+    },
+    {
+      "id": "nature_weather",
+      "series": "Nature Walk",
+      "band": "little",
+      "queue": 17,
+      "title_on_screen": "What's the Weather?",
+      "has_local_video": false
+    },
+    {
+      "id": "code_if_then",
+      "series": "Code Play",
+      "band": "both",
+      "queue": 18,
+      "title_on_screen": "If the Light is Red, We Stop",
+      "has_local_video": false
+    },
+    {
+      "id": "art_primary",
+      "series": "Art Table",
+      "band": "both",
+      "queue": 19,
+      "title_on_screen": "Primary Colours",
+      "has_local_video": false
+    },
+    {
+      "id": "make_seed_pot",
+      "series": "Make It Safely",
+      "band": "both",
+      "queue": 20,
+      "title_on_screen": "A Seed Pot from a Cup",
+      "has_local_video": false
+    },
+    {
+      "id": "map_classroom",
+      "series": "Map Explorers",
+      "band": "big",
+      "queue": 21,
+      "title_on_screen": "A Map is a Picture from Above",
+      "has_local_video": false
+    },
+    {
+      "id": "facts_indian_flag",
+      "series": "Smart Facts",
+      "band": "both",
+      "queue": 22,
+      "title_on_screen": "The Indian Flag",
+      "has_local_video": false
+    },
+    {
+      "id": "history_writing",
+      "series": "Time Machine Tales",
+      "band": "big",
+      "queue": 23,
+      "title_on_screen": "How Writing Began",
+      "has_local_video": false
+    },
+    {
+      "id": "body_heart_breath",
+      "series": "Body Wise",
+      "band": "both",
+      "queue": 24,
+      "title_on_screen": "Heart and Breath",
+      "has_local_video": false
+    },
+    {
+      "id": "earth_save_water",
+      "series": "Our Home, Our Earth",
+      "band": "both",
+      "queue": 25,
+      "title_on_screen": "Do Not Waste Water",
+      "has_local_video": false
+    },
+    {
+      "id": "map_directions",
+      "series": "Map Explorers",
+      "band": "big",
+      "queue": 26,
+      "title_on_screen": "Left, Right, North and South",
+      "has_local_video": false
+    },
+    {
+      "id": "number_fair_shares",
+      "series": "Number Workshop",
+      "band": "big",
+      "queue": 27,
+      "title_on_screen": "Fair Shares",
+      "has_local_video": false
+    },
+    {
+      "id": "nature_insects",
+      "series": "Nature Walk",
+      "band": "both",
+      "queue": 28,
+      "title_on_screen": "Insects That Help",
+      "has_local_video": false
+    },
+    {
+      "id": "word_capital_stop",
+      "series": "Word Builders",
+      "band": "big",
+      "queue": 29,
+      "title_on_screen": "Capital Letter and Full Stop",
+      "has_local_video": false
+    },
+    {
+      "id": "rocket_lab_03",
+      "series": "Rocket Lab",
+      "band": "both",
+      "queue": 30,
+      "title_on_screen": "The Sun and the Planets",
+      "has_local_video": false
+    }
+  ]
+}

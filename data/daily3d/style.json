@@ -1,0 +1,30 @@
+{
+  "shared_still_prefix": "3D Pixar-style animated still, cinematic soft lighting, vertical 9:16, framed for 1080x1920. No text, no letters, no numbers, no logos, no captions, no subtitles, no signs, no posters, no UI, no writing on clocks, books, or walls. Warm even light, eye-level, one clear idea in the centre of the frame. Cute, clearly children, modest clothing. Characters locked: Gobika is a South Asian girl about 10, round child face, warm brown skin, dark brown hair in two pigtails with bright yellow bows, large brown eyes. Gokul Raam is a South Asian boy about 7, shorter than Gobika, round face, warm brown skin, short neat dark hair, round glasses. Ms. Leela is a South Asian woman, clearly an adult, calm kind smile, green kurta, dark hair in a simple bun. Do not add extra fingers or change their hair. Leave the lower-right corner clear of faces.",
+  "caption": {
+    "font": "Poppins",
+    "fontsize": 72,
+    "alignment": 2,
+    "margin_l": 70,
+    "margin_r": 240,
+    "margin_v": 360,
+    "fill": "white",
+    "outline": "dark",
+    "highlight": "yellow"
+  },
+  "voices": {
+    "leela": "en-IN-NeerjaNeural",
+    "gobika": "en-IN-NeerjaExpressiveNeural",
+    "gokul": "en-IN-PrabhatNeural"
+  },
+  "tts_rate": "+8%",
+  "gap_s": 0.22,
+  "quiz_pause_s": 1.5,
+  "end_hold_s": 1.6,
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "leave_watermark_visible": true,
+  "no_logo_badge": true,
+  "no_age_on_screen_or_narration": true,
+  "mute_source_audio": true
+}

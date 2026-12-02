@@ -1,0 +1,140 @@
+{
+  "id": "make_seed_pot",
+  "series": "Make It Safely",
+  "band": "both",
+  "queue": 20,
+  "title_on_screen": "A Seed Pot from a Cup",
+  "youtube_title": "A Seed Pot from a Cup #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "A Wind Vane",
+  "next_spoken": "Next time in Make It Safely: a wind vane, outside with a grown-up.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Make It Safely"
+  ],
+  "description": "Clean a cup, add soil, plant one seed, water a little, set in the light.",
+  "safety": "A grown-up helps. Do not eat seeds or soil.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Clean a cup, add soil, plant one seed, water a little, set in the light.",
+      "caption": "Hello! {k}Clean{/k} a cup, add soil, plant one seed, water a little, set in the light.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Clean a cup, add soil, plant one seed, water a little, set in the light",
+      "caption": "{k}Clean{/k} a cup, add soil, plant one seed, water a little, set in the light",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "We go {k}one{/k} step at a time.",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: clean a cup, add soil, plant one seed, water a little, set in the light.",
+      "caption": "Remember: {k}clean{/k} a cup, add soil, plant one seed, water a little, set in the light.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about clean a cup, add soil, plant one seed, water a little, set in the light — yes, or no?",
+      "caption": "Which is right? Think about {k}clean{/k} a cup, add soil, plant one seed, water a little, set in the light — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Clean a cup, add soil, plant one seed, water a little, set in the light.",
+      "caption": "Yes. {k}Clean{/k} a cup, add soil, plant one seed, water a little, set in the light.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "A grown-up helps.",
+      "caption": "{k}A grown-up helps.{/k}",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Make It Safely: a wind vane, outside with a grown-up.",
+      "caption": "{k}Next time in Make It Safely: a wind vane, outside with a grown-up.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: cup, soil, bean, jug, window.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: cup, soil, bean, jug, window.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

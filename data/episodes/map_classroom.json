@@ -1,0 +1,140 @@
+{
+  "id": "map_classroom",
+  "series": "Map Explorers",
+  "band": "big",
+  "queue": 21,
+  "title_on_screen": "A Map is a Picture from Above",
+  "youtube_title": "A Map is a Picture from Above #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Left, Right, North and South",
+  "next_spoken": "Next time in Map Explorers: left, right, and a simple compass.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Map Explorers"
+  ],
+  "description": "A map is a picture from above. We map the classroom: door, window, book corner.",
+  "safety": "We draw a simple map of the room we are in.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! A map is a picture from above.",
+      "caption": "Hello! A map is a {k}picture{/k} from above.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "A map is a picture from above. We map the classroom: door, window, book corner",
+      "caption": "A map is a {k}picture{/k} from above. We map the classroom: door, window, book corner",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: a map is a picture from above.",
+      "caption": "Remember: a map is a {k}picture{/k} from above.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about a map is a picture from above — yes, or no?",
+      "caption": "Which is right? Think about a map is a {k}picture{/k} from above — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. A map is a picture from above.",
+      "caption": "Yes. A map is a {k}picture{/k} from above.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "We draw a simple map of the room we are in.",
+      "caption": "We draw a simple {k}map{/k} of the room we are in.",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Map Explorers: left, right, and a simple compass.",
+      "caption": "Next time in {k}Map{/k} Explorers: left, right, and a simple compass.",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: paper, crayons, classroom door and window.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: paper, crayons, classroom door and window.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

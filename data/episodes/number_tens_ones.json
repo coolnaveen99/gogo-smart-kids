@@ -1,0 +1,140 @@
+{
+  "id": "number_tens_ones",
+  "series": "Number Workshop",
+  "band": "big",
+  "queue": 6,
+  "title_on_screen": "Tens and Ones",
+  "youtube_title": "Tens and Ones #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Fair Shares",
+  "next_spoken": "Next time in Number Workshop: fair shares.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Number Workshop"
+  ],
+  "description": "Ten ones make one ten. Thirteen is one ten and three ones.",
+  "safety": "Count sticks or pencils with a grown-up nearby.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Ten ones make one ten.",
+      "caption": "Hello! Ten {k}ones{/k} make one ten.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Ten ones make one ten. Thirteen is one ten and three ones",
+      "caption": "Ten {k}ones{/k} make one ten. Thirteen is one ten and three ones",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "We go {k}one{/k} step at a time.",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: ten ones make one ten.",
+      "caption": "Remember: ten {k}ones{/k} make one ten.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about ten ones make one ten — yes, or no?",
+      "caption": "Which is right? Think about ten {k}ones{/k} make one ten — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Ten ones make one ten.",
+      "caption": "Yes. Ten {k}ones{/k} make one ten.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Count sticks or pencils with a grown-up nearby.",
+      "caption": "{k}Count sticks or pencils with a grown-up nearby.{/k}",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Number Workshop: fair shares.",
+      "caption": "{k}Next time in Number Workshop: fair shares.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: sticks, a bundle of ten, three loose ones.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: sticks, a bundle of ten, three loose ones.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

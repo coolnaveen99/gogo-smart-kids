@@ -1,0 +1,140 @@
+{
+  "id": "code_three_steps",
+  "series": "Code Play",
+  "band": "both",
+  "queue": 11,
+  "title_on_screen": "Three Steps to Put On Shoes",
+  "youtube_title": "Three Steps to Put On Shoes #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "If the Light is Red, We Stop",
+  "next_spoken": "Next time in Code Play: if the light is red, we stop.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Code Play"
+  ],
+  "description": "An algorithm is a list of steps in order: sit, socks, shoes.",
+  "safety": "Practise with real shoes, sitting down.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! An algorithm is a list of steps in order: sit, socks, shoes.",
+      "caption": "Hello! An {k}algorithm{/k} is a list of steps in order: sit, socks, shoes.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "An algorithm is a list of steps in order: sit, socks, shoes",
+      "caption": "An {k}algorithm{/k} is a list of steps in order: sit, socks, shoes",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: an algorithm is a list of steps in order: sit, socks, shoes.",
+      "caption": "Remember: an {k}algorithm{/k} is a list of steps in order: sit, socks, shoes.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about an algorithm is a list of steps in order: sit, socks, shoes — yes, or no?",
+      "caption": "Which is right? Think about an {k}algorithm{/k} is a list of steps in order: sit, socks, shoes — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. An algorithm is a list of steps in order: sit, socks, shoes.",
+      "caption": "Yes. An {k}algorithm{/k} is a list of steps in order: sit, socks, shoes.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Practise with real shoes, sitting down.",
+      "caption": "Practise with real shoes, {k}sit{/k}ting down.",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time in Code Play: if the light is red, we stop.",
+      "caption": "{k}Next time in Code Play: if the light is red, we stop.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: chair, socks, shoes.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: chair, socks, shoes.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}

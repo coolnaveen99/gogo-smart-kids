@@ -1,0 +1,140 @@
+{
+  "id": "earth_save_water",
+  "series": "Our Home, Our Earth",
+  "band": "both",
+  "queue": 25,
+  "title_on_screen": "Do Not Waste Water",
+  "youtube_title": "Do Not Waste Water #shorts | GoGo Smart Kids | Ages 2-10",
+  "next_title": "Clean Air and Plants",
+  "next_spoken": "Next time: clean air, and the plants that help us.",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Ages 2-10",
+    "shorts",
+    "kids",
+    "English",
+    "Our Home, Our Earth"
+  ],
+  "description": "Rain fills rivers; water reaches our tap. Turn the tap off while soaping. Use only what we need.",
+  "safety": "A grown-up helps at the sink.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Hello! Rain fills rivers; water reaches our tap.",
+      "caption": "Hello! Rain fills rivers; water {k}reaches{/k} our tap.",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Let's look closely.",
+      "caption": "{k}Let's look closely.{/k}",
+      "scene": 2
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try!",
+      "caption": "{k}I want to try!{/k}",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Rain fills rivers; water reaches our tap. Turn the tap off while soaping. Use only what we need",
+      "caption": "Rain fills rivers; water {k}reaches{/k} our tap. Turn the tap off while soaping. Use only what we need",
+      "scene": 3
+    },
+    {
+      "who": "gobika",
+      "text": "We go one step at a time.",
+      "caption": "{k}We go one step at a time.{/k}",
+      "scene": 4
+    },
+    {
+      "who": "gokul",
+      "text": "Now I see it!",
+      "caption": "{k}Now I see it!{/k}",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Remember: rain fills rivers; water reaches our tap.",
+      "caption": "Remember: rain fills rivers; water {k}reaches{/k} our tap.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Which is right? Think about rain fills rivers; water reaches our tap — yes, or no?",
+      "caption": "Which is right? Think about rain fills rivers; water {k}reaches{/k} our tap — yes, or no?",
+      "scene": 7
+    },
+    {
+      "who": "gokul",
+      "text": "Yes!",
+      "caption": "{k}Yes!{/k}",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Rain fills rivers; water reaches our tap.",
+      "caption": "Yes. Rain fills rivers; water {k}reaches{/k} our tap.",
+      "scene": 7
+    },
+    {
+      "who": "leela",
+      "text": "A grown-up helps at the sink.",
+      "caption": "{k}A grown-up helps at the sink.{/k}",
+      "scene": 8
+    },
+    {
+      "who": "gobika",
+      "text": "Next time: clean air, and the plants that help us.",
+      "caption": "{k}Next time: clean air, and the plants that help us.{/k}",
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "still_prompt": "Characters greet the camera. Set shows: rainy window, tap, soap, steel cup.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 2,
+      "still_prompt": "Gobika points at the first object: rainy window, tap, soap, steel cup.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 3,
+      "still_prompt": "Ms. Leela teaches the main idea, clearly, one step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 4,
+      "still_prompt": "A close, slow demonstration of the key step.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 5,
+      "still_prompt": "Gokul shows he understands, smiling.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 6,
+      "still_prompt": "They look at the objects together.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 7,
+      "still_prompt": "Quiz: two choices held toward the camera. Tick only after the answer.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    },
+    {
+      "id": 8,
+      "still_prompt": "Recap smiles and a small wave.",
+      "motion_prompt": "Slow, clear motion; faces stay undistorted; no fast orbit."
+    }
+  ]
+}
