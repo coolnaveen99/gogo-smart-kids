@@ -25,13 +25,13 @@ GAP_MINUTES = 25
 LITTLE_LONG_MIN_S, LITTLE_LONG_MAX_S = 5 * 60, 8 * 60
 BIG_LONG_MIN_S, BIG_LONG_MAX_S = 8 * 60, 12 * 60
 LONG_MIN_S, LONG_MAX_S = BIG_LONG_MIN_S, BIG_LONG_MAX_S
-SHORT_MIN_S, SHORT_MAX_S = 45, 60
+SHORT_MIN_S, SHORT_MAX_S = 30, 40
 
-# Gentle pace for ages 2–10. Kid voices sit a little higher.
+# Conversational kids' pace (~130–150 wpm). Kid voices sit a little higher.
 VOICES = {
-    "leela": {"name": "en-IN-NeerjaNeural", "fallback": "en-IN-NeerjaExpressiveNeural", "rate": "-10%", "pitch": "+0Hz"},
-    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-10%", "pitch": "+6Hz"},
-    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-10%", "pitch": "+8Hz"},
+    "leela": {"name": "en-IN-NeerjaNeural", "fallback": "en-IN-NeerjaExpressiveNeural", "rate": "+8%", "pitch": "+0Hz"},
+    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+8%", "pitch": "+6Hz"},
+    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+8%", "pitch": "+8Hz"},
 }
 DISPLAY = {"leela": "Ms. Leela", "gobika": "Gobika", "gokul": "Gokul Raam"}
 

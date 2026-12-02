@@ -10,7 +10,7 @@ import edge_tts
 from pipeline.config import VOICES
 
 GAP = 0.35
-QUIZ_PAUSE = 5.0
+QUIZ_PAUSE = 1.5
 
 
 def _probe(path: Path) -> float:
@@ -61,7 +61,7 @@ def voices_for(band: str = "big") -> dict:
     out = {k: dict(v) for k, v in VOICES.items()}
     if band == "little":
         for v in out.values():
-            v["rate"] = "-15%"
+            v["rate"] = "+5%"
     return out
 
 

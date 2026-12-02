@@ -16,7 +16,7 @@ of that channel. Do not upload kids videos to Naveen Daily.
 
 ## What it makes
 
-- One 16:9 long video a day (**5–8 min** little band, **8–12 min** big band) plus one **45–60 second** Short.
+- One 16:9 long video a day (**5–8 min** little band, **8–12 min** big band) plus one **30–40 second** Short.
 - Locked character art, unique classroom props per lesson (to stay on
   the right side of YouTube’s inauthentic-content rules).
 - `selfDeclaredMadeForKids: true`. Uploads stay **private** until you

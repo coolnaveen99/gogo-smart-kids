@@ -178,18 +178,19 @@ minutes. Do not stretch with extra facts.
 
 ---
 
-## 5. Shorts structure — 45 to 60 seconds, 9:16
+## 5. Shorts structure — 30 to 40 seconds, 9:16
 
-A Short is a **single practice**, not a squashed long lesson.
+A Short is a **single practice**, not a squashed long lesson. Keep it moving:
+trim clips to the speech, and do not leave long silent holds.
 
 | Clock | Segment | Duration |
 | --- | --- | --- |
-| 0:00 | Face the camera. One hook question. "How does rain form in a bag?" | 6–8 s |
-| 0:08 | One concrete demo (one object, one action, one result) | 12–16 s |
-| 0:22 | "Can you say it?" **Pause and hold.** | 3–5 s |
-| 0:27 | The answer, with a tick. Repeat the target phrase once. | 8–12 s |
-| 0:38 | "The full lesson is on our channel. Look for [series name]." Optional: one try-this. | 8–12 s |
-| 0:48–0:60 | Hold the last frame and the title of the long video, no new talk | remainder, to reach 45–60 s |
+| 0:00 | Face the camera. One hook question. "How does rain form in a bag?" | 4–6 s |
+| 0:05 | One concrete demo (one object, one action, one result) | 8–14 s |
+| 0:16 | "Can you say it?" **Pause and hold.** | **1–2 s** |
+| 0:18 | The answer, with a tick. Repeat the target phrase once. | 6–10 s |
+| 0:26 | Next lesson or series name, spoken and shown | 4–6 s |
+| 0:32 | Hold the last frame and the next title, no new talk | **about 2 s**, total **30–40 s** |
 
 Rules for Shorts:
 
@@ -212,33 +213,36 @@ metronome for every breath.
 
 | Band | Target pace | Sentence length |
 | --- | --- | --- |
-| Little | **90–110 words per minute** | 4–8 words. One idea per line. |
-| Big | **110–130 words per minute** | 8–14 words. One or two short sentences, then a beat. |
-| Both | Pause **out of** the word count | After a question, do not fill the silence with more talk. |
+| Little | **130–140 words per minute** | 4–8 words. One idea per line. |
+| Big | **140–150 words per minute** | 8–14 words. One or two short sentences, then a beat. |
+| Both | **130–150 wpm** conversational kids' pace | After a question, a short pause, then move on. |
 
-This is slower than ordinary adult conversation (about 140–160 wpm).
-It follows the evidence that slower educational media helps
-preschoolers learn without costing attention
+Use a normal conversational kids' pace, not a stretched-out one. In
+edge-tts that is about **+5% to +10%** (Little closer to +5%, Big
+closer to +8–10%). Do not leave dead air between lines. We still
+teach one idea clearly — the research on slower media is about not
+stacking extra facts, not about dragging every sentence
 ([Samudra et al., 2022](https://doi.org/10.1037/edu0000742)).
 
 In the script file, mark pauses explicitly, for example:
 
 ```json
 {"who": "leela", "text": "Can you say evaporate?", "scene": "classroom"}
-{"who": "pause", "text": "", "scene": "classroom", "seconds": 4}
+{"who": "pause", "text": "", "scene": "classroom", "seconds": 1.5}
 ```
 
 ### 6.2 Pause lengths
 
 | Moment | Little | Big |
 | --- | --- | --- |
-| After "Can you say ___?" | **3–5 seconds**, hold the smiling face, then the characters say it | **2–3 seconds** |
-| After "Which one?" | 3–5 seconds, then a tick or try-again | 2–3 seconds |
-| After a new step is demonstrated | 1–2 second hold on the result | 1 second hold |
-| Before a safety line | Half a beat, then a clear, serious-but-kind tone | Same |
+| After "Can you say ___?" | **1–2 seconds**, hold the smiling face, then the characters say it | **1–2 seconds** |
+| After "Which one?" | 1–2 seconds, then a tick or try-again | 1–2 seconds |
+| After a new step is demonstrated | A short beat (~0.5–1 s), then the next line | Same |
+| Before a safety line | A brief beat, then a clear, serious-but-kind tone | Same |
 
-The pause is part of the lesson. If a render comes in short, **lengthen
-a pause**, do not add a new fact.
+The pause is part of the lesson, but it should be short. If a render
+comes in under length, do **not** pad with dead air. Trim the edit to
+the speech, or add a useful recap line.
 
 ### 6.3 Questions to the viewer
 
@@ -394,7 +398,7 @@ Uploads stay `selfDeclaredMadeForKids: true`. That means **no end
 screens, no cards, no comments** as a growth tool. The video itself
 and the description have to do the work.
 
-**Length.** Little 5–8 minutes, Big 8–12 minutes, Shorts 45–60
+**Length.** Little 5–8 minutes, Big 8–12 minutes, Shorts **30–40**
 seconds. Each piece should feel finished. If we later make a
 10–20 minute "watch together" upload, it should be a clean compilation
 of complete lessons, not one lesson padded with fluff. (Some industry
@@ -618,9 +622,9 @@ then add more in the same pattern.
 5. Why sleep helps — a simple bedtime routine we can practise.
 
 When a topic can be Little or Big, write **two scripts**, not one
-fast script. The Little version uses fewer words, longer pauses, and
-three very tangible examples. The Big version adds the "why" and a
-proper step-by-step.
+crammed script. The Little version uses fewer words and three very
+tangible examples, still at a conversational pace with 1–2 s pauses.
+The Big version adds the "why" and a proper step-by-step.
 
 ---
 
