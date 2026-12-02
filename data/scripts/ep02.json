@@ -1,191 +1,358 @@
 {
   "id": "ep02",
-  "title": "A Water Cycle in a Bag",
-  "youtube_title": "How Does Rain Form? Water Cycle in a Bag | GoGo Smart Kids",
-  "short_title": "How does rain form in a bag?",
-  "board": "Evaporate, condense, rain",
-  "teaser": "Next time: we grow a bean in a jar and watch a root appear.",
-  "safety": "Try this with an adult. Use clean water only. Tape the bag to a window that does not get dangerously hot. Do not drink the water from the bag. Keep plastic bags away from very small children.",
-  "description": "Gobika, Gokul Raam and Ms. Leela tape a water bag to a sunny window and watch evaporation, condensation and rain. A simple water-cycle model for ages 6–12.",
+  "band": "little",
+  "title": "Let's Learn Colours!",
+  "youtube_title": "Let's Learn Colours! | GoGo Smart Kids | Ages 2-10",
+  "short_title": "Let's Learn Colours! | Ages 2-10",
+  "board": "Red, blue, yellow, green",
+  "teaser": "Next time, bigger kids: rain in a bag. Then we count to ten!",
+  "safety": "We look with our eyes. We do not put paint or small things in our mouth. Sit with a grown-up if you like.",
+  "description": "Gobika, Gokul Raam and Ms. Leela teach colours with simple words, a sing-song recap and 'Can you say it?' For kids, ages 2-10. Little learners: ages 2-5.",
   "lines": [
     {
       "who": "gobika",
-      "text": "Hello from GoGo Smart Kids. I am Gobika, and Gokul Raam has a zip bag and a cup of water.",
+      "text": "Hello! I am Gobika. This is my brother, Gokul Raam.",
       "scene": "title"
     },
     {
       "who": "gokul",
-      "text": "Ms. Leela promised we can make a tiny weather system on the window. Is that really possible?",
+      "text": "Welcome to GoGo Smart Kids! Today we learn colours!",
       "scene": "title"
     },
     {
       "who": "leela",
-      "text": "We can make a model. A model is a small, safe version of something big. Our bag will not be the whole sky, but it will show the same three steps: evaporation, condensation, and precipitation. That last word means rain, snow, or other water falling.",
+      "text": "Yes, little friends. Colours are all around us. Can you say colours?",
       "scene": "hook"
     },
     {
+      "who": "pause",
+      "text": "",
+      "scene": "hook",
+      "seconds": 2
+    },
+    {
       "who": "gobika",
-      "text": "Where does rain come from? My book says the sea, but I cannot see the sea from our window.",
+      "text": "Colours! I love colours.",
       "scene": "hook"
     },
     {
       "who": "leela",
-      "text": "Water moves around the Earth in a loop we call the water cycle. The Sun warms water in oceans, lakes, rivers, and even puddles. Some of that water turns into water vapour, a gas you usually cannot see. The vapour rises, cools, turns back into tiny drops, and later may fall as rain. Then the water can run back to a river or soak into soil, and the loop begins again.",
+      "text": "Let's start with red. Red, red, red. An apple can be red. Can you say red?",
       "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gokul",
-      "text": "So the water is not new each time? It is the same water, travelling?",
+      "text": "Red! I see red.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Yes, in a big sense. The Earth has been recycling water for a very long time. A drop in your tap may have been in a cloud last week, or in a river long ago. Our bag will show the travelling, not the whole planet.",
+      "text": "Good! Now blue. Blue, blue, blue. The sky can be blue. Can you say blue?",
       "scene": "classroom"
     },
     {
-      "who": "leela",
-      "text": "Safety first. An adult should help you seal and tape the bag. Use only clean water, maybe with one drop of blue food colour so you can see it. Do not drink from the bag later. Tape it to a bright window, but not onto a surface that could burn you. Keep plastic bags away from babies.",
-      "scene": "safety"
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gobika",
-      "text": "Materials: a clear zip bag, a quarter cup of water, a piece of tape, and a sunny or bright window. Optional: a drop of food colour, and a marker to draw a Sun and a cloud on the bag.",
-      "scene": "materials"
+      "text": "Blue! The sky is blue.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Now yellow. Yellow, yellow, yellow. The sun looks yellow. Can you say yellow?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gokul",
-      "text": "Step one. We pour a little water into the bag. Not too full. The water is our mini lake or sea at the bottom.",
-      "scene": "steps"
+      "text": "Yellow! The sun is yellow.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Now green. Green, green, green. A leaf can be green. Can you say green?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gobika",
-      "text": "Step two. We push out most of the extra air and zip the bag tightly, so the water cannot drip on the wall.",
-      "scene": "steps"
+      "text": "Green! The leaf is green.",
+      "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Step three. Tape the bag to the window, with the water at the bottom. If you like, draw a yellow Sun at the top and a cloud near the side. The drawings are labels, not engines. The real engine is heat and cool air.",
-      "scene": "steps"
+      "text": "Now orange. Orange, orange, orange. The fruit is orange, and the colour is orange too. Can you say orange?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gokul",
-      "text": "Do we watch it for one minute?",
-      "scene": "steps"
+      "text": "Orange! I like orange.",
+      "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "We watch, then we wait. Science often needs patience. Leave the bag for a few hours, or until the next day. Check it when the Sun has been on the window. You should see tiny drops on the upper inside of the bag.",
-      "scene": "steps"
+      "text": "And purple. Purple, purple, purple. Grapes can be purple. Can you say purple?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gobika",
-      "text": "I see them! Little drops are hanging at the top, like a foggy window in winter.",
-      "scene": "result"
+      "text": "Purple! Purple grapes.",
+      "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Those drops are condensation. The Sun warmed the water. Some liquid water became water vapour. The vapour moved up. Near the cooler top of the bag, the vapour slowed down and became liquid again. That is the same idea as steam hitting a cold lid.",
-      "scene": "result"
+      "text": "Let's look around. Point to something red. Can you point to red?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gokul",
-      "text": "And when a drop gets heavy, it runs down. That is like rain!",
-      "scene": "result"
+      "text": "I point to red!",
+      "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Yes. We call falling water precipitation. In our bag, a drop slides down the plastic and joins the water at the bottom again. That is the cycle closing. Evaporation, then condensation, then precipitation, then the water is ready to evaporate once more.",
-      "scene": "result"
+      "text": "Point to something blue. Can you point to blue?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gobika",
-      "text": "What if the window is in the shade? Will it still work?",
+      "text": "I point to blue!",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "It may still work, but more slowly, because there is less warmth. You can compare two bags, one in brighter light and one in shade, and see which makes drops first. That is a fair test: change only one thing, the light, and keep the amount of water the same.",
+      "text": "Let's say all six colours once more, slowly. Red.",
       "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 1.5
+    },
+    {
+      "who": "gobika",
+      "text": "Red.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Blue.",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 1.5
     },
     {
       "who": "gokul",
-      "text": "Is the fog I see on a cold glass in the kitchen also condensation?",
+      "text": "Blue.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "It is. Warm, slightly wet air meets a cool surface, and water becomes visible drops. Dew on grass in the morning is related too. The water cycle is not only in the sky. It leaves clues around your home.",
+      "text": "Yellow.",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 1.5
+    },
+    {
+      "who": "gobika",
+      "text": "Yellow.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Green.",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 1.5
+    },
+    {
+      "who": "gokul",
+      "text": "Green.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Orange.",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 1.5
+    },
+    {
+      "who": "gobika",
+      "text": "Orange.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Purple.",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 1.5
+    },
+    {
+      "who": "gokul",
+      "text": "Purple.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "At home you can play a colour hunt. Find one red thing. Find one blue thing. Find one yellow thing. Take it slow. Show a grown-up.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "Some of our rain falls on hills and then goes to rivers. Is that still the same cycle?",
-      "scene": "classroom"
-    },
-    {
-      "who": "leela",
-      "text": "Yes. After rain, water may soak into soil, get used by plants, sit in a lake, or flow along a river to the sea. People also collect water in tanks. From any of those places, some water can evaporate again. The path can change. The cycle continues.",
+      "text": "I will find a red cup, a blue book, and a yellow crayon.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "I will not poke a hole in the bag. I want the loop to keep going until tomorrow.",
+      "text": "I will find a green leaf, an orange fruit, and a purple crayon.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Some things have two colours. A ball can be red and blue. That is okay. We can say both colours. Red and blue.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "Let me say the journey again, slowly, so it sticks. Water at the bottom of the bag is like a tiny lake. Heat gives some of those water particles enough energy to leave the liquid and become vapour.",
+      "text": "Red and blue! I can say two colours.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "The vapour is still water. It has only changed its state, from liquid to gas. When it cools, it changes state again, from gas to liquid. Those are physical changes. Unlike our baking-soda volcano, we are not making a new substance. We are moving the same water around.",
+      "text": "If you forget a colour, just sing the song again. The song will help you remember.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Red like an apple. Blue like the sky. Yellow like the sun. Green like a leaf. Orange like a fruit. Purple like grapes. We can say them all.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "So ice, water, and vapour can all be the same substance? Ice would be the solid state.",
+      "text": "Red, blue, yellow, green, orange, purple.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Yes. Solid, liquid, and gas are the three states we meet most often in school. In this episode we watched liquid become gas, then gas become liquid. In a later episode we will look at ice, and ask why ice floats.",
+      "text": "Can you say them all, slowly?",
       "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 3
     },
     {
       "who": "gobika",
-      "text": "If I leave a plate of water on a table, it also disappears after some days. That is evaporation too, even without a bag.",
+      "text": "Red, blue, yellow, green, orange, purple!",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "It is. The bag simply traps the vapour so we can see it come back as drops. In an open room, vapour mixes into the air and may condense somewhere else, or travel far away.",
-      "scene": "classroom"
+      "text": "Wonderful. Let's sing our colour song. Sing with us.",
+      "scene": "recap"
+    },
+    {
+      "who": "gobika",
+      "text": "Red and blue, yellow too.",
+      "scene": "recap"
     },
     {
       "who": "gokul",
-      "text": "I will measure the water line with a marker at the start and at the end, to check it is the same amount, only moved.",
-      "scene": "classroom"
-    },
-    {
-      "who": "leela",
-      "text": "A fine measurement. A little may stay as droplets on the plastic, so look at both the puddle and the walls of the bag before you decide.",
-      "scene": "classroom"
-    },
-    {
-      "who": "leela",
-      "text": "Good. When you are finished, pour the water into a plant or down the sink, and recycle the bag if you can. Let us recap.",
+      "text": "Green and orange, purple too.",
       "scene": "recap"
     },
     {
       "who": "leela",
-      "text": "The Sun warms water and helps it evaporate into vapour. Vapour cools and condenses into drops. Drops fall as rain, or slide down our bag. That loop is the water cycle.",
+      "text": "Colours, colours, I see you. I see colours, yes I do!",
+      "scene": "recap"
+    },
+    {
+      "who": "gobika",
+      "text": "One more time! Red and blue, yellow too.",
+      "scene": "recap"
+    },
+    {
+      "who": "gokul",
+      "text": "Green and orange, purple too.",
       "scene": "recap"
     },
     {
       "who": "leela",
-      "text": "Question one. What do we call it when liquid water turns into water vapour?",
+      "text": "Colours, colours, I see you. I see colours, yes I do!",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Quiz time. What colour is the sky on a clear day? Can you say it?",
       "scene": "quiz"
     },
     {
@@ -196,13 +363,13 @@
     },
     {
       "who": "leela",
-      "text": "Evaporation.",
+      "text": "Blue! The sky can be blue.",
       "scene": "quiz_answer",
-      "question": "What do we call it when liquid water turns into water vapour?"
+      "question": "What colour is the sky on a clear day?"
     },
     {
       "who": "leela",
-      "text": "Question two. Tiny drops forming on the cool top of the bag is called what?",
+      "text": "What colour is a green leaf? Can you say it?",
       "scene": "quiz"
     },
     {
@@ -213,13 +380,13 @@
     },
     {
       "who": "leela",
-      "text": "Condensation.",
+      "text": "Green! A leaf can be green.",
       "scene": "quiz_answer",
-      "question": "Tiny drops forming on the cool top of the bag is called what?"
+      "question": "What colour is a green leaf?"
     },
     {
       "who": "leela",
-      "text": "Question three. What is precipitation, in everyday words?",
+      "text": "Can you name one colour we learned today?",
       "scene": "quiz"
     },
     {
@@ -230,56 +397,68 @@
     },
     {
       "who": "leela",
-      "text": "Water falling from the sky, such as rain, or, in our model, drops running back down the bag.",
+      "text": "Red, or blue, or yellow, or green, or orange, or purple. Any of these is a good answer.",
       "scene": "quiz_answer",
-      "question": "What is precipitation, in everyday words?"
+      "question": "Can you name one colour we learned today?"
     },
     {
       "who": "gobika",
-      "text": "Our window has a secret sky in a bag!",
+      "text": "I will look for colours at home.",
       "scene": "close"
     },
     {
       "who": "gokul",
-      "text": "Next time I want to grow something living, not only water drops.",
+      "text": "Me too! Red door. Blue book. Yellow sun.",
       "scene": "close"
     },
     {
       "who": "leela",
-      "text": "Next time we will grow a bean in a jar, and meet a root and a shoot. Thank you for learning with GoGo Smart Kids.",
+      "text": "Yes. Colours are all around you. Thank you for learning with GoGo Smart Kids. Bye bye!",
       "scene": "close"
     }
   ],
   "short_lines": [
     {
-      "who": "gokul",
-      "text": "Can we really make rain inside a zip bag on the window?",
+      "who": "gobika",
+      "text": "Today we learn colours! Can you say colours?",
       "scene": "hook"
     },
     {
-      "who": "gobika",
-      "text": "Ms. Leela says it is a model of the water cycle, not the whole sky.",
-      "scene": "hook"
+      "who": "pause",
+      "text": "",
+      "scene": "hook",
+      "seconds": 2
     },
     {
       "who": "leela",
-      "text": "The Sun warms the water. Some of it evaporates and becomes water vapour.",
-      "scene": "steps"
+      "text": "Red, red, red. Can you say red?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
     },
     {
       "who": "gokul",
-      "text": "Then tiny drops appear at the top of the bag.",
-      "scene": "result"
+      "text": "Blue, blue, blue. The sky can be blue.",
+      "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "That is condensation. When a drop grows heavy, it slides down like rain. Evaporate, condense, rain, again and again.",
+      "text": "Yellow sun, green leaf, orange fruit, purple grapes. Sing with us: red and blue, yellow too!",
       "scene": "result"
     },
     {
       "who": "gobika",
-      "text": "Watch the full water-cycle experiment, with safety and steps, on our channel.",
+      "text": "Full colour song, slowly, on our channel. For kids, ages 2 to 10.",
       "scene": "quiz"
+    },
+    {
+      "who": "gobika",
+      "text": "Come and say it with us, slowly and kindly, on GoGo Smart Kids.",
+      "scene": "close"
     }
   ]
 }

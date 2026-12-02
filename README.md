@@ -5,8 +5,10 @@ Automated study-help cartoons for the YouTube channel
 (`UCPuF9N6npxcGVcYZUfb4e4w`).
 
 Gobika (elder sister), Gokul Raam (younger brother) and their teacher
-Ms. Leela explain one school idea per episode: science projects, maths,
-geography and history, for ages 6–12, in English (en-IN voices).
+Ms. Leela teach ages 2 to 10 (pre-school to Class 5), in English (en-IN voices).
+Little-band days (ages 2–5) cover colours, numbers, ABC, shapes and good habits.
+Big-band days (ages 6–10) cover simple science, easy maths, geography, history
+and the solar system. The two bands alternate day by day.
 
 This is a **public** repo so GitHub Actions standard Linux minutes stay
 free. It is a sibling of the private Naveen Daily pipeline, not a copy
@@ -14,7 +16,7 @@ of that channel. Do not upload kids videos to Naveen Daily.
 
 ## What it makes
 
-- One **8–12 minute** 16:9 long video a day, plus one **45–60 second** Short.
+- One 16:9 long video a day (**5–8 min** little band, **8–12 min** big band) plus one **45–60 second** Short.
 - Locked character art, unique classroom props per lesson (to stay on
   the right side of YouTube’s inauthentic-content rules).
 - `selfDeclaredMadeForKids: true`. Uploads stay **private** until you

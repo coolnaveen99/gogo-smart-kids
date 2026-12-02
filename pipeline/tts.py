@@ -9,7 +9,7 @@ import edge_tts
 
 from pipeline.config import VOICES
 
-GAP = 0.28
+GAP = 0.35
 QUIZ_PAUSE = 5.0
 
 
@@ -57,9 +57,18 @@ def _ts(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s:06.3f}".replace(".", ",")
 
 
-def synthesize(lines: list[dict], work: Path) -> tuple[Path, list[dict], float]:
+def voices_for(band: str = "big") -> dict:
+    out = {k: dict(v) for k, v in VOICES.items()}
+    if band == "little":
+        for v in out.values():
+            v["rate"] = "-15%"
+    return out
+
+
+def synthesize(lines: list[dict], work: Path, band: str = "big") -> tuple[Path, list[dict], float]:
     """Return (audio.wav, timed lines, duration). Each timed item has start, end, text, who, scene."""
     work.mkdir(parents=True, exist_ok=True)
+    voices = voices_for(band)
     wavs: list[Path] = []
     timed: list[dict] = []
     t = 0.0
@@ -79,7 +88,7 @@ def synthesize(lines: list[dict], work: Path) -> tuple[Path, list[dict], float]:
                 continue
             if not text:
                 continue
-            voice = VOICES.get(who) or VOICES["leela"]
+            voice = voices.get(who) or voices["leela"]
             mp3 = work / f"l{i:03d}.mp3"
             wav = work / f"l{i:03d}.wav"
             loop.run_until_complete(_speak(text, voice, mp3))

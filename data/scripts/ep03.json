@@ -1,186 +1,260 @@
 {
   "id": "ep03",
-  "title": "Grow a Bean in a Jar",
-  "youtube_title": "How Does a Seed Grow? Bean in a Jar | GoGo Smart Kids",
-  "short_title": "How does a bean seed start to grow?",
-  "board": "Seed, root, shoot",
-  "teaser": "Next time: a balloon shows us invisible electric charge.",
-  "safety": "Wash hands after handling seeds and soil or cotton. Do not eat experimental beans. Keep glass jars where they cannot be knocked over. An adult should help with water.",
-  "description": "Gobika and Gokul Raam grow a bean in a jar with Ms. Leela and learn what a seed needs: water, air, and the right temperature, then light for the green shoot.",
+  "band": "big",
+  "title": "A Water Cycle in a Bag",
+  "youtube_title": "How Does Rain Form? Water Cycle in a Bag | GoGo Smart Kids | Ages 2-10",
+  "short_title": "How does rain form in a bag? | Ages 2-10",
+  "board": "Evaporate, condense, rain",
+  "teaser": "Next time, little friends learn numbers 1 to 10.",
+  "safety": "Do this with an adult. Use clean water only. Tape the bag to a safe window. Do not drink the water from the bag. Keep plastic bags away from very little children.",
+  "description": "Gobika, Gokul Raam and Ms. Leela make a water cycle in a bag and learn evaporation, condensation and rain, in simple words. For kids, ages 2-10. Bigger kids: ages 6-10. Adult help needed.",
   "lines": [
     {
       "who": "gobika",
-      "text": "Welcome to GoGo Smart Kids. Today a quiet bean is going to become a tiny plant, right where we can see it.",
+      "text": "Hello from GoGo Smart Kids. I am Gobika. Gokul has a zip bag and some water.",
       "scene": "title"
     },
     {
       "who": "gokul",
-      "text": "I always thought seeds were asleep forever until someone put them in a garden. Is a seed alive?",
+      "text": "Ms. Leela, can we really make rain in a bag?",
       "scene": "title"
     },
     {
       "who": "leela",
-      "text": "A dry seed is alive, but it is resting. Inside is a baby plant and a little store of food. When the seed gets water, air, and a suitable temperature, it can start to grow. We call that start germination.",
+      "text": "We can make a model. A model is a small, safe copy of something big. Our bag is not the whole sky. But it can show three steps. Evaporation. Condensation. Rain.",
       "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Can you say evaporation?",
+      "scene": "hook"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "hook",
+      "seconds": 2
     },
     {
       "who": "gobika",
-      "text": "Do we need soil? I wanted to watch the roots, and soil hides them.",
+      "text": "Evaporation!",
       "scene": "hook"
     },
     {
       "who": "leela",
-      "text": "Soil is useful in a garden because it holds water and minerals. For this lesson we will use a clear jar and damp cotton or paper towel, so the root is visible. The bean still gets water and air. Later, a plant in a garden will also need minerals from soil.",
+      "text": "The Sun warms water in the sea, in lakes, and in puddles. Some water turns into a gas, called water vapour. You usually cannot see it. That change is evaporation.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "What comes out first, the root or the green leaf?",
+      "text": "Then the vapour goes up?",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Usually the root comes first. The root grows down, or toward gravity, to hold the plant and to take in water. Then a shoot grows up, toward the light. Down and up: two jobs, two directions.",
+      "text": "Yes. High up it is cooler. The vapour turns back into tiny drops. That is condensation. Can you say condensation?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
+    },
+    {
+      "who": "gokul",
+      "text": "Condensation!",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Safety: wash your hands after the activity. Do not eat the beans from the jar. If you use a glass jar, an adult should set it in a steady place. Add water carefully so you do not flood the seed.",
+      "text": "When drops get heavy, they fall. We call that precipitation. In everyday words, that is rain, or snow. Can you say rain?",
+      "scene": "classroom"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "classroom",
+      "seconds": 2
+    },
+    {
+      "who": "gobika",
+      "text": "Rain! I like rain.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Then water can run to a river or sit in a puddle, and the loop can start again. That loop is the water cycle.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Safety first. An adult should help you. Use clean water. Do not drink from the bag. Tape it to a bright, safe window. Keep plastic bags away from babies.",
       "scene": "safety"
     },
     {
       "who": "gobika",
-      "text": "We need a clear jar, cotton or paper towel, a few dried beans, and water. Choose whole beans sold for growing or cooking, not cooked ones. Cooked beans will not grow.",
+      "text": "We need a clear bag, a little water, tape, and a window. A tiny drop of food colour is optional, so we can see the water.",
       "scene": "materials"
     },
     {
       "who": "gokul",
-      "text": "Step one. We wet the cotton so it is damp, like a squeezed sponge, not dripping.",
+      "text": "Step one. Pour a little water into the bag. This is our tiny lake.",
       "scene": "steps"
     },
     {
       "who": "gobika",
-      "text": "Step two. We press the cotton against the side of the jar and tuck a bean between the cotton and the glass, so we can watch it.",
+      "text": "Step two. Zip the bag tightly, so it cannot drip.",
       "scene": "steps"
     },
     {
       "who": "leela",
-      "text": "Step three. Rest the jar in a bright place, but not on a burning hot windowsill. Check every day. If the cotton dries, an adult adds a little water. We wait. Germination is not instant.",
+      "text": "Step three. Tape the bag to the window, with the water at the bottom. Now we wait. Science likes patience. Check the bag after some hours, or the next day.",
       "scene": "steps"
     },
     {
       "who": "gokul",
-      "text": "On day one, nothing. On day two, the bean looks fatter!",
+      "text": "I see tiny drops at the top of the bag!",
       "scene": "result"
     },
     {
       "who": "leela",
-      "text": "The bean absorbed water. It swelled. Inside, the resting plant is waking, and it begins to use its stored food.",
+      "text": "Those drops are condensation. The Sun warmed the water. Some water became vapour. At the cooler top, the vapour became liquid again.",
       "scene": "result"
     },
     {
       "who": "gobika",
-      "text": "Then a pale root pushed down. Later a green shoot went up, and tiny leaves opened.",
+      "text": "And when a drop gets heavy, it slides down. That is like rain!",
       "scene": "result"
     },
     {
       "who": "leela",
-      "text": "The green colour comes from chlorophyll, which helps a leaf catch light and make food. Early on, the seedling uses food stored in the seed. As leaves grow, the plant can make more food with light, air, and water. That is why a plant does not need to be ‘fed’ like a pet, but it does need light and water.",
+      "text": "Yes. In our bag, the drop joins the water at the bottom again. Evaporate. Condense. Rain. Then the cycle can happen once more.",
       "scene": "result"
     },
     {
       "who": "gokul",
-      "text": "What if we give it no water?",
+      "text": "Is this the same water, just moving?",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Then germination usually will not start, or the seedling will wilt. Water is not optional. But too much water, so the cotton is soaked and airless, can also harm the seed, because living parts need air too.",
+      "text": "Yes, in a simple way. The Earth has been moving water around for a very long time. Ice, liquid water, and vapour can all be water. They are different states of the same substance.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "And if we put the jar in a dark cupboard?",
+      "text": "If the window is in the shade, will it still work?",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "The root may still appear, because germination can begin without strong light. The shoot may grow tall and pale as it searches. Leaves need light to stay healthy and green. You can test this with two jars: one in the light, one in the dark, with the same water.",
+      "text": "It may work more slowly, because there is less warmth. You can try two bags, one in the light and one in the shade, with the same amount of water. Change only one thing. That is a fair test.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Fog on a cold glass is condensation too, right?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Warm, wet air meets a cool surface, and you see drops. The water cycle leaves clues at home, not only in the sky.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Let me tell the journey once more, slowly. Water at the bottom of the bag is like a tiny lake. Heat gives some of that water enough energy to leave the liquid and become vapour.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "Let us talk about the inside of a bean. If I could peek, I would see a tiny plant and packed food. That food is why a seedling can start life before its leaves are ready to make more food.",
+      "text": "The vapour is still water. It has only changed its state, from liquid to gas.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Yes. In many beans you can even split a soaked seed carefully, with an adult, and see two halves, which are food stores, and a little embryo plant. We only split a spare seed, never the one we want to grow in the jar.",
+      "text": "Yes. When it cools, it changes state again, from gas to liquid. Those are physical changes. We are not making a new substance. We are moving the same water around.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "Why do farmers soak some seeds before planting?",
+      "text": "So ice, water, and vapour can all be the same substance? Ice would be the solid state.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Soaking can speed up the first drink of water. It is not magic, and not all seeds should be soaked the same way. Our lesson is simply: water helps a resting seed wake.",
+      "text": "Yes. Solid, liquid, and gas are the three states we meet most often in school. In this episode we watched liquid become gas, then gas become liquid.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "I want to keep a diary: Day one, swollen. Day two, root. Day four, shoot. Day six, leaves. If I miss a day, I will still write what I see next.",
+      "text": "If I leave a plate of water on a table, it also goes after some days. That is evaporation too, even without a bag.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "That is real scientific recording. You can also measure the root with a paper strip and compare two beans in the same jar.",
+      "text": "It is. The bag simply traps the vapour so we can see it come back as drops. In an open room, vapour mixes into the air.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "When the plant gets bigger, should we move it to soil?",
+      "text": "I will mark the water line at the start and at the end, to check the water has only moved.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "If you want it to live a long life, yes, an adult can plant it in a pot with soil, gently, so the roots are not torn. Our jar is a window for learning. Soil then offers minerals and a stronger home.",
+      "text": "A fine measurement. Look at both the puddle and the walls of the bag before you decide.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "Plants also need space and kind handling. I will not pull the root to ‘help’ it down.",
+      "text": "After rain, water may soak into soil, sit in a lake, or flow to the sea. Then some water can evaporate again.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Please don’t. The root knows its job. Our job is to give water, air, and light, and then to watch.",
-      "scene": "classroom"
-    },
-    {
-      "who": "gokul",
-      "text": "If one bean never grows, that is still data. Maybe it was hurt, or too wet, or not a living seed.",
+      "text": "Yes. The path can change. The cycle continues. That is why we call it a cycle — it can go around and around.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Exactly. Scientists do not hide a seed that failed. They try again, and they keep honest notes.",
+      "text": "Remember the three words. Evaporation, when water becomes vapour. Condensation, when vapour becomes drops. Precipitation, when water falls, like rain.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Evaporation. Condensation. Rain.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "Plants really do have jobs. Root down, shoot up, leaves for light.",
+      "text": "I will say them again. Evaporation. Condensation. Rain.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "When you finish, pour the water on a plant or down the sink. Let us recap, in a little song.",
       "scene": "recap"
     },
     {
       "who": "leela",
-      "text": "Yes. A seed holds a baby plant and food. With water, air, and a suitable temperature it germinates. The root takes water. The shoot and leaves reach for light. Let us quiz.",
+      "text": "The Sun warms water, up it goes. Vapour rises, then it slows. Drops come back, like tiny rain. Then the cycle starts again.",
+      "scene": "recap"
+    },
+    {
+      "who": "gobika",
+      "text": "The Sun warms water, up it goes.",
+      "scene": "recap"
+    },
+    {
+      "who": "gokul",
+      "text": "Drops come back, like tiny rain.",
       "scene": "recap"
     },
     {
       "who": "leela",
-      "text": "Question one. What word means a seed starting to grow?",
+      "text": "Question one. What do we call it when liquid water turns into vapour? Can you say it?",
       "scene": "quiz"
     },
     {
@@ -191,13 +265,13 @@
     },
     {
       "who": "leela",
-      "text": "Germination.",
+      "text": "Evaporation.",
       "scene": "quiz_answer",
-      "question": "What word means a seed starting to grow?"
+      "question": "What do we call it when liquid water turns into vapour?"
     },
     {
       "who": "leela",
-      "text": "Question two. Which part usually grows down first?",
+      "text": "Question two. Tiny drops at the top of the bag are called what? Can you say it?",
       "scene": "quiz"
     },
     {
@@ -208,13 +282,13 @@
     },
     {
       "who": "leela",
-      "text": "The root.",
+      "text": "Condensation.",
       "scene": "quiz_answer",
-      "question": "Which part usually grows down first?"
+      "question": "Tiny drops at the top of the bag are called what?"
     },
     {
       "who": "leela",
-      "text": "Question three. Name two things a seed needs to start germinating.",
+      "text": "Question three. What is precipitation, in everyday words?",
       "scene": "quiz"
     },
     {
@@ -225,51 +299,57 @@
     },
     {
       "who": "leela",
-      "text": "Water, and air, and a suitable temperature. Light becomes especially important as leaves grow.",
+      "text": "Water falling, such as rain. In our bag, it is the drop that slides back down.",
       "scene": "quiz_answer",
-      "question": "Name two things a seed needs to start germinating."
+      "question": "What is precipitation, in everyday words?"
     },
     {
       "who": "gobika",
-      "text": "I will draw our bean every day, like a plant diary.",
+      "text": "Our window has a tiny sky in a bag!",
       "scene": "close"
     },
     {
       "who": "leela",
-      "text": "A perfect scientist’s habit. Next time, we meet a force you cannot see: static electricity, with a balloon. Thank you for learning with GoGo Smart Kids.",
+      "text": "Yes. Thank you for learning with GoGo Smart Kids. Next, we will count from 1 to 10. Bye bye!",
       "scene": "close"
     }
   ],
   "short_lines": [
     {
       "who": "gokul",
-      "text": "Is a dry bean alive, or is it just food?",
+      "text": "Can we make rain in a zip bag?",
       "scene": "hook"
     },
     {
       "who": "leela",
-      "text": "It is alive, but resting. Inside is a baby plant and a store of food.",
+      "text": "Yes, as a model of the water cycle. Can you say water cycle?",
       "scene": "hook"
     },
     {
+      "who": "pause",
+      "text": "",
+      "scene": "hook",
+      "seconds": 2
+    },
+    {
       "who": "gobika",
-      "text": "We tuck it in a jar against damp cotton, so we can see the root.",
+      "text": "The Sun warms the water. Some of it evaporates.",
       "scene": "steps"
     },
     {
-      "who": "gokul",
-      "text": "The root grows down. Later a green shoot grows up.",
-      "scene": "result"
-    },
-    {
       "who": "leela",
-      "text": "That start is called germination. Water, air, and a suitable temperature wake the seed. Leaves will need light.",
+      "text": "Vapour cools and condenses. Drops slide down like rain.",
       "scene": "result"
     },
     {
-      "who": "gobika",
-      "text": "Full bean-in-a-jar lesson, day by day, on our channel.",
+      "who": "gokul",
+      "text": "Full experiment, step by step, on our channel. For kids, ages 2 to 10.",
       "scene": "quiz"
+    },
+    {
+      "who": "gokul",
+      "text": "Come and say it with us, slowly and kindly, on GoGo Smart Kids.",
+      "scene": "close"
     }
   ]
 }

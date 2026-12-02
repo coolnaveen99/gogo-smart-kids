@@ -90,17 +90,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.short_only:
         long_path, srt, long_dur = render_long(ep, script, work)
-        print(f"Long video {long_path} {long_dur:.1f}s  ok={duration_ok('long', long_dur)}")
+        print(f"Long video {long_path} {long_dur:.1f}s  ok={duration_ok('long', long_dur, ep.get('band') or 'big')}")
     if not args.long_only:
         short_path, short_dur = render_short(ep, script, work)
-        print(f"Short {short_path} {short_dur:.1f}s  ok={duration_ok('short', short_dur)}")
+        print(f"Short {short_path} {short_dur:.1f}s  ok={duration_ok('short', short_dur, ep.get('band') or 'big')}")
 
     do_upload = args.upload and not args.skip_upload
     if do_upload and not up.has_secrets():
         print("Skipping upload: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN are not set.")
         do_upload = False
     if do_upload:
-        tags = ["GoGo Smart Kids", "science for kids", "CBSE", ep.get("subject") or "science", "Ms. Leela"]
+        tags = ["GoGo Smart Kids", "for kids", "ages 2-10", "preschool", "kids learning", ep.get("band") or "kids", ep.get("subject") or "learning", "Ms. Leela", "Gobika", "Gokul Raam"]
         if long_path:
             vid = up.upload_video(
                 long_path,

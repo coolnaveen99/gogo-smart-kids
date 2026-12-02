@@ -5,7 +5,10 @@ import subprocess
 from pathlib import Path
 
 from pipeline.art import scene_frame, short_frame
-from pipeline.config import LONG_MAX_S, LONG_MIN_S, OUT, SHORT_MAX_S, SHORT_MIN_S
+from pipeline.config import (
+    BIG_LONG_MAX_S, BIG_LONG_MIN_S, LITTLE_LONG_MAX_S, LITTLE_LONG_MIN_S,
+    OUT, SHORT_MAX_S, SHORT_MIN_S,
+)
 from pipeline.tts import synthesize, write_srt
 
 
@@ -39,7 +42,7 @@ def _write_concat(timed: list[dict], frames: list[Path], dest: Path) -> None:
 
 def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
     lines = list(script["lines"])
-    audio, timed, dur = synthesize(lines, work / "tts")
+    audio, timed, dur = synthesize(lines, work / "tts", ep.get("band") or "big")
     frames_dir = work / "frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
     frames: list[Path] = []
@@ -68,7 +71,7 @@ def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
 
 def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
     lines = list(script.get("short_lines") or script["lines"][:6])
-    audio, timed, dur = synthesize(lines, work / "short_tts")
+    audio, timed, dur = synthesize(lines, work / "short_tts", ep.get("band") or "big")
     # If too long, the first lines still play because mux uses -shortest; prefer 45-60s scripts.
     frames_dir = work / "short_frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
@@ -84,7 +87,9 @@ def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
     return out, dur
 
 
-def duration_ok(kind: str, seconds: float) -> bool:
+def duration_ok(kind: str, seconds: float, band: str = "big") -> bool:
     if kind == "short":
-        return SHORT_MIN_S <= seconds <= SHORT_MAX_S + 8  # small slack for gaps
-    return LONG_MIN_S - 15 <= seconds <= LONG_MAX_S + 15
+        return SHORT_MIN_S <= seconds <= SHORT_MAX_S + 8
+    if band == "little":
+        return LITTLE_LONG_MIN_S - 15 <= seconds <= LITTLE_LONG_MAX_S + 15
+    return BIG_LONG_MIN_S - 15 <= seconds <= BIG_LONG_MAX_S + 15

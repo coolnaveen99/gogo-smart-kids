@@ -1,265 +1,303 @@
 {
   "id": "ep05",
-  "title": "Magnet Treasure Hunt",
-  "youtube_title": "What Will a Magnet Pull? Treasure Hunt | GoGo Smart Kids",
-  "short_title": "What will a magnet pull?",
-  "board": "Magnetic or not?",
-  "teaser": "Next time: we stack colours in a sugar-water rainbow tower.",
-  "safety": "Use a classroom or fridge magnet, not industrial magnets. Keep magnets away from very small children who might swallow them, and away from cards, computers, and medical implants. An adult should supervise. Do not put a magnet in your mouth.",
-  "description": "Gobika and Gokul Raam sort a treasure box with Ms. Leela: some metals are magnetic, others are not. Poles and a first look at compasses. Ages 6–12.",
+  "band": "big",
+  "title": "Grow a Bean in a Jar",
+  "youtube_title": "How Does a Seed Grow? Bean in a Jar | GoGo Smart Kids | Ages 2-10",
+  "short_title": "How does a bean seed grow? | Ages 2-10",
+  "board": "Seed, root, shoot",
+  "teaser": "Next time, little friends learn ABC and letter sounds.",
+  "safety": "Wash hands after touching seeds or cotton. Do not eat the beans from the jar. An adult should help with the glass jar and the water.",
+  "description": "Gobika, Gokul Raam and Ms. Leela grow a bean in a jar and learn what a seed needs, in simple step-by-step words. For kids, ages 2-10. Bigger kids: ages 6-10.",
   "lines": [
     {
-      "who": "gokul",
-      "text": "Welcome to GoGo Smart Kids. I have a magnet and a box of mixed treasure: paper clips, coins, a pencil, a rubber, a key, and some aluminium foil.",
+      "who": "gobika",
+      "text": "Welcome to GoGo Smart Kids. Today a quiet bean will start to grow, where we can see it.",
       "scene": "title"
+    },
+    {
+      "who": "gokul",
+      "text": "Ms. Leela, is a dry bean alive? It looks asleep.",
+      "scene": "title"
+    },
+    {
+      "who": "leela",
+      "text": "A dry seed is alive, but it is resting. Inside is a baby plant, and a little store of food. When the seed gets water, air, and a suitable temperature, it can start to grow. That start is called germination. Can you say germination?",
+      "scene": "hook"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "hook",
+      "seconds": 2
     },
     {
       "who": "gobika",
-      "text": "I predict the magnet will pull every metal thing. A coin is metal, so it should jump.",
-      "scene": "title"
-    },
-    {
-      "who": "leela",
-      "text": "A clear prediction. Let us test it carefully. A magnet can pull some materials without touching them. That pull is a magnetic force. But not every metal is magnetic. That surprise is the heart of today’s lesson.",
+      "text": "Germination!",
       "scene": "hook"
     },
     {
       "who": "gokul",
-      "text": "How can two metals be different like that?",
-      "scene": "hook"
-    },
-    {
-      "who": "leela",
-      "text": "Materials are made of different kinds of atoms arranged in different ways. Iron, and many steels that contain iron, are strongly magnetic in everyday life. A typical Indian one-rupee test can vary, but aluminium foil, and many copper or brass objects, are not pulled by a fridge magnet. We will not guess. We will sort.",
+      "text": "Does the root come first, or the leaf?",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Safety: only a small classroom or fridge magnet. Tiny powerful magnets are a swallowing danger and can hurt if two are clipped on skin. Keep magnets off phones, bank cards, and computers. If someone at home has a medical implant, ask an adult before using magnets nearby.",
+      "text": "Usually the root comes first. The root grows down, to hold the plant and to take in water. Then a shoot grows up, toward the light. Down and up. Two jobs. Two directions.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Safety: wash your hands after we finish. Do not eat these beans. An adult should set a glass jar in a steady place and add water carefully.",
       "scene": "safety"
     },
     {
       "who": "gobika",
-      "text": "Materials: one bar or fridge magnet, a tray, and a mixed collection: paper clips, a steel spoon if an adult allows, foil, paper, a wooden pencil, a rubber, a plastic lid, and a few coins. We will make two labels: Magnetic, and Not magnetic.",
+      "text": "We need a clear jar, cotton or a paper towel, a few dried beans, and water. Use dry beans, not cooked beans. Cooked beans will not grow.",
       "scene": "materials"
     },
     {
       "who": "gokul",
-      "text": "Step one. We test one object at a time. We bring the magnet close, and we record whether it is pulled.",
+      "text": "Step one. Wet the cotton so it is damp, like a squeezed sponge. Not dripping.",
       "scene": "steps"
     },
     {
       "who": "gobika",
-      "text": "The paper clip jumped on! The foil did not. The pencil did not. The rubber did not.",
+      "text": "Step two. Press the cotton to the side of the jar. Tuck a bean between the cotton and the glass, so we can watch it.",
+      "scene": "steps"
+    },
+    {
+      "who": "leela",
+      "text": "Step three. Rest the jar in a bright, safe place. Check it every day. If the cotton dries, an adult adds a little water. We wait. Germination is not instant.",
+      "scene": "steps"
+    },
+    {
+      "who": "gokul",
+      "text": "On day one, nothing. On day two, the bean looks fatter!",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "The bean drank water and swelled. Inside, the resting plant is waking. It starts to use its stored food.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "Then a pale root pushed down. Later a green shoot went up, and tiny leaves opened.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "The green colour comes from chlorophyll, which helps a leaf catch light and make food. Early on, the seedling uses food stored in the seed. Later, leaves can make more food with light, air, and water.",
       "scene": "result"
     },
     {
       "who": "gokul",
-      "text": "Some coins barely moved, and one did not move at all. My prediction was wrong. Not every metal is magnetic.",
-      "scene": "result"
-    },
-    {
-      "who": "leela",
-      "text": "That is a successful experiment: the world corrected a guess. Scientists like a corrected guess. Many steels are magnetic because of iron. Aluminium is a metal, yet it is not attracted in this way. Plastic, wood, rubber, and paper are not magnetic either.",
-      "scene": "result"
-    },
-    {
-      "who": "gobika",
-      "text": "The magnet has two ends. One end pushed the other magnet away.",
+      "text": "What if we give it no water?",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Every magnet has two poles, called north and south. Opposite poles attract. The same poles repel, or push apart. If you hang a magnet so it can turn, it can line up with the Earth’s own magnetic field. That is the idea behind a compass. We will build a simple compass in a later episode, with an adult and a needle.",
-      "scene": "classroom"
-    },
-    {
-      "who": "gokul",
-      "text": "So the Earth is a bit like a giant magnet?",
-      "scene": "classroom"
-    },
-    {
-      "who": "leela",
-      "text": "The Earth has a magnetic field, yes. That is why a compass can help people find direction. We should still use maps and an adult when we travel. A fridge magnet is only a tiny hint of that big idea.",
+      "text": "Then it usually will not start, or it will wilt. Water is needed. But too much water, with no air, can also harm the seed. Damp is good. Soaking wet is not.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "Let us sort our treasure again by a table with two columns, so our results are easy to read later.",
-      "scene": "classroom"
-    },
-    {
-      "who": "gokul",
-      "text": "Magnetic: paper clip, some steel pins, maybe a steel key. Not magnetic: pencil, rubber, plastic lid, foil, and some coins.",
+      "text": "And if the jar is in the dark?",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "If a coin is tricky, write ‘weak or none’ rather than forcing a yes or no. Some objects are mixtures, or have only a little magnetic metal.",
+      "text": "A root may still appear. The shoot may grow tall and pale as it searches. Leaves need light to stay healthy and green. You can test two jars: one in the light, one in the dark, with the same water.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I will draw the bean each day, like a plant diary.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Let us talk about the inside of a bean. If we could peek, we would see a tiny plant and packed food. That food is why a seedling can start life before its leaves are ready to make more food.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Why do some people soak seeds before planting?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Soaking can speed up the first drink of water. It is not magic, and not all seeds should be soaked the same way. Our lesson is simply this: water helps a resting seed wake.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "Can a magnet pull a clip through a piece of paper?",
+      "text": "I will keep a diary. Day one, swollen. Day two, root. Day four, shoot. Day six, leaves.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Often yes. Magnetic force can act through many non-magnetic materials, like paper, glass, or a thin table. That is why a clip on top of a notebook may still slide when a magnet moves underneath. Try it, and then try a thicker book, and see when the pull becomes too weak.",
+      "text": "That is real scientific recording. You can also measure the root with a paper strip and compare two beans in the same jar.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "I tried two magnets. When I turned one around, the feeling changed from a pull to a push.",
+      "text": "When the plant gets bigger, should we move it to soil?",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "You found the poles. Mark one end with a small sticker, after you test, so you can remember which way it likes to face. Do not smash magnets together hard; they can chip.",
+      "text": "If you want it to live a long life, an adult can plant it in a pot with soil, gently, so the roots are not torn. Our jar is a window for learning. Soil then offers minerals and a stronger home.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "People long ago used magnetic stones, called lodestones, and later compasses, to find their way.",
+      "text": "If one bean never grows, that is still information. Maybe it was hurt, or too wet, or not a living seed.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Yes, and we should tell that story with care: a compass is a tool, and people also used the Sun, stars, and landmarks. In our episode on maps, we will practise north, south, east and west together.",
+      "text": "Exactly. Scientists do not hide a seed that failed. They try again, and they keep honest notes.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "I will keep the magnet in a tin, away from my brother’s small toys.",
+      "text": "Plants have jobs. Root down. Shoot up. Leaves for light.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Thank you. Storage is part of safety, just like the experiment itself.",
-      "scene": "classroom"
-    },
-    {
-      "who": "gokul",
-      "text": "I want to try a paper-clip chain. If one clip sticks to the magnet, can it hold a second clip, and a third?",
+      "text": "Yes. Remember those three jobs, and you will remember this lesson.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Often yes, for a few clips. Magnetism can be induced in iron or steel for a while, so a hanging clip can act a little like a magnet itself. Count how many you can hold before the chain falls.",
+      "text": "Remember the order. First the seed rests. Then it drinks water. Then the root grows down. Then the shoot grows up. Then the leaves open to the light.",
       "scene": "classroom"
     },
     {
       "who": "gobika",
-      "text": "That would make a lovely number for our results table: longest chain, three trials, then an average.",
-      "scene": "classroom"
-    },
-    {
-      "who": "leela",
-      "text": "Beautiful. Repeating a test, and averaging, is a habit you will use in later maths lessons too.",
+      "text": "Rest, water, root, shoot, leaves.",
       "scene": "classroom"
     },
     {
       "who": "gokul",
-      "text": "I will also test whether the magnet still works through a glass of water, without dropping the magnet in.",
+      "text": "I will write those five words in my plant diary.",
       "scene": "classroom"
     },
     {
       "who": "leela",
-      "text": "Hold it against the outside of the glass and see if a clip inside moves. If you ever drop a magnet in water, dry it with an adult, because some magnets can rust.",
-      "scene": "classroom"
-    },
-    {
-      "who": "leela",
-      "text": "Recap: a magnet pulls some materials, especially many iron or steel objects, without needing a wire or a battery. Not all metals are magnetic. Magnets have two poles. Same poles push, opposite poles pull.",
+      "text": "A perfect habit. Let's recap, in a little chant.",
       "scene": "recap"
     },
     {
       "who": "leela",
-      "text": "Question one. Does a magnet pull every metal?",
-      "scene": "quiz"
-    },
-    {
-      "who": "pause",
-      "text": "",
-      "scene": "quiz",
-      "seconds": 5
-    },
-    {
-      "who": "leela",
-      "text": "No. Aluminium foil is metal, but a fridge magnet will not pull it like a paper clip.",
-      "scene": "quiz_answer",
-      "question": "Does a magnet pull every metal?"
-    },
-    {
-      "who": "leela",
-      "text": "Question two. What happens when the same poles of two magnets face each other?",
-      "scene": "quiz"
-    },
-    {
-      "who": "pause",
-      "text": "",
-      "scene": "quiz",
-      "seconds": 5
-    },
-    {
-      "who": "leela",
-      "text": "They push apart, or repel.",
-      "scene": "quiz_answer",
-      "question": "What happens when the same poles of two magnets face each other?"
-    },
-    {
-      "who": "leela",
-      "text": "Question three. Name one everyday object that is often magnetic.",
-      "scene": "quiz"
-    },
-    {
-      "who": "pause",
-      "text": "",
-      "scene": "quiz",
-      "seconds": 5
-    },
-    {
-      "who": "leela",
-      "text": "A steel paper clip, or many steel spoons. Always test, and do not swallow magnets.",
-      "scene": "quiz_answer",
-      "question": "Name one everyday object that is often magnetic."
+      "text": "Seed at rest, then water, then air. Root goes down, with gentle care. Shoot goes up, to find the light. A little plant grows tall and bright.",
+      "scene": "recap"
     },
     {
       "who": "gobika",
-      "text": "I am making a treasure map of our tests for the fridge door.",
+      "text": "Root goes down, with gentle care.",
+      "scene": "recap"
+    },
+    {
+      "who": "gokul",
+      "text": "Shoot goes up, to find the light.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. What word means a seed starting to grow? Can you say it?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Germination.",
+      "scene": "quiz_answer",
+      "question": "What word means a seed starting to grow?"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. Which part usually grows down first?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "The root.",
+      "scene": "quiz_answer",
+      "question": "Which part usually grows down first?"
+    },
+    {
+      "who": "leela",
+      "text": "Question three. Name two things a seed needs to start germinating.",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Water, and air, and a suitable temperature. Light becomes very important as the leaves grow.",
+      "scene": "quiz_answer",
+      "question": "Name two things a seed needs to start germinating."
+    },
+    {
+      "who": "gobika",
+      "text": "I will not pull the root. The root knows its job.",
       "scene": "close"
     },
     {
       "who": "leela",
-      "text": "Next time, we pour coloured sugar water into a tower of layers, and meet a new word: density. Thank you for learning with GoGo Smart Kids.",
+      "text": "Yes. We give water, air, and light, and then we watch. Thank you for learning with GoGo Smart Kids. Bye bye!",
       "scene": "close"
     }
   ],
   "short_lines": [
     {
-      "who": "gobika",
-      "text": "I predicted a magnet would pull every metal. Was I right?",
+      "who": "gokul",
+      "text": "Is a dry bean alive?",
       "scene": "hook"
     },
     {
-      "who": "gokul",
-      "text": "The paper clip jumped. The aluminium foil did not.",
+      "who": "leela",
+      "text": "Yes. It is resting. With water, air and warmth, it can germinate. Can you say germination?",
+      "scene": "hook"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "hook",
+      "seconds": 2
+    },
+    {
+      "who": "gobika",
+      "text": "The root grows down. The shoot grows up toward the light.",
       "scene": "result"
     },
     {
       "who": "leela",
-      "text": "Not every metal is magnetic. We test, we sort, and a corrected guess is good science.",
-      "scene": "result"
-    },
-    {
-      "who": "gokul",
-      "text": "Magnets also have two poles: opposite poles pull, same poles push.",
-      "scene": "classroom"
-    },
-    {
-      "who": "leela",
-      "text": "Join our magnet treasure hunt, with safety rules, on the channel.",
+      "text": "Watch the full bean-in-a-jar lesson on our channel. For kids, ages 2 to 10.",
       "scene": "quiz"
+    },
+    {
+      "who": "gobika",
+      "text": "Come and say it with us, slowly and kindly, on GoGo Smart Kids.",
+      "scene": "close"
     }
   ]
 }
