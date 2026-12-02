@@ -10,7 +10,8 @@
     "goal": "Acid + base = a gas",
     "props": "posted science pilot",
     "youtube_title": "Baking-Soda Volcano, Properly | GoGo Smart Kids | Ages 2-10",
-    "short_title": "Baking-Soda Volcano, Properly | Ages 2-10"
+    "short_title": "Baking-Soda Volcano, Properly | Ages 2-10",
+    "posted": true
   },
   {
     "id": "ep02",
@@ -23,7 +24,8 @@
     "goal": "Red, blue, yellow, green",
     "props": "paint pots",
     "youtube_title": "Let's Learn Colours! | GoGo Smart Kids | Ages 2-10",
-    "short_title": "Let's Learn Colours! | Ages 2-10"
+    "short_title": "Let's Learn Colours! | Ages 2-10",
+    "posted": true
   },
   {
     "id": "ep03",
@@ -36,7 +38,8 @@
     "goal": "Evaporate, condense, rain",
     "props": "zip bag on a window",
     "youtube_title": "A Water Cycle in a Bag | GoGo Smart Kids | Ages 2-10",
-    "short_title": "A Water Cycle in a Bag | Ages 2-10"
+    "short_title": "A Water Cycle in a Bag | Ages 2-10",
+    "posted": true
   },
   {
     "id": "ep04",
@@ -49,7 +52,8 @@
     "goal": "Count with me, 1 to 10",
     "props": "number cards",
     "youtube_title": "Numbers 1 to 10 | GoGo Smart Kids | Ages 2-10",
-    "short_title": "Numbers 1 to 10 | Ages 2-10"
+    "short_title": "Numbers 1 to 10 | Ages 2-10",
+    "posted": true
   },
   {
     "id": "ep05",

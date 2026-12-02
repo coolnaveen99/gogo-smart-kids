@@ -94,7 +94,7 @@ def synthesize(lines: list[dict], work: Path, band: str = "big") -> tuple[Path, 
             loop.run_until_complete(_speak(text, voice, mp3))
             _to_wav(mp3, wav)
             dur = _probe(wav)
-            timed.append({**line, "start": t, "end": t + dur, "text": text, "who": who, "scene": scene})
+            timed.append({**line, "start": t, "end": t + dur + GAP, "text": text, "who": who, "scene": scene})
             t += dur
             wavs.append(wav)
             gap = work / f"g{i:03d}.wav"

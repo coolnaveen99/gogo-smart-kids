@@ -22,19 +22,62 @@ def _mux(images_txt: Path, audio: Path, dest: Path, size: str) -> None:
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
             "-vf", f"scale={size}:flags=lanczos,fps=30",
             "-c:a", "aac", "-b:a", "128k",
-            "-shortest", "-movflags", "+faststart",
+            "-t", f"{_probe(audio):.3f}",
+            "-movflags", "+faststart",
             str(dest),
         ],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
 
-def _write_concat(timed: list[dict], frames: list[Path], dest: Path) -> None:
+def _probe(path: Path) -> float:
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+        text=True,
+    ).strip()
+    return float(out)
+
+
+def _pad_short(audio: Path, timed: list[dict], frames: list[Path], work: Path, min_s: float) -> tuple[Path, list[dict], list[Path], float]:
+    """Hold the last frame and add silence so a Short reaches the 45s floor."""
+    dur = _probe(audio)
+    if dur >= min_s or not frames:
+        return audio, timed, frames, dur
+    pad = (min_s - dur) + 0.05
+    sil = work / "end_pad.wav"
+    subprocess.check_call(
+        ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{pad:.3f}",
+         "-c:a", "pcm_s16le", str(sil)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    listing = work / "pad_concat.txt"
+    listing.write_text(f"file '{audio.resolve()}'\nfile '{sil.resolve()}'\n", encoding="utf-8")
+    padded = work / "narration_padded.wav"
+    subprocess.check_call(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(padded)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    last = timed[-1]
+    t0 = float(last.get("end") or dur)
+    timed = list(timed) + [{"who": "pause", "text": "", "scene": last.get("scene") or "close", "start": t0, "end": t0 + pad}]
+    frames = list(frames) + [frames[-1]]
+    return padded, timed, frames, _probe(padded)
+
+
+def _write_concat(timed: list[dict], frames: list[Path], dest: Path, min_dur: float | None = None) -> None:
     lines = []
+    total = 0.0
+    last_dur = 0.0
     for item, frame in zip(timed, frames):
         dur = max(0.12, float(item["end"]) - float(item["start"]))
         lines.append(f"file '{frame.resolve()}'\n")
         lines.append(f"duration {dur:.3f}\n")
+        total += dur
+        last_dur = dur
+    if min_dur is not None and frames and total < min_dur:
+        last_dur = last_dur + (min_dur - total)
+        lines[-1] = f"duration {last_dur:.3f}\n"
+        total = min_dur
     if frames:
         lines.append(f"file '{frames[-1].resolve()}'\n")
     dest.write_text("".join(lines), encoding="utf-8")
@@ -62,7 +105,7 @@ def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
         frames.append(path)
         last, key_prev = path, key
     listing = work / "long.txt"
-    _write_concat(timed, frames, listing)
+    _write_concat(timed, frames, listing, min_dur=_probe(audio))
     out = OUT / f"{ep['id']}_long.mp4"
     _mux(listing, audio, out, "1920:1080")
     srt = write_srt(timed, OUT / f"{ep['id']}_en.srt")
@@ -80,8 +123,9 @@ def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
         path = frames_dir / f"{i:03d}.png"
         short_frame(ep, item.get("scene") or "hook", item.get("who") or "gobika", item.get("text") or "").convert("RGB").save(path, quality=90)
         frames.append(path)
+    audio, timed, frames, dur = _pad_short(audio, timed, frames, work, SHORT_MIN_S)
     listing = work / "short.txt"
-    _write_concat(timed, frames, listing)
+    _write_concat(timed, frames, listing, min_dur=_probe(audio))
     out = OUT / f"{ep['id']}_short.mp4"
     _mux(listing, audio, out, "1080:1920")
     return out, dur

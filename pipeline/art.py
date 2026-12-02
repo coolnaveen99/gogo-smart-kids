@@ -306,7 +306,7 @@ def short_frame(ep: dict, scene: str, who: str, caption: str) -> Image.Image:
     d.rectangle((0, 0, SW, 160), fill=c["teal"] + (255,))
     # Keep main text out of Shorts overlays (top 15% = 288px, bottom 25% = 1440px).
     d.text((40, 310), "GoGo Smart Kids", font=font(True, 36), fill=c["teal"])
-    title = ep.get("short_title") or ep.get("title") or ""
+    title = ep.get("title") or ""
     y = 360
     tf = font(True, 50 if is_little(ep) else 44)
     for line in _wrap(d, title, tf, 900)[:2]:
