@@ -109,11 +109,11 @@ def main(argv: list[str] | None = None) -> int:
                 tags,
                 srt=srt,
             )
-            record(ep["id"], "long", vid, config.PRIVACY_STATUS if hasattr(config,"PRIVACY_STATUS") else "public", str(long_path.relative_to(ROOT)))
+            record(ep["id"], "long", vid, "public", str(long_path.relative_to(ROOT)))
         if short_path:
             stitle = (ep.get("short_title") or ep["title"])[:100]
             vid = up.upload_video(short_path, stitle, ep.get("description") or ep["title"], tags, is_short=True)
-            record(ep["id"], "short", vid, config.PRIVACY_STATUS if hasattr(config,"PRIVACY_STATUS") else "public", str(short_path.relative_to(ROOT)))
+            record(ep["id"], "short", vid, "public", str(short_path.relative_to(ROOT)))
     else:
         print("Render only. No upload.")
     return 0
