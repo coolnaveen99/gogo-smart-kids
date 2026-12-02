@@ -60,9 +60,9 @@ naveen-daily-shorts Google Cloud project.
 
 ## GitHub Actions
 
-`.github/workflows/daily.yml` can render at 5:00 PM IST. Dispatch starts
-with **skip upload** on. Uploads happen only when you uncheck that and
-the three `YT_*` secrets are set. Videos still go up as private.
+`.github/workflows/daily.yml` runs at 5:00 PM IST and uploads the next
+unposted scripted episode (starting at ep02). Videos stay **private**.
+You can still tick skip upload on a manual dispatch to render only.
 
 ## Voices
 

@@ -1,8 +1,7 @@
 name: GoGo Smart Kids daily
 
 on:
-  # 5:00 PM Asia/Calcutta. Safe to leave enabled: upload is skipped without secrets,
-  # and videos stay private when a token is present.
+  # 5:00 PM Asia/Calcutta. Upload is on; videos stay private until reviewed.
   schedule:
     - cron: "30 11 * * *"
   workflow_dispatch:
@@ -12,10 +11,10 @@ on:
         required: false
         type: string
       skip_upload:
-        description: "Render only"
+        description: "Render only (no upload)"
         required: false
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: gogo-smart-kids
