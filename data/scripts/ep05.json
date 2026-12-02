@@ -1,0 +1,265 @@
+{
+  "id": "ep05",
+  "title": "Magnet Treasure Hunt",
+  "youtube_title": "What Will a Magnet Pull? Treasure Hunt | GoGo Smart Kids",
+  "short_title": "What will a magnet pull?",
+  "board": "Magnetic or not?",
+  "teaser": "Next time: we stack colours in a sugar-water rainbow tower.",
+  "safety": "Use a classroom or fridge magnet, not industrial magnets. Keep magnets away from very small children who might swallow them, and away from cards, computers, and medical implants. An adult should supervise. Do not put a magnet in your mouth.",
+  "description": "Gobika and Gokul Raam sort a treasure box with Ms. Leela: some metals are magnetic, others are not. Poles and a first look at compasses. Ages 6–12.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Welcome to GoGo Smart Kids. I have a magnet and a box of mixed treasure: paper clips, coins, a pencil, a rubber, a key, and some aluminium foil.",
+      "scene": "title"
+    },
+    {
+      "who": "gobika",
+      "text": "I predict the magnet will pull every metal thing. A coin is metal, so it should jump.",
+      "scene": "title"
+    },
+    {
+      "who": "leela",
+      "text": "A clear prediction. Let us test it carefully. A magnet can pull some materials without touching them. That pull is a magnetic force. But not every metal is magnetic. That surprise is the heart of today’s lesson.",
+      "scene": "hook"
+    },
+    {
+      "who": "gokul",
+      "text": "How can two metals be different like that?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Materials are made of different kinds of atoms arranged in different ways. Iron, and many steels that contain iron, are strongly magnetic in everyday life. A typical Indian one-rupee test can vary, but aluminium foil, and many copper or brass objects, are not pulled by a fridge magnet. We will not guess. We will sort.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Safety: only a small classroom or fridge magnet. Tiny powerful magnets are a swallowing danger and can hurt if two are clipped on skin. Keep magnets off phones, bank cards, and computers. If someone at home has a medical implant, ask an adult before using magnets nearby.",
+      "scene": "safety"
+    },
+    {
+      "who": "gobika",
+      "text": "Materials: one bar or fridge magnet, a tray, and a mixed collection: paper clips, a steel spoon if an adult allows, foil, paper, a wooden pencil, a rubber, a plastic lid, and a few coins. We will make two labels: Magnetic, and Not magnetic.",
+      "scene": "materials"
+    },
+    {
+      "who": "gokul",
+      "text": "Step one. We test one object at a time. We bring the magnet close, and we record whether it is pulled.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "The paper clip jumped on! The foil did not. The pencil did not. The rubber did not.",
+      "scene": "result"
+    },
+    {
+      "who": "gokul",
+      "text": "Some coins barely moved, and one did not move at all. My prediction was wrong. Not every metal is magnetic.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "That is a successful experiment: the world corrected a guess. Scientists like a corrected guess. Many steels are magnetic because of iron. Aluminium is a metal, yet it is not attracted in this way. Plastic, wood, rubber, and paper are not magnetic either.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "The magnet has two ends. One end pushed the other magnet away.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Every magnet has two poles, called north and south. Opposite poles attract. The same poles repel, or push apart. If you hang a magnet so it can turn, it can line up with the Earth’s own magnetic field. That is the idea behind a compass. We will build a simple compass in a later episode, with an adult and a needle.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "So the Earth is a bit like a giant magnet?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "The Earth has a magnetic field, yes. That is why a compass can help people find direction. We should still use maps and an adult when we travel. A fridge magnet is only a tiny hint of that big idea.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Let us sort our treasure again by a table with two columns, so our results are easy to read later.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Magnetic: paper clip, some steel pins, maybe a steel key. Not magnetic: pencil, rubber, plastic lid, foil, and some coins.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "If a coin is tricky, write ‘weak or none’ rather than forcing a yes or no. Some objects are mixtures, or have only a little magnetic metal.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Can a magnet pull a clip through a piece of paper?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Often yes. Magnetic force can act through many non-magnetic materials, like paper, glass, or a thin table. That is why a clip on top of a notebook may still slide when a magnet moves underneath. Try it, and then try a thicker book, and see when the pull becomes too weak.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I tried two magnets. When I turned one around, the feeling changed from a pull to a push.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "You found the poles. Mark one end with a small sticker, after you test, so you can remember which way it likes to face. Do not smash magnets together hard; they can chip.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "People long ago used magnetic stones, called lodestones, and later compasses, to find their way.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes, and we should tell that story with care: a compass is a tool, and people also used the Sun, stars, and landmarks. In our episode on maps, we will practise north, south, east and west together.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I will keep the magnet in a tin, away from my brother’s small toys.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Thank you. Storage is part of safety, just like the experiment itself.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try a paper-clip chain. If one clip sticks to the magnet, can it hold a second clip, and a third?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Often yes, for a few clips. Magnetism can be induced in iron or steel for a while, so a hanging clip can act a little like a magnet itself. Count how many you can hold before the chain falls.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "That would make a lovely number for our results table: longest chain, three trials, then an average.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Beautiful. Repeating a test, and averaging, is a habit you will use in later maths lessons too.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I will also test whether the magnet still works through a glass of water, without dropping the magnet in.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Hold it against the outside of the glass and see if a clip inside moves. If you ever drop a magnet in water, dry it with an adult, because some magnets can rust.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Recap: a magnet pulls some materials, especially many iron or steel objects, without needing a wire or a battery. Not all metals are magnetic. Magnets have two poles. Same poles push, opposite poles pull.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. Does a magnet pull every metal?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "No. Aluminium foil is metal, but a fridge magnet will not pull it like a paper clip.",
+      "scene": "quiz_answer",
+      "question": "Does a magnet pull every metal?"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. What happens when the same poles of two magnets face each other?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "They push apart, or repel.",
+      "scene": "quiz_answer",
+      "question": "What happens when the same poles of two magnets face each other?"
+    },
+    {
+      "who": "leela",
+      "text": "Question three. Name one everyday object that is often magnetic.",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "A steel paper clip, or many steel spoons. Always test, and do not swallow magnets.",
+      "scene": "quiz_answer",
+      "question": "Name one everyday object that is often magnetic."
+    },
+    {
+      "who": "gobika",
+      "text": "I am making a treasure map of our tests for the fridge door.",
+      "scene": "close"
+    },
+    {
+      "who": "leela",
+      "text": "Next time, we pour coloured sugar water into a tower of layers, and meet a new word: density. Thank you for learning with GoGo Smart Kids.",
+      "scene": "close"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "I predicted a magnet would pull every metal. Was I right?",
+      "scene": "hook"
+    },
+    {
+      "who": "gokul",
+      "text": "The paper clip jumped. The aluminium foil did not.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "Not every metal is magnetic. We test, we sort, and a corrected guess is good science.",
+      "scene": "result"
+    },
+    {
+      "who": "gokul",
+      "text": "Magnets also have two poles: opposite poles pull, same poles push.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Join our magnet treasure hunt, with safety rules, on the channel.",
+      "scene": "quiz"
+    }
+  ]
+}

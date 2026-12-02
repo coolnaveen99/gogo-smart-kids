@@ -1,0 +1,240 @@
+{
+  "id": "ep06",
+  "title": "Sugar-Water Rainbow Tower",
+  "youtube_title": "Why Do Sugar-Water Colours Stack? Density Tower | GoGo Smart Kids",
+  "short_title": "Why do sugar-water colours stack?",
+  "board": "Density in layers",
+  "teaser": "Next time: we light a small LED with a battery and clay, with an adult.",
+  "safety": "An adult should mix and pour. Do not taste the coloured water or the dyes. Food colour can stain clothes and tables; use a tray. Wipe spills so the floor is not slippery.",
+  "description": "Ms. Leela, Gobika and Gokul Raam build a sugar-water density tower and learn why some liquids sit on top of others. Ages 6–12. Do not taste.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Hello from GoGo Smart Kids. Today our table looks like an art class: five glasses, sugar, and colours.",
+      "scene": "title"
+    },
+    {
+      "who": "gobika",
+      "text": "I want a rainbow in one tall glass. If I pour everything quickly, will the colours just mix into brown?",
+      "scene": "title"
+    },
+    {
+      "who": "leela",
+      "text": "They will mix if we rush. If we change how much sugar is dissolved in each cup, we change the density. Density means how much material is packed into a certain space. A thicker, heavier-for-its-size layer can sit under a lighter layer, like a careful stack of blankets.",
+      "scene": "hook"
+    },
+    {
+      "who": "gokul",
+      "text": "Is honey denser than water? Honey sits under water in some drinks.",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Often yes, honey has a lot of sugar packed in, so a spoonful is heavier than the same spoon of water. We will dissolve different amounts of sugar in the same amount of water, dye each cup, and pour slowly.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Safety: do not taste this rainbow. Food colour is for looking, not for drinking in this experiment. An adult mixes and pours. Work on a tray. Clean spills so no one slips.",
+      "scene": "safety"
+    },
+    {
+      "who": "gobika",
+      "text": "Materials: five small cups, one tall clear glass, sugar, water, a spoon, and four or five food colours. A syringe or a spoon helps pouring slowly down the side.",
+      "scene": "materials"
+    },
+    {
+      "who": "gokul",
+      "text": "Step one. We put the same amount of water in four cups, and we add no sugar to the first, one spoon to the next, two spoons, then three or four spoons. An adult stirs until the sugar dissolves as much as it can.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "Step two. We colour them in a rainbow order, maybe purple for the most sugar, then blue, green, yellow, and red for the least sugar, or another order you like. The colour is a label for the amount of sugar.",
+      "scene": "steps"
+    },
+    {
+      "who": "leela",
+      "text": "Step three, the gentle part. Pour the densest, most sugary colour into the tall glass first. Then pour the next one slowly over the back of a spoon, so it spreads and does not dive in like a waterfall. Wait a moment, then add the next. Patience makes layers.",
+      "scene": "steps"
+    },
+    {
+      "who": "gokul",
+      "text": "It is working! Stripes! The colours are sitting on each other.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "When I poured too fast, one layer punched through and mixed. So the trick is slow pouring, and starting with the densest liquid at the bottom.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. Each layer is still a liquid. They can mix if we stir. They stay in a tower when the lower layer is denser, and we do not disturb them. If two layers have almost the same density, they may blur.",
+      "scene": "result"
+    },
+    {
+      "who": "gokul",
+      "text": "Does this happen in the real world, not only in a glass?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes, in gentle ways. Fresh water can sit above saltier water in some seas and estuaries for a time. Warm air can sit above cooler air. These are bigger, more complicated stories, but density is part of them. Our glass is a clear, small model.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "If I add a grape or a small object, would it float at a certain layer?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Sometimes a small object sinks until it reaches a layer dense enough to support it. That is a lovely extension, done over a tray, with an adult, and still no tasting.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Let me explain density in one more way. Imagine two school bags of the same size. One is packed with books, the other with a few notebooks. The book bag is heavier, so it is denser.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "That picture helps. Sugar dissolved in water is like adding more ‘books’ into the same bag. The cup looks just as full, yet it can be heavier than a cup of plain water.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "We could check that with a kitchen scale, if an adult helps. Same volume, different mass.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Mass is how much stuff is there. Volume is the space it takes. Density is mass compared with volume. You do not need the formula today, only the idea.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "If I stir the rainbow, I will lose the tower. Mixing makes a new, in-between density, and the stripes disappear.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "That is a useful last test, done on purpose, over the tray, after you have looked and maybe drawn the stripes. Then you can see that layers are not locked forever.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Oil and water also form layers, but we will not add oil today, because cleaning is harder, and we already have a clear sugar model.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Wise. One variable at a time is enough. You may read later that oil is less dense than water and usually sits on top, but that is a different lesson, with different safety.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "I will photograph the tower, then pour it into the sink with plenty of water, not into a plant.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Good. Food colour does not belong on leaves. Clean the cups with an adult, and wash your hands.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Recap: density is how packed a material is. More dissolved sugar makes the water denser. Denser layers sit lower if we pour slowly. Colour only helps us see.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. What did sugar change in the water?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Its density. More sugar, packed into the same cup, makes a denser liquid.",
+      "scene": "quiz_answer",
+      "question": "What did sugar change in the water?"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. Which layer should be poured first, the densest or the lightest?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "The densest, at the bottom.",
+      "scene": "quiz_answer",
+      "question": "Which layer should be poured first, the densest or the lightest?"
+    },
+    {
+      "who": "leela",
+      "text": "Question three. May we drink the rainbow tower?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "No. Do not taste the experiment, especially once food colour is in it.",
+      "scene": "quiz_answer",
+      "question": "May we drink the rainbow tower?"
+    },
+    {
+      "who": "gokul",
+      "text": "I want to try a slower pour next time, so even more stripes stay.",
+      "scene": "close"
+    },
+    {
+      "who": "leela",
+      "text": "Next time, with an adult, we will light a small LED using a battery and clay, and learn what a circuit is. Thank you for learning with GoGo Smart Kids.",
+      "scene": "close"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "Can we stack colours in one glass without them turning brown?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Yes, if each layer has a different density. More sugar makes denser water.",
+      "scene": "hook"
+    },
+    {
+      "who": "gokul",
+      "text": "Pour the densest layer first, then the next, slowly, over a spoon.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "Stripes appear! If we pour too fast, they mix.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "Do not taste the tower. Watch the full density lesson on our channel.",
+      "scene": "quiz"
+    }
+  ]
+}

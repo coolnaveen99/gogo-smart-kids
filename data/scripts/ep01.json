@@ -1,0 +1,275 @@
+{
+  "id": "ep01",
+  "title": "Baking-Soda Volcano, Properly",
+  "youtube_title": "Why Does a Baking-Soda Volcano Fizz? | GoGo Smart Kids",
+  "short_title": "Why does a baking-soda volcano fizz?",
+  "board": "Acid + base = a gas",
+  "teaser": "Next time: we make a water cycle in a bag on the window.",
+  "safety": "Try this only with an adult. Use only vinegar and baking soda. Work on a tray or outdoors. Do not taste anything. Keep it away from eyes. Do not mix in other household chemicals.",
+  "description": "Gobika and Gokul Raam make a baking-soda volcano with Ms. Leela and learn why it fizzes. The foam is carbon dioxide, not lava. For ages 6–12. Adult supervision required.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Hello! I am Gobika, and this is my brother, Gokul Raam. Welcome to GoGo Smart Kids.",
+      "scene": "title"
+    },
+    {
+      "who": "gokul",
+      "text": "Today we are making a baking-soda volcano. But Ms. Leela says we must learn why it fizzes, not just watch it bubble.",
+      "scene": "title"
+    },
+    {
+      "who": "leela",
+      "text": "That is right. A good science project always asks: what is happening, and why? Come to the table.",
+      "scene": "hook"
+    },
+    {
+      "who": "gobika",
+      "text": "Ms. Leela, when the foam shoots up, is that real lava?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "A very important question. No. Real lava is melted rock from inside the Earth. It is dangerously hot. Our foam is cool, and it is made in a kitchen tray. We are only copying the shape of a volcano, so we can study a chemical change safely.",
+      "scene": "hook"
+    },
+    {
+      "who": "gokul",
+      "text": "So what are we really making, then?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "We are mixing a safe acid with a safe base. Vinegar is a weak acid. It is mostly water, with a little acetic acid, the sour part. Baking soda is a base. Its scientific name is sodium bicarbonate. When an acid and a base meet in this way, they can make a salt, water, and a gas.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "A gas? I cannot see a gas.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "You will see the bubbles. Each bubble is a tiny pocket of carbon dioxide, the same gas we breathe out, and the same gas that puts the fizz in soda water. The gas wants more space, so it rushes up and carries the liquid with it. That is the fountain.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I wrote that down. Acid plus base can make a gas called carbon dioxide.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Excellent. Before anyone opens a bottle, we stop for safety. Science is kind when it is careful.",
+      "scene": "safety"
+    },
+    {
+      "who": "leela",
+      "text": "An adult must be with you. Use only vinegar and baking soda. Stand the model on a tray, or work outside, because it will overflow. Do not taste the mixture. Do not get it in your eyes. If it spills, wipe it with a cloth and wash your hands. We will not add bleach, cleaners, or mystery powders. Those can be harmful.",
+      "scene": "safety"
+    },
+    {
+      "who": "gobika",
+      "text": "We have a tray, a plastic bottle, a little modelling clay or a paper cone for the mountain, half a cup of vinegar, two spoons of baking soda, and a spoon. Optional: one drop of dish soap, only if an adult agrees, to make thicker foam, and a drop of food colour. Colour is only for show. It does not make the gas.",
+      "scene": "materials"
+    },
+    {
+      "who": "gokul",
+      "text": "Step one. We stand the bottle in the middle of the tray and build a cone around it, leaving the mouth of the bottle open at the top. The cone is just the costume. The science happens inside the bottle.",
+      "scene": "steps"
+    },
+    {
+      "who": "leela",
+      "text": "Well said, Gokul. The mountain shape helps us remember real volcanoes, but the reaction does not need a cone. It would fizz in a plain cup too.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "Step two. We put two spoons of baking soda into the bottle. It looks like a quiet white powder. Nothing happens yet, because the powder is only a base. It is waiting for the acid.",
+      "scene": "steps"
+    },
+    {
+      "who": "gokul",
+      "text": "I almost poured the vinegar in from high up!",
+      "scene": "steps"
+    },
+    {
+      "who": "leela",
+      "text": "Thank you for pausing. Step three, the safety way: an adult holds the vinegar in a small jug and pours it slowly into the bottle. Stand back a little. Watch the mouth of the bottle, not your friend’s face.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "There it goes! Fizz, fizz, and the foam is climbing out into the tray.",
+      "scene": "result"
+    },
+    {
+      "who": "gokul",
+      "text": "It looks like a tiny eruption. But we know it is not lava.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "Let us name what we are seeing. The acetic acid in the vinegar is reacting with sodium bicarbonate. They rearrange. New substances appear: a kind of salt dissolved in water, and carbon dioxide gas. A change that makes new substances is called a chemical change. The powder and the vinegar you started with are not the same as the foam and the gas you have now.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "If I only stirred sand in water, would that be a chemical change too?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "No. Sand in water is a mixture. You can often dry the sand and get it back. That is a physical change. In our volcano, you cannot unsplash the foam and get the same vinegar and powder back again. The particles have joined in a new way.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Why do people sometimes add soap?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "A tiny drop of dish soap, added by an adult, traps the carbon dioxide in more bubbles, so the foam looks thicker and last a little longer. The soap is not the acid, and it is not the base. It is only a bubble-helper. You do not need it for the science to be true.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "And real volcanoes? If this is not lava, what makes a real one erupt?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Inside the Earth, rock can melt and become magma. Gases are trapped in that magma. When the pressure is high enough, magma and those gases are pushed up a vent. On the surface, magma is called lava. That process uses heat and pressure deep underground. Our tray has no magma, no heat like that, and no danger like that. We must never pretend a kitchen experiment is a real eruption.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I am glad we used a tray. The foam stayed off the floor.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "That is good laboratory habit: contain the mess, then clean it. Rinse the bottle, pour the leftover foam down the sink with plenty of water, and wash your hands. Vinegar and baking soda are used in cooking, but the leftover foam is not a drink.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Can I try a second run with warm vinegar? Will it be faster?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Often, yes. Many reactions go a little faster when the liquids are warmer, because the particles move more and meet more often. An adult can compare cool vinegar and slightly warm vinegar in two cups. Do not use boiling water. We are not cooking, and we do not want steam burns.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "So today I learned three big ideas. Vinegar is an acid. Baking soda is a base. Together they can make carbon dioxide gas, and that gas makes the fizz.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "And a fourth: this is a chemical change, not real lava. Let us check with a short quiz. I will ask a question, then pause, so you can say the answer out loud.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. What gas makes the bubbles in a baking-soda volcano?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Carbon dioxide. We often write it as C O two. Those bubbles are not air from the room, and they are not lava gas from the Earth.",
+      "scene": "quiz_answer",
+      "question": "What gas makes the bubbles in a baking-soda volcano?"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. Vinegar is an acid. What kind of substance is baking soda in this experiment?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "A base. Baking soda is a safe base called sodium bicarbonate. Acids and bases can react and make new substances.",
+      "scene": "quiz_answer",
+      "question": "Vinegar is an acid. What kind of substance is baking soda in this experiment?"
+    },
+    {
+      "who": "leela",
+      "text": "Question three. Why is our foam not real lava?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Real lava is melted rock, and it is extremely hot. Our foam is a cool mixture made by a kitchen chemical reaction on a tray. Same mountain shape, completely different science.",
+      "scene": "quiz_answer",
+      "question": "Why is our foam not real lava?"
+    },
+    {
+      "who": "gobika",
+      "text": "I get it now. The fun is not only the fizz. The fun is knowing why.",
+      "scene": "close"
+    },
+    {
+      "who": "gokul",
+      "text": "Next time, can we make weather in a bag?",
+      "scene": "close"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Next time we will make a water cycle in a bag on a sunny window, and watch evaporation and rain. Thank you for learning with GoGo Smart Kids. Goodbye!",
+      "scene": "close"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "Why does a baking-soda volcano fizz? Is the foam real lava?",
+      "scene": "hook"
+    },
+    {
+      "who": "gokul",
+      "text": "It looks like an eruption, but we have to ask what is really happening.",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Real lava is melted rock, and it is extremely hot. Our foam is a cool, safe chemical change on a tray.",
+      "scene": "hook"
+    },
+    {
+      "who": "gobika",
+      "text": "Vinegar is a weak acid. Baking soda is a base.",
+      "scene": "steps"
+    },
+    {
+      "who": "leela",
+      "text": "When they mix, they make carbon dioxide gas. The gas blows bubbles, and the foam rises. That is the fizz.",
+      "scene": "result"
+    },
+    {
+      "who": "gokul",
+      "text": "Quiz: what gas is in the bubbles? Think… then watch the full step-by-step lesson on our channel.",
+      "scene": "quiz"
+    }
+  ]
+}

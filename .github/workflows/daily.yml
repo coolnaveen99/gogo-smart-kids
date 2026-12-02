@@ -1,0 +1,77 @@
+name: GoGo Smart Kids daily
+
+on:
+  # 5:00 PM Asia/Calcutta. Safe to leave enabled: upload is skipped without secrets,
+  # and videos stay private when a token is present.
+  schedule:
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Optional episode id, for example ep01"
+        required: false
+        type: string
+      skip_upload:
+        description: "Render only"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: gogo-smart-kids
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Render long video and Short
+        id: run
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ -n "${{ inputs.episode }}" ]; then
+            ARGS+=(--episode "${{ inputs.episode }}")
+          fi
+          if [ "${{ inputs.skip_upload }}" = "true" ]; then
+            ARGS+=(--skip-upload)
+          else
+            ARGS+=(--upload)
+          fi
+          python -m pipeline.run "${ARGS[@]+"${ARGS[@]}"}"
+
+      - name: Commit posted.csv if it changed
+        if: always()
+        run: |
+          set -euo pipefail
+          git add data/posted.csv data/state.json || true
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record uploaded GoGo episode"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.secrets/
+out/
+*.pyc
+.DS_Store

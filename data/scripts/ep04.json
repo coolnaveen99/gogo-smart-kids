@@ -1,0 +1,265 @@
+{
+  "id": "ep04",
+  "title": "Balloon Static",
+  "youtube_title": "Why Does a Balloon Stick to Your Hair? | GoGo Smart Kids",
+  "short_title": "Why does a balloon stick to hair?",
+  "board": "Charge can attract",
+  "teaser": "Next time: we hunt for things a magnet will pull.",
+  "safety": "Do this with an adult nearby. Use a rubber balloon, not near power plugs, wires, or water. Do not rub a balloon on anyone who does not want it. Stop if skin feels uncomfortable. Never try this with mains electricity.",
+  "description": "Ms. Leela helps Gobika and Gokul Raam rub a balloon and see static electricity attract hair and paper. A safe charge lesson for ages 6–12.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Hello, GoGo Smart Kids. I rubbed a balloon on my sleeve, and now it is clinging to the wall. Is it magic?",
+      "scene": "title"
+    },
+    {
+      "who": "gokul",
+      "text": "It also made a few strands of Gobika’s hair stand up. She looked surprised.",
+      "scene": "title"
+    },
+    {
+      "who": "leela",
+      "text": "Not magic: static electricity. Everything is made of tiny particles. Some of them carry an electric charge. There are two kinds we will name today: positive and negative. The same charges push away. Different charges pull together. Rubbing can move charges from one thing to another.",
+      "scene": "hook"
+    },
+    {
+      "who": "gobika",
+      "text": "So the balloon stole something from my hair?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "In a simple way, yes. Rubbing the balloon on dry hair or a woollen sleeve can move negative charges onto the balloon. Then the balloon and the hair have different charge, so they attract. Hair may lift toward the balloon. A wall can also attract a charged balloon for a little while.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Why does it stop after a few minutes?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "The extra charges slowly leak away, especially if the air is humid, meaning a bit wet. Dry days often show static more clearly. The charges are not gone from the world; they have just spread out again.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Safety is serious here. We are playing with a balloon, not with wall sockets. Stay away from plugs, frayed wires, and water. Do not use this lesson to investigate household electricity. An adult should be nearby. Be gentle with other people’s hair.",
+      "scene": "safety"
+    },
+    {
+      "who": "gobika",
+      "text": "Materials: a rubber balloon, a dry woollen cloth or dry hair, and tiny pieces of paper. A clean, dry wall helps too.",
+      "scene": "materials"
+    },
+    {
+      "who": "gokul",
+      "text": "Step one. Blow up the balloon and tie it. Step two. Rub it quickly on the cloth or hair about ten times in the same direction.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "Step three. Hold the balloon near the small paper bits, or near my braid, or near the wall, and watch.",
+      "scene": "steps"
+    },
+    {
+      "who": "gokul",
+      "text": "The paper jumped! Some bits stuck to the balloon.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "That is attraction. The charged balloon pulled on bits of paper that were light enough to move. If you have two balloons rubbed the same way, they may push apart, because they carry the same kind of charge. Same charges repel. Different charges attract.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "I heard a tiny crackle.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Sometimes charges jump back through the air as a very small spark. A tiny balloon spark is usually harmless, but it is a clue that charge was there. A thunderstorm spark is the same family of idea, but hugely bigger and dangerous. We never go outside to ‘test’ lightning.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Is this the same electricity that runs a lamp?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "It is the same kind of charge, but in a lamp the charges flow along a path we call a current, in a designed circuit. Static means the charges sit on a surface for a while, rather than flowing steadily. We will build a safe battery circuit in another episode. Not today, and never with wall power.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Let us try a second test. If I rub the balloon and hold it near a thin stream of water from a tap, will the stream bend?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Often, yes, a little, because the charged balloon can attract the water stream. Do this over a sink, with an adult, and keep the balloon and dry hands away from the tap fittings. Turn the water to a thin, gentle stream only.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Why does my plastic ruler sometimes pick up paper after I rub it on my skirt?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Same family of idea. Many insulating materials, like some plastics, can hold charge after rubbing. A metal spoon usually will not keep the charge in the same way, because charge can move through metal more easily and spread away into your hand.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "So metals and plastics behave differently with static, just as they did with magnets, but the reasons are not the same.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Well noticed. Magnetic force and electric charge are both invisible, yet they are not the same force. A balloon will not sort iron from aluminium the way a magnet does. A magnet will not make your hair stand up the way a charged balloon can.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "On a rainy day our balloon was weaker. That matches what you said about humid air.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Water in the air helps charge leak off. If an experiment ‘fails’ on a wet day, write the weather in your notes. The failure is information.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I will not chase anyone with a balloon. We ask before we rub a sleeve or hair.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "That is good manners and good safety together. Science does not need to surprise people unkindly.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "I will write a small rule card for our drawer: Balloon static is for dry days, dry hair or cloth, and paper bits. No plugs, no water, no chasing people.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "And I will try the wall test and the paper test, then compare which one lasts longer, and whether the room feels dry.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Those are fair comparisons. Keep the balloon the same, and change only one thing, like the surface you test, or the weather you record.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "If I hear a crackle, I will remember it is a tiny jump of charge, and I will not look for a bigger spark.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Curiosity should stay inside the safety fence we set at the start.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Let us recap. Rubbing can move charge. Same charges push apart. Different charges pull together. A balloon can attract hair or paper until the charge leaks away.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. What do we call this ‘sticky balloon’ electricity?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Static electricity.",
+      "scene": "quiz_answer",
+      "question": "What do we call this ‘sticky balloon’ electricity?"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. Do two objects with the same charge pull together or push apart?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "They push apart. We say they repel.",
+      "scene": "quiz_answer",
+      "question": "Do two objects with the same charge pull together or push apart?"
+    },
+    {
+      "who": "leela",
+      "text": "Question three. Should we try these ideas in a wall plug?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "No. Never. Wall electricity is dangerous. This lesson uses only a balloon.",
+      "scene": "quiz_answer",
+      "question": "Should we try these ideas in a wall plug?"
+    },
+    {
+      "who": "gokul",
+      "text": "I will try the paper bits again on a dry afternoon.",
+      "scene": "close"
+    },
+    {
+      "who": "leela",
+      "text": "Next time we will hunt with magnets, another invisible pull, but a different kind of force. Thank you for learning with GoGo Smart Kids.",
+      "scene": "close"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "I rubbed a balloon, and now my hair is standing up. Is it magic?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Not magic: static electricity. Rubbing can move electric charge.",
+      "scene": "hook"
+    },
+    {
+      "who": "gokul",
+      "text": "The balloon also picked up tiny pieces of paper.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "Different charges attract. The same charges push apart. Stay far away from wall plugs — this is a balloon lesson only.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "Watch the full static electricity lesson on our channel.",
+      "scene": "quiz"
+    }
+  ]
+}

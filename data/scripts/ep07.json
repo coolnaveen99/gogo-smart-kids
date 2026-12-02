@@ -1,0 +1,250 @@
+{
+  "id": "ep07",
+  "title": "Light an LED with a Battery and Clay",
+  "youtube_title": "How Does a Circuit Light an LED? | GoGo Smart Kids",
+  "short_title": "How does a circuit light an LED?",
+  "board": "A closed path for current",
+  "teaser": "Next time: why ice floats — water is a little unusual.",
+  "safety": "An adult must handle the battery and the LED. Use a small new battery such as AA, not mains electricity, and not a button or coin cell around young children — those are a swallowing danger. Do not cut wires with teeth. Stop if anything gets warm. Never use wall sockets.",
+  "description": "With an adult, Gobika, Gokul Raam and Ms. Leela close a simple circuit in clay and light an LED. Open versus closed circuits, no mains power. Ages 6–12.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Welcome to GoGo Smart Kids. Today a tiny lamp, an LED, will light up without a wall plug.",
+      "scene": "title"
+    },
+    {
+      "who": "gokul",
+      "text": "I used to think electricity only lived in walls. Ms. Leela says a battery can push charge around a small, safe path.",
+      "scene": "title"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. A circuit is a path that electric current can follow. Current is a flow of charge. For our LED to light, the path must be closed, meaning complete, from one end of the battery, through the LED, and back to the other end. If there is a gap, the path is open, and the LED stays dark.",
+      "scene": "hook"
+    },
+    {
+      "who": "gobika",
+      "text": "Like a circle that must be joined?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. The word circuit is related to circle. Charge is not used up like juice in a cup. It moves around. The battery is the pump. The LED is a device that gives out light when current goes through it in the correct direction. Modelling clay that conducts, or special conducting dough, can be part of the path. Ordinary dry play dough may not work as well, so an adult should use clay or dough meant for this, or simple metal wires.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "LEDs have two legs of different lengths. I always forget why.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "An LED is fussy about direction. The longer leg is usually the positive side, which should face the positive end of the battery. If it does not light, an adult can turn the LED around. That is a useful test, not a reason to squeeze harder.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "This is an adult-led activity. Use only a small battery, such as AA, in a holder if you have one. No wall sockets, no charger cables, no car batteries, and no coin cells around little children — swallowing a coin cell is a medical emergency. If the battery, clay, or LED gets warm, stop and take the battery away. Wash hands after handling clay.",
+      "scene": "safety"
+    },
+    {
+      "who": "gobika",
+      "text": "Materials, all managed by an adult: one AA battery, a battery holder or safe clips, one LED, and two lumps of conducting clay, or two short wires. A paper tray to work on.",
+      "scene": "materials"
+    },
+    {
+      "who": "gokul",
+      "text": "Step one. The adult makes two separate lumps of clay, not touching yet. One lump will meet the positive side, the other the negative side.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "Step two. The adult presses the battery so each end joins one lump, or uses the holder. The lumps still must not touch each other directly, or they may make a short path that skips the LED and can warm the battery.",
+      "scene": "steps"
+    },
+    {
+      "who": "leela",
+      "text": "A short circuit means the current has found an easy shortcut and may heat things. We do not want that. Keep the two lumps apart.",
+      "scene": "steps"
+    },
+    {
+      "who": "gokul",
+      "text": "Step three. The adult puts the LED so one leg is in each lump, longer leg toward the positive side. If it lights, the circuit is closed and the direction is right.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "It lit up! A tiny green glow. If we lift one leg, it goes dark.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "When you lifted a leg, you opened the circuit. The path was broken, so current could not keep flowing, and the LED went out. Close the path, and it returns. That on-and-off is how a simple switch works: a switch is a controlled gap.",
+      "scene": "result"
+    },
+    {
+      "who": "gokul",
+      "text": "Could we add a second LED?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Sometimes, with the right design, but two LEDs may need more voltage than one small battery can give, or a different arrangement. If it does not light, do not force extra batteries together without an adult who understands the circuit. For today, one LED is enough to learn the idea.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "And none of this goes near the wall socket.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Never. Wall electricity is far stronger and can cause serious injury. Our lesson is a battery, an LED, and a short, dry path on a table.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Let us name the parts once more. Battery: the pump. Path: clay or wire. LED: the tiny lamp that needs the correct direction. Switch: a gap we can open and close.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "If you draw arrows around the loop, draw them as a circle, not as electricity disappearing inside the LED. The LED uses some of the energy to make light, but the path itself is a loop.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Why can a small battery be safe enough for this, when a wall socket is not?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "A small battery gives a much lower push, called voltage, and it is designed as a small, portable source. A wall socket is connected to a powerful supply meant for homes, and it can cause severe harm. We do not measure or poke sockets. We leave them to trained adults and electricians.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "If the LED does not light, we have a checklist: Is the battery new? Are both legs in different lumps? Are the lumps separate? Is the long leg toward the positive side? Is there a gap we did not notice?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "A perfect troubleshooting list. Change one thing at a time. Do not add extra batteries to ‘make it brighter’ without an adult who knows the limits of that LED.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "I will never hide a battery in my mouth, and I will tell an adult at once if a coin cell is ever missing, because those are especially dangerous if swallowed.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Thank you for saying that clearly. That message is as important as the circuit itself.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "When we finish, the adult takes the battery out, so the circuit cannot warm things in a drawer.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Open the circuit, store the battery safely, and tidy the tray. Good engineers finish by making the table safe.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Recap: current needs a closed path. A battery can push charge around that path. An LED lights when the path is complete and the direction is right. A gap opens the circuit. We never use mains power for this.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. What is a closed circuit?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "A complete path that current can follow, with no gap.",
+      "scene": "quiz_answer",
+      "question": "What is a closed circuit?"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. Why did the LED go dark when we lifted one leg?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "The path was broken. That is an open circuit.",
+      "scene": "quiz_answer",
+      "question": "Why did the LED go dark when we lifted one leg?"
+    },
+    {
+      "who": "leela",
+      "text": "Question three. May we try this in a wall plug?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "No. Never. This lesson uses only a small battery, with an adult.",
+      "scene": "quiz_answer",
+      "question": "May we try this in a wall plug?"
+    },
+    {
+      "who": "gokul",
+      "text": "I will draw the path as a loop in my notebook, with a gap for a switch.",
+      "scene": "close"
+    },
+    {
+      "who": "leela",
+      "text": "Wonderful. Next time, we ask a cozy question with a surprising answer: why does ice float? Thank you for learning with GoGo Smart Kids.",
+      "scene": "close"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gokul",
+      "text": "How can an LED light without a wall plug?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "A small battery can push charge around a closed circuit — a complete path.",
+      "scene": "hook"
+    },
+    {
+      "who": "gobika",
+      "text": "If we lift one leg of the LED, the light goes out. That gap is an open circuit.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "An adult must lead this. Use a small battery only. Never a wall socket, and never a coin cell around little children.",
+      "scene": "safety"
+    },
+    {
+      "who": "gokul",
+      "text": "Full circuit lesson, with the safety rules, on our channel.",
+      "scene": "quiz"
+    }
+  ]
+}

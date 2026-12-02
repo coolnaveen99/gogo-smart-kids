@@ -1,0 +1,275 @@
+{
+  "id": "ep03",
+  "title": "Grow a Bean in a Jar",
+  "youtube_title": "How Does a Seed Grow? Bean in a Jar | GoGo Smart Kids",
+  "short_title": "How does a bean seed start to grow?",
+  "board": "Seed, root, shoot",
+  "teaser": "Next time: a balloon shows us invisible electric charge.",
+  "safety": "Wash hands after handling seeds and soil or cotton. Do not eat experimental beans. Keep glass jars where they cannot be knocked over. An adult should help with water.",
+  "description": "Gobika and Gokul Raam grow a bean in a jar with Ms. Leela and learn what a seed needs: water, air, and the right temperature, then light for the green shoot.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Welcome to GoGo Smart Kids. Today a quiet bean is going to become a tiny plant, right where we can see it.",
+      "scene": "title"
+    },
+    {
+      "who": "gokul",
+      "text": "I always thought seeds were asleep forever until someone put them in a garden. Is a seed alive?",
+      "scene": "title"
+    },
+    {
+      "who": "leela",
+      "text": "A dry seed is alive, but it is resting. Inside is a baby plant and a little store of food. When the seed gets water, air, and a suitable temperature, it can start to grow. We call that start germination.",
+      "scene": "hook"
+    },
+    {
+      "who": "gobika",
+      "text": "Do we need soil? I wanted to watch the roots, and soil hides them.",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "Soil is useful in a garden because it holds water and minerals. For this lesson we will use a clear jar and damp cotton or paper towel, so the root is visible. The bean still gets water and air. Later, a plant in a garden will also need minerals from soil.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "What comes out first, the root or the green leaf?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Usually the root comes first. The root grows down, or toward gravity, to hold the plant and to take in water. Then a shoot grows up, toward the light. Down and up: two jobs, two directions.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Safety: wash your hands after the activity. Do not eat the beans from the jar. If you use a glass jar, an adult should set it in a steady place. Add water carefully so you do not flood the seed.",
+      "scene": "safety"
+    },
+    {
+      "who": "gobika",
+      "text": "We need a clear jar, cotton or paper towel, a few dried beans, and water. Choose whole beans sold for growing or cooking, not cooked ones. Cooked beans will not grow.",
+      "scene": "materials"
+    },
+    {
+      "who": "gokul",
+      "text": "Step one. We wet the cotton so it is damp, like a squeezed sponge, not dripping.",
+      "scene": "steps"
+    },
+    {
+      "who": "gobika",
+      "text": "Step two. We press the cotton against the side of the jar and tuck a bean between the cotton and the glass, so we can watch it.",
+      "scene": "steps"
+    },
+    {
+      "who": "leela",
+      "text": "Step three. Rest the jar in a bright place, but not on a burning hot windowsill. Check every day. If the cotton dries, an adult adds a little water. We wait. Germination is not instant.",
+      "scene": "steps"
+    },
+    {
+      "who": "gokul",
+      "text": "On day one, nothing. On day two, the bean looks fatter!",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "The bean absorbed water. It swelled. Inside, the resting plant is waking, and it begins to use its stored food.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "Then a pale root pushed down. Later a green shoot went up, and tiny leaves opened.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "The green colour comes from chlorophyll, which helps a leaf catch light and make food. Early on, the seedling uses food stored in the seed. As leaves grow, the plant can make more food with light, air, and water. That is why a plant does not need to be ‘fed’ like a pet, but it does need light and water.",
+      "scene": "result"
+    },
+    {
+      "who": "gokul",
+      "text": "What if we give it no water?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Then germination usually will not start, or the seedling will wilt. Water is not optional. But too much water, so the cotton is soaked and airless, can also harm the seed, because living parts need air too.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "And if we put the jar in a dark cupboard?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "The root may still appear, because germination can begin without strong light. The shoot may grow tall and pale as it searches. Leaves need light to stay healthy and green. You can test this with two jars: one in the light, one in the dark, with the same water.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Let us talk about the inside of a bean. If I could peek, I would see a tiny plant and packed food. That food is why a seedling can start life before its leaves are ready to make more food.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. In many beans you can even split a soaked seed carefully, with an adult, and see two halves, which are food stores, and a little embryo plant. We only split a spare seed, never the one we want to grow in the jar.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Why do farmers soak some seeds before planting?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Soaking can speed up the first drink of water. It is not magic, and not all seeds should be soaked the same way. Our lesson is simply: water helps a resting seed wake.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "I want to keep a diary: Day one, swollen. Day two, root. Day four, shoot. Day six, leaves. If I miss a day, I will still write what I see next.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "That is real scientific recording. You can also measure the root with a paper strip and compare two beans in the same jar.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "When the plant gets bigger, should we move it to soil?",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "If you want it to live a long life, yes, an adult can plant it in a pot with soil, gently, so the roots are not torn. Our jar is a window for learning. Soil then offers minerals and a stronger home.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gobika",
+      "text": "Plants also need space and kind handling. I will not pull the root to ‘help’ it down.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Please don’t. The root knows its job. Our job is to give water, air, and light, and then to watch.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "If one bean never grows, that is still data. Maybe it was hurt, or too wet, or not a living seed.",
+      "scene": "classroom"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. Scientists do not hide a seed that failed. They try again, and they keep honest notes.",
+      "scene": "classroom"
+    },
+    {
+      "who": "gokul",
+      "text": "Plants really do have jobs. Root down, shoot up, leaves for light.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Yes. A seed holds a baby plant and food. With water, air, and a suitable temperature it germinates. The root takes water. The shoot and leaves reach for light. Let us quiz.",
+      "scene": "recap"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. What word means a seed starting to grow?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Germination.",
+      "scene": "quiz_answer",
+      "question": "What word means a seed starting to grow?"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. Which part usually grows down first?",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "The root.",
+      "scene": "quiz_answer",
+      "question": "Which part usually grows down first?"
+    },
+    {
+      "who": "leela",
+      "text": "Question three. Name two things a seed needs to start germinating.",
+      "scene": "quiz"
+    },
+    {
+      "who": "pause",
+      "text": "",
+      "scene": "quiz",
+      "seconds": 5
+    },
+    {
+      "who": "leela",
+      "text": "Water, and air, and a suitable temperature. Light becomes especially important as leaves grow.",
+      "scene": "quiz_answer",
+      "question": "Name two things a seed needs to start germinating."
+    },
+    {
+      "who": "gobika",
+      "text": "I will draw our bean every day, like a plant diary.",
+      "scene": "close"
+    },
+    {
+      "who": "leela",
+      "text": "A perfect scientist’s habit. Next time, we meet a force you cannot see: static electricity, with a balloon. Thank you for learning with GoGo Smart Kids.",
+      "scene": "close"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gokul",
+      "text": "Is a dry bean alive, or is it just food?",
+      "scene": "hook"
+    },
+    {
+      "who": "leela",
+      "text": "It is alive, but resting. Inside is a baby plant and a store of food.",
+      "scene": "hook"
+    },
+    {
+      "who": "gobika",
+      "text": "We tuck it in a jar against damp cotton, so we can see the root.",
+      "scene": "steps"
+    },
+    {
+      "who": "gokul",
+      "text": "The root grows down. Later a green shoot grows up.",
+      "scene": "result"
+    },
+    {
+      "who": "leela",
+      "text": "That start is called germination. Water, air, and a suitable temperature wake the seed. Leaves will need light.",
+      "scene": "result"
+    },
+    {
+      "who": "gobika",
+      "text": "Full bean-in-a-jar lesson, day by day, on our channel.",
+      "scene": "quiz"
+    }
+  ]
+}
