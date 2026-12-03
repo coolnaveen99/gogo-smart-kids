@@ -140,12 +140,22 @@ class LessonScriptTests(unittest.TestCase):
         self.assertIn("clock", low)
         self.assertIn("close-up", low)
         self.assertIn("natural window light", low)
+        self.assertIn("wooden table", low)
+        self.assertIn("chalkboard", low)
         self.assertIn("real prop", low)
         self.assertIn("in their hands", low)
         self.assertIn("no diagram", low)
         self.assertIn("no second mouth", low)
         self.assertIn("no cartoon", low)
         self.assertIn("gokul", low)
+        mix = shot_prompt(
+            {"id": "science_mix_colours", "title_on_screen": "Mix Colours", "scenes": [
+                {"still_prompt": "Set shows: yellow and blue paint, mixing plate, paper."},
+            ]},
+            {"who": "gobika", "text": "I pour the blue into the empty plate."},
+        )
+        self.assertIn("mixing plate", mix)
+        self.assertIn("no others", mix)
 
     def test_pixar_generator_is_used_when_present(self):
         import os
