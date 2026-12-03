@@ -227,7 +227,13 @@ def _draw_words(draw: ImageDraw.ImageDraw, words: list[Word], now: float, font) 
             width += add
     if cur:
         lines.append(cur)
-    y = H - MARGIN_V - 64 * len(lines)
+    # Keep the block below the characters' feet. Long lines used to start
+    # too high and sit on their shoes.
+    block_h = 64 * max(1, len(lines))
+    y = H - MARGIN_V - block_h
+    floor = int(H * 0.785)
+    if y < floor:
+        y = floor
     for row in lines:
         x = float(MARGIN_L)
         for w in row:
