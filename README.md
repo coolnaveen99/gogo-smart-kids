@@ -19,8 +19,8 @@ of that channel. Do not upload kids videos to Naveen Daily.
 - One 16:9 long video a day (**5–8 min** little band, **8–12 min** big band) plus one **30–40 second** Short.
 - Locked character art, unique classroom props per lesson (to stay on
   the right side of YouTube’s inauthentic-content rules).
-- `selfDeclaredMadeForKids: true`. Uploads stay **private** until you
-  review them in YouTube Studio.
+- `selfDeclaredMadeForKids: true`. The daily job posts **public**. A review upload stays unlisted.
+- The first spoken line names the lesson. Titles do not carry `#shorts` (the description still does). A lesson photo is sent as the thumbnail.
 - English captions (`.srt`) generated from the narration. Tamil and
   Hindi caption files can be added later under `data/captions/` — full
   lesson translations are not auto-invented here.

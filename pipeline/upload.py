@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import random
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -22,7 +23,7 @@ from googleapiclient.http import MediaFileUpload
 
 from pipeline.config import (
     CATEGORY_EDUCATION, CHANNEL_ID, CHANNEL_TITLE, DEFAULT_AUDIO,
-    DEFAULT_LANG, DESCRIPTION_FOOTER, PRIVACY_STATUS,
+    DEFAULT_LANG, DESCRIPTION_FOOTER, FONT_BOLD, PRIVACY_STATUS,
 )
 from pipeline.qc import MediaQcError, assert_media_ok
 
@@ -148,6 +149,54 @@ def resumable_insert(request):
     return response
 
 
+def clean_text(value: str, limit: int) -> str:
+    """YouTube rejects angle brackets and control characters with invalidVideoMetadata."""
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", value or "")
+    text = text.replace("<", "").replace(">", "")
+    text = re.sub(r"[ \t]+", " ", text).strip()
+    return text[:limit]
+
+
+def clean_title(value: str) -> str:
+    """#shorts in the title is ignored by search and is rare on Shorts that travel."""
+    text = re.sub(r"\s*#shorts\b", "", clean_text(value, 140), flags=re.I)
+    text = re.sub(r"\s{2,}", " ", text).strip(" |-")
+    return text[:100]
+
+
+def write_lesson_thumb(photo: Path, title: str, dest: Path) -> Path:
+    """1280x720 frame. Shorts custom thumbnails have been allowed since 3 Nov 2026."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    src = Image.open(photo).convert("RGB")
+    scale = max(1280 / src.width, 720 / src.height)
+    resized = src.resize((max(1280, int(src.width * scale)), max(720, int(src.height * scale))), Image.Resampling.LANCZOS)
+    left = max(0, (resized.width - 1280) // 2)
+    top = max(0, (resized.height - 720) // 2)
+    canvas = resized.crop((left, top, left + 1280, top + 720))
+    draw = ImageDraw.Draw(canvas)
+    label = clean_title(title)[:42] or "GoGo Smart Kids"
+    font = ImageFont.truetype(str(FONT_BOLD), 48)
+    draw.rectangle((0, 620, 1280, 720), fill=(20, 24, 28))
+    draw.text((36, 642), label, font=font, fill=(255, 255, 255))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(dest, "JPEG", quality=86)
+    return dest
+
+
+def _set_thumbnail(youtube, video_id: str, path: Path | None) -> None:
+    if path is None or not path.is_file():
+        return
+    try:
+        youtube.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(str(path), mimetype="image/jpeg"),
+        ).execute()
+        print(f"Custom thumbnail set ({path.name})")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: thumbnail not set: {type(exc).__name__}")
+
+
 def _attach_captions(youtube, video_id: str, srt: Path) -> None:
     youtube.captions().insert(
         part="snippet",
@@ -165,6 +214,7 @@ def upload_video(
     is_short: bool = False,
     srt: Path | None = None,
     privacy: str | None = None,
+    thumbnail: Path | None = None,
 ) -> str:
     try:
         assert_media_ok(path, max_seconds=90 if is_short else 20 * 60)
@@ -172,7 +222,9 @@ def upload_video(
         raise SystemExit(f"Refusing to upload: {exc}") from exc
     youtube = client()
     channel = assert_gogo_channel(youtube)
-    title = title[:100]
+    title = clean_title(title)
+    description = clean_text(description + DESCRIPTION_FOOTER, 4900)
+    tags = [clean_text(tag, 30) for tag in tags if clean_text(tag, 30)][:20]
     dup = find_recent_same_title(youtube, title, channel)
     if dup:
         print(f"Already uploaded as https://youtu.be/{dup}; not sending the file again")
@@ -185,8 +237,8 @@ def upload_video(
     body = {
         "snippet": {
             "title": title,
-            "description": (description + DESCRIPTION_FOOTER)[:4900],
-            "tags": tags[:20],
+            "description": description,
+            "tags": tags,
             "categoryId": CATEGORY_EDUCATION,
             "defaultLanguage": DEFAULT_LANG,
             "defaultAudioLanguage": DEFAULT_AUDIO,
@@ -194,6 +246,8 @@ def upload_video(
         "status": {
             "privacyStatus": privacy or PRIVACY_STATUS,
             "selfDeclaredMadeForKids": True,
+            # Fictional stylized characters. Not a real child, so this stays false.
+            "containsSyntheticMedia": False,
             "embeddable": True,
         },
     }
@@ -213,4 +267,5 @@ def upload_video(
                 _attach_captions(youtube, video_id, srt)
             else:
                 print(f"WARNING: captions failed: HTTP {code}")
+    _set_thumbnail(youtube, video_id, thumbnail)
     return video_id

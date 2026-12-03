@@ -101,6 +101,15 @@ def main(argv: list[str] | None = None) -> int:
         do_upload = False
     if do_upload:
         tags = ["GoGo Smart Kids", "for kids", "ages 2-10", "preschool", "kids learning", ep.get("band") or "kids", ep.get("subject") or "learning", "Ms. Leela", "Gobika", "Gokul Raam"]
+        from pipeline.lessonscript import lesson_photo
+        from pipeline.upload import write_lesson_thumb
+        thumb = None
+        photo = lesson_photo(ep["id"])
+        if photo is not None:
+            try:
+                thumb = write_lesson_thumb(photo, ep.get("short_title") or ep.get("title") or ep["id"], work / "thumb.jpg")
+            except OSError:
+                thumb = None
         if long_path:
             vid = up.upload_video(
                 long_path,
@@ -108,11 +117,12 @@ def main(argv: list[str] | None = None) -> int:
                 ep.get("description") or ep["title"],
                 tags,
                 srt=srt,
+                thumbnail=thumb,
             )
             record(ep["id"], "long", vid, "public", str(long_path.relative_to(ROOT)))
         if short_path:
             stitle = (ep.get("short_title") or ep["title"])[:100]
-            vid = up.upload_video(short_path, stitle, ep.get("description") or ep["title"], tags, is_short=True)
+            vid = up.upload_video(short_path, stitle, ep.get("description") or ep["title"], tags, is_short=True, thumbnail=thumb)
             record(ep["id"], "short", vid, "public", str(short_path.relative_to(ROOT)))
     else:
         print("Render only. No upload.")

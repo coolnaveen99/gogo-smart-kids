@@ -546,16 +546,31 @@ def append_posted(episode: str, video_id: str, video: Path) -> None:
             w.writerow(r)
 
 
+def _lesson_thumb(ep: dict) -> Path | None:
+    from pipeline.lessonscript import lesson_photo
+    from pipeline.upload import write_lesson_thumb
+
+    photo = lesson_photo(str(ep.get("id") or ""))
+    if photo is None:
+        return None
+    dest = WORK_ROOT / (ep.get("id") or "thumb") / "thumb.jpg"
+    try:
+        return write_lesson_thumb(photo, ep.get("title_on_screen") or ep.get("id") or "", dest)
+    except OSError as exc:
+        log(f"thumb skipped {type(exc).__name__}")
+        return None
+
+
 def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
     load_yt_secrets()
     sys.path.insert(0, str(ROOT))
     from pipeline.upload import assert_gogo_channel, client, upload_video
     youtube = client()
     assert_gogo_channel(youtube)
-    title = (ep.get("youtube_title") or ep.get("title_on_screen") or ep["id"])[:100]
+    title = (ep.get("youtube_title") or ep.get("title_on_screen") or ep["id"])[:140]
     desc = (ep.get("description") or "") + "\n\n" + (ep.get("safety") or "") + "\n\n#shorts\n"
     tags = (ep.get("tags") or ["GoGo Smart Kids", "Ages 2-10", "shorts", "kids"])[:20]
-    video_id = upload_video(video, title, desc, tags, is_short=True, srt=srt)
+    video_id = upload_video(video, title, desc, tags, is_short=True, srt=srt, thumbnail=_lesson_thumb(ep))
     log(f"uploaded https://youtu.be/{video_id}")
     wanted_names = ep.get("playlists") or ["GoGo Smart Kids Shorts", "All Episodes | GoGo Smart Kids"]
     stored = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}

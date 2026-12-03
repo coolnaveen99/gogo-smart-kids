@@ -80,6 +80,21 @@ def _pieces(text: str, limit: int = 16) -> list[str]:
     return bits or [raw]
 
 
+def _open_line(ep: dict, title: str, idea: str) -> str:
+    """Name the lesson in the first sentence. A long hello is what viewers swipe past."""
+    own = ""
+    for line in ep.get("lines") or []:
+        text = (line.get("text") or "").strip()
+        if text:
+            own = text
+            break
+    bare = own.split("!", 1)[1].strip() if own.lower().startswith("hello!") else own
+    bare = bare.rstrip(".!? ").strip()
+    if own and len(own.split()) <= 16 and bare and bare.lower() not in idea.lower():
+        return own if own[-1] in ".!?" else own + "."
+    return f"Watch. {title}."
+
+
 def precise_lines(ep: dict) -> list[dict]:
     """Use the episode's own lines unless it is a topic with scene objects."""
     if not ep.get("scenes"):
@@ -89,7 +104,7 @@ def precise_lines(ep: dict) -> list[dict]:
     idea = (ep.get("description") or title).strip().rstrip(".")
     safety = (ep.get("safety") or "").strip()
     nxt = (ep.get("next_spoken") or "").strip()
-    lines = [{"who": "leela", "text": f"Hello! Today we learn {title}.", "scene": 1}]
+    lines = [{"who": "leela", "text": _open_line(ep, title, idea), "scene": 1}]
     if objs:
         lines.append({"who": "gobika", "text": f"Look closely. We have {_join(objs)}.", "scene": 1})
     speakers = ("gokul", "leela", "gobika", "gokul")

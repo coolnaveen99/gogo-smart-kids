@@ -1,7 +1,7 @@
 name: GoGo Smart Kids daily
 
 on:
-  # 5:00 PM Asia/Calcutta. Upload is on; videos stay private until reviewed.
+  # 5:00 PM Asia/Calcutta. Upload is on. Videos are public and made for kids.
   schedule:
     - cron: "30 11 * * *"
   workflow_dispatch:

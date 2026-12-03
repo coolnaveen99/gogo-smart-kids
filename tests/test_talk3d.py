@@ -98,7 +98,27 @@ class LessonScriptTests(unittest.TestCase):
         self.assertIn("Yellow and blue make green", text)
         self.assertLess(text.lower().count("guess first, then mix"), 4)
         self.assertEqual(lines[0]["who"], "leela")
+        self.assertTrue(lines[0]["text"].startswith("Watch."))
+        self.assertIn("Mix Colours", lines[0]["text"])
         self.assertIn("Step 1", lines[2]["text"])
+
+    def test_a_question_hook_is_kept(self):
+        import json
+        from pipeline.lessonscript import precise_lines
+
+        ep = json.loads((ROOT / "data" / "episodes" / "rocket_lab_01.json").read_text(encoding="utf-8"))
+        self.assertIn("rocket", precise_lines(ep)[0]["text"].lower())
+
+    def test_title_drops_shorts_tag_and_brackets(self):
+        from pipeline.upload import clean_title, write_lesson_thumb
+
+        self.assertEqual(clean_title("Mix Colours #shorts | GoGo <b>"), "Mix Colours | GoGo b")
+        photo = ROOT / "assets" / "lessons" / "science_mix_colours.jpg"
+        dest = Path("/tmp/gogo-thumb-test.jpg")
+        write_lesson_thumb(photo, "Mix Colours: Yellow and Blue", dest)
+        from PIL import Image
+        with Image.open(dest) as im:
+            self.assertEqual(im.size, (1280, 720))
 
     def test_daily_captions_read_talk3d_and_stage_cue_files(self):
         from pipeline.daily3d import spoken_cues
