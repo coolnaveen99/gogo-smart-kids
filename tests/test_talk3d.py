@@ -51,6 +51,15 @@ class MouthTests(unittest.TestCase):
         self.assertGreater(int(diff[:, : int(w * 0.42)].sum()), 40)
         self.assertLess(int(diff[:, int(w * 0.42):].sum()), 20)
 
+    def test_the_cast_shifts_weight_over_time(self):
+        import numpy as np
+        from pipeline.talk3d import render_frame
+
+        early = render_frame(0.2, "leela", "rest", [], "", False)
+        later = render_frame(1.4, "leela", "rest", [], "", False)
+        diff = np.abs(early.astype(np.int16) - later.astype(np.int16)).max(axis=2) > 18
+        self.assertGreater(int(diff.sum()), 800)
+
     def test_wide_frame_is_landscape(self):
         from pipeline.talk3d import render_frame
         frame = render_frame(3.0, "leela", "oh", [], "", True)

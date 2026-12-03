@@ -33,6 +33,9 @@ def _bottle(draw: ImageDraw.ImageDraw, x: int, y: int, colour: tuple[int, int, i
         shift = int(46 * tilt)
         body = [(px + shift, py - int(36 * tilt)) for px, py in body]
     draw.polygon(body, fill=colour, outline=INK)
+    if tilt < 0.25:
+        shine = _mix(colour, (255, 255, 255), 0.28)
+        draw.polygon([(x - 16, y - 58), (x - 6, y - 58), (x - 2, y - 4), (x - 14, y - 4)], fill=shine)
     neck = (x - 10, y - 96, x + 10, y - 68)
     if tilt > 0.2:
         neck = (neck[0] + int(30 * tilt), neck[1] - int(20 * tilt), neck[2] + int(50 * tilt), neck[3] - int(28 * tilt))
@@ -112,6 +115,7 @@ def draw_rocket(step: int, progress: float, size: tuple[int, int]) -> Image.Imag
     else:
         bx, puff = int(w * 0.74), 0.0
     draw.ellipse((bx - 46, string_y - 128, bx + 46, string_y - 22), fill=(214, 48, 46), outline=INK, width=3)
+    draw.ellipse((bx - 28, string_y - 112, bx - 8, string_y - 84), fill=(255, 150, 140))
     draw.polygon(
         [(bx - 10, string_y - 22), (bx + 10, string_y - 22), (bx + 5, string_y - 4), (bx - 5, string_y - 4)],
         fill=(214, 48, 46),

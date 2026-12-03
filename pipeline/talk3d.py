@@ -1,7 +1,8 @@
-"""3D classroom with mouth shapes locked to the spoken audio.
+"""3D classroom. The cast breathes, shifts weight, and sits on a shadow.
 
 Rhubarb reads the waveform and picks a mouth shape at each moment.
 The speaker swaps to that shape. Everyone else stays on the closed mouth.
+The room drifts a little, so the shot is not a locked slide.
 If Rhubarb is not installed, the word timings from the voice still drive the mouth.
 """
 from __future__ import annotations
@@ -416,6 +417,34 @@ def _cover_mouth(base: np.ndarray, lip: np.ndarray) -> np.ndarray:
     return out
 
 
+def _pose(now: float, name: str, speaker: str) -> tuple[int, int, float]:
+    """A breath and a weight shift. The same moment always gives the same pose."""
+    phase = {"gobika": 0.2, "leela": 1.7, "gokul": 2.8}.get(name, 0.0)
+    energy = 1.0 if name == speaker else 0.45
+    dy = int(math.sin(now * 2.05 + phase) * 8 * energy)
+    dx = int(math.sin(now * 0.72 + phase) * 6)
+    scale = 1.0 + 0.018 * math.sin(now * 2.05 + phase) * energy
+    return dx, dy, scale
+
+
+def _posed(sprite: np.ndarray, scale: float) -> np.ndarray:
+    if abs(scale - 1.0) < 0.004:
+        return sprite
+    height, width = sprite.shape[:2]
+    next_h = max(1, int(height * scale))
+    next_w = max(1, int(width * (2.0 - scale)))
+    image = Image.fromarray(sprite, "RGBA").resize((next_w, next_h), Image.Resampling.BILINEAR)
+    return np.asarray(image)
+
+
+def _shadow(frame: np.ndarray, x: int, y: int, wide: int) -> None:
+    """A soft contact shadow so the feet sit on the floor."""
+    shade = Image.fromarray(frame, "RGB").convert("RGBA")
+    pen = ImageDraw.Draw(shade)
+    pen.ellipse((x - wide, y - 14, x + wide, y + 16), fill=(20, 16, 12, 70))
+    frame[:] = np.array(shade.convert("RGB"))
+
+
 def _paste(frame: np.ndarray, sprite: np.ndarray, x: int, y: int) -> None:
     h, w = sprite.shape[:2]
     fh, fw = frame.shape[:2]
@@ -429,7 +458,7 @@ def _paste(frame: np.ndarray, sprite: np.ndarray, x: int, y: int) -> None:
     frame[y0:y1, x0:x1] = np.clip(cut[:, :, :3] * alpha + bg * (1 - alpha), 0, 255).astype(np.uint8)
 
 
-def _background(wide: bool) -> np.ndarray:
+def _background(wide: bool, now: float = 0.0) -> np.ndarray:
     size = (1920, 1080) if wide else (TALL_W, TALL_H)
     im = Image.open(ASSET / "classroom.jpg").convert("RGB")
     # Cover the frame, keep the board and floor.
@@ -441,7 +470,14 @@ def _background(wide: bool) -> np.ndarray:
         top = max(0, resized.height - size[1])
     else:
         top = max(0, (resized.height - size[1]) // 5)
-    return np.asarray(resized.crop((left, top, left + size[0], top + size[1])))
+    drift = int(math.sin(now * 0.32) * 16)
+    left = max(0, min(resized.width - size[0], left + drift))
+    frame = np.asarray(resized.crop((left, top, left + size[0], top + size[1]))).astype(np.float32)
+    height, width = frame.shape[:2]
+    yy = np.linspace(0.92, 1.0, height, dtype=np.float32)[:, None]
+    xx = np.linspace(1.04, 0.94, width, dtype=np.float32)[None, :]
+    frame *= (yy * xx)[:, :, None]
+    return np.clip(frame, 0, 255).astype(np.uint8)
 
 
 def _caption(frame: np.ndarray, words: list[Word], now: float, title: str) -> np.ndarray:
@@ -560,7 +596,7 @@ def render_frame(
     episode_id: str = "",
     objects: list[str] | None = None,
 ) -> np.ndarray:
-    frame = _background(wide).copy()
+    frame = _background(wide, now).copy()
     objects = list(objects or [])
     show_action = bool(objects)
     if show_action:
@@ -598,14 +634,19 @@ def render_frame(
     hand = None
     for name in order:
         cx, body = slots[name]
-        sprite = _sprite(name, "rest", body)
+        dx, dy, scale = _pose(now, name, speaker)
+        sprite = _posed(_sprite(name, "rest", body), scale)
         if name == speaker and amount > 0.04 and shape != "rest":
-            sprite = _cover_mouth(sprite, _lip_sprite(name, shape, body))
-        x = int(width * cx - sprite.shape[1] / 2)
-        y = feet - sprite.shape[0]
+            lip = _posed(_lip_sprite(name, shape, body), scale)
+            if lip.shape[:2] != sprite.shape[:2]:
+                lip = np.asarray(Image.fromarray(lip, "RGBA").resize((sprite.shape[1], sprite.shape[0]), Image.Resampling.BILINEAR))
+            sprite = _cover_mouth(sprite, lip)
+        x = int(width * cx - sprite.shape[1] / 2) + dx
+        y = feet - sprite.shape[0] + dy
+        _shadow(frame, int(width * cx) + dx, feet - 8 + dy // 2, int(sprite.shape[1] * 0.28))
         _paste(frame, sprite, x, y)
         if name == speaker:
-            hand = (int(width * cx), int(y + sprite.shape[0] * 0.55))
+            hand = (int(width * cx) + dx, int(y + sprite.shape[0] * 0.55))
     if hand and show_action and act > 0:
         blob = " ".join(objects).lower()
         if "rocket" in episode_id and act <= 5:
