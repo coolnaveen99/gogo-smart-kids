@@ -184,6 +184,26 @@ def write_lesson_thumb(photo: Path, title: str, dest: Path) -> Path:
     return dest
 
 
+def _video_ready(youtube, video_id: str) -> bool:
+    try:
+        items = youtube.videos().list(part="processingDetails", id=video_id).execute().get("items") or []
+    except HttpError:
+        return False
+    if not items:
+        return False
+    state = (items[0].get("processingDetails") or {}).get("processingStatus") or ""
+    return state in {"succeeded", "terminated"}
+
+
+def _wait_ready(youtube, video_id: str) -> None:
+    """Shorts thumbnails and captions fail while YouTube is still processing the file."""
+    for attempt in range(5):
+        if _video_ready(youtube, video_id):
+            return
+        if attempt < 4:
+            time.sleep(8)
+
+
 def _set_thumbnail(youtube, video_id: str, path: Path | None) -> None:
     if path is None or not path.is_file():
         return
@@ -257,6 +277,8 @@ def upload_video(
     video_id = response["id"]
     privacy = (response.get("status") or {}).get("privacyStatus") or PRIVACY_STATUS
     print(f"Uploaded {path.name} -> https://youtu.be/{video_id} ({privacy}, madeForKids)")
+    if (srt and srt.exists()) or (thumbnail is not None and thumbnail.is_file()):
+        _wait_ready(youtube, video_id)
     if srt and srt.exists():
         try:
             _attach_captions(youtube, video_id, srt)

@@ -95,6 +95,32 @@ def _open_line(ep: dict, title: str, idea: str) -> str:
     return f"Watch. {title}."
 
 
+def _real_check(ep: dict) -> list[dict]:
+    """Use a written choice question. Skip the copied 'yes, or no?' that is always yes."""
+    lines = ep.get("lines") or []
+    found: list[dict] = []
+    for index, line in enumerate(lines):
+        text = (line.get("text") or "").strip()
+        low = text.lower()
+        if index == 0 or "?" not in text or "yes, or no" in low or "yes or no" in low:
+            continue
+        if len(text.split()) > 22:
+            continue
+        out = [{"who": line.get("who") or "leela", "text": text, "scene": 7}]
+        for nxt in lines[index + 1:index + 3]:
+            follow = (nxt.get("text") or "").strip()
+            if not follow or follow.lower().startswith("next time") or len(follow.split()) > 18:
+                break
+            if follow[-1] not in ".!?":
+                follow += "."
+            out.append({"who": nxt.get("who") or "gokul", "text": follow, "scene": 7})
+        if "which is right" in low:
+            return out
+        if not found:
+            found = out
+    return found
+
+
 def precise_lines(ep: dict) -> list[dict]:
     """Use the episode's own lines unless it is a topic with scene objects."""
     if not ep.get("scenes"):
@@ -124,10 +150,11 @@ def precise_lines(ep: dict) -> list[dict]:
     for index, piece in enumerate(pieces):
         lines.append({"who": ("leela", "gobika", "gokul")[index % 3], "text": f"{piece}.", "scene": 6})
     short = pieces[0]
-    lines.append({"who": "gokul", "text": "Now I see how it works.", "scene": 6})
-    lines.append({"who": "leela", "text": f"Which is right? {short}. Yes, or no?", "scene": 7})
-    lines.append({"who": "gokul", "text": "Yes!", "scene": 7})
-    lines.append({"who": "leela", "text": f"Yes. {short}.", "scene": 7})
+    check = _real_check(ep)
+    if check:
+        lines.extend(check)
+    else:
+        lines.append({"who": "leela", "text": f"Say it with me. {short}.", "scene": 7})
     if safety:
         lines.append({"who": "leela", "text": safety if safety.endswith(".") else safety + ".", "scene": 8})
     if nxt:

@@ -101,6 +101,20 @@ class LessonScriptTests(unittest.TestCase):
         self.assertTrue(lines[0]["text"].startswith("Watch."))
         self.assertIn("Mix Colours", lines[0]["text"])
         self.assertIn("Step 1", lines[2]["text"])
+        self.assertIn("Say it with me", text)
+        self.assertNotIn("yes, or no", text.lower())
+
+    def test_a_real_choice_keeps_its_answer(self):
+        import json
+        from pipeline.lessonscript import precise_lines
+        from pipeline.render import duration_ok
+
+        ep = json.loads((ROOT / "data" / "episodes" / "rocket_lab_01.json").read_text(encoding="utf-8"))
+        text = " ".join(line["text"] for line in precise_lines(ep))
+        self.assertIn("Push its own gas", text)
+        self.assertNotIn("yes, or no", text.lower())
+        self.assertTrue(duration_ok("short", 55))
+        self.assertFalse(duration_ok("short", 70))
 
     def test_a_question_hook_is_kept(self):
         import json

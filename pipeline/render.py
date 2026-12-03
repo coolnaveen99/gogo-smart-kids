@@ -8,7 +8,7 @@ from pathlib import Path
 from pipeline.art import scene_frame, short_frame
 from pipeline.config import (
     BIG_LONG_MAX_S, BIG_LONG_MIN_S, LITTLE_LONG_MAX_S, LITTLE_LONG_MIN_S,
-    OUT, SHORT_MAX_S, SHORT_MIN_S,
+    OUT,
 )
 from pipeline.tts import synthesize, write_srt
 
@@ -117,7 +117,7 @@ def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
 
 def duration_ok(kind: str, seconds: float, band: str = "big") -> bool:
     if kind == "short":
-        return SHORT_MIN_S <= seconds <= SHORT_MAX_S + 8
+        return 20 <= seconds <= 60
     if band == "little":
         return LITTLE_LONG_MIN_S - 15 <= seconds <= LITTLE_LONG_MAX_S + 15
     return BIG_LONG_MIN_S - 15 <= seconds <= BIG_LONG_MAX_S + 15
