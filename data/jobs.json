@@ -24,5 +24,18 @@
     "qc": "",
     "attempt": 1,
     "started": 1796316506.8084593
+  },
+  "rocket_lab_01:match": {
+    "status": "UPLOADED",
+    "episode": "rocket_lab_01",
+    "kind": "match",
+    "video_id": "i-QESZ5j5kE",
+    "privacy": "public",
+    "url": "https://youtu.be/i-QESZ5j5kE",
+    "channel_id": "",
+    "path": "/tmp/gogo-full-upload/lesson.mp4",
+    "qc": "",
+    "attempt": 1,
+    "started": 1796316866.4551914
   }
 }
