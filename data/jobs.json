@@ -37,5 +37,18 @@
     "qc": "",
     "attempt": 1,
     "started": 1796316866.4551914
+  },
+  "shapes_all_around_us:shortnow": {
+    "status": "UPLOADED",
+    "episode": "shapes_all_around_us",
+    "kind": "shortnow",
+    "video_id": "Dsum1Scs_Ho",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/Dsum1Scs_Ho",
+    "channel_id": "",
+    "path": "/tmp/gogo-full-upload/lesson.mp4",
+    "qc": "",
+    "attempt": 1,
+    "started": 1796318128.7985647
   }
 }
