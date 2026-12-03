@@ -69,12 +69,12 @@ You can still tick skip upload on a manual dispatch to render only.
 ## Cinematic stage and script reading
 
 The 02:00 IST Short (`python -m pipeline.daily3d`) and the 5:00 PM Actions
-job both render `pipeline/talk3d.py`: the 3D classroom cast, with the
-speaker's mouth locked to the audio (Rhubarb when it is installed, otherwise
-the word timings). `pipeline/scriptread.py` speaks each line with edge-tts.
-Upload uses resumable retries and will not send the same title twice inside
-36 hours. `--renderer stage` is the flat cutout fallback. `--renderer kenburns`
-keeps the previous stills path.
+job both render `pipeline/talk3d.py`: the 3D cast, a photo of that lesson's
+objects, and a script that names those objects in order. The mouth eases
+open with the voice, and only the lips move. `pipeline/scriptread.py` speaks
+each line with edge-tts. Upload uses resumable retries and will not send the
+same title twice inside 36 hours. `--renderer stage` is the flat cutout
+fallback. `--renderer kenburns` keeps the previous stills path.
 
 This is original channel art. It is not a film-studio character pack, and
 this repo stays public so GitHub Actions minutes stay free.

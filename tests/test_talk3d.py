@@ -56,6 +56,50 @@ class MouthTests(unittest.TestCase):
         frame = render_frame(3.0, "leela", "oh", [], "", True)
         self.assertEqual(frame.shape, (1080, 1920, 3))
 
+    def test_mouth_eases_and_does_not_slam_open(self):
+        from pipeline.talk3d import blend_open
+
+        track = [{"start": 0.2, "end": 0.9, "shape": "ah"}]
+        shape, mid = blend_open(track, 0.55, 1.0)
+        self.assertEqual(shape, "ah")
+        self.assertGreater(mid, 0.45)
+        self.assertLess(mid, 0.75)
+        _, edge = blend_open(track, 0.18, 1.0)
+        self.assertLess(edge, 0.25)
+        _, quiet = blend_open(track, 0.55, 0.0)
+        self.assertLess(quiet, mid)
+        _, shut = blend_open([{"start": 0.2, "end": 0.9, "shape": "rest"}], 0.55, 1.0)
+        self.assertEqual(shut, 0.0)
+
+    def test_eyes_stay_still_when_the_mouth_opens(self):
+        import numpy as np
+        from pipeline.talk3d import _keyed, _lips_only
+
+        rest = _keyed("leela", "rest")
+        layer = _lips_only(rest, _keyed("leela", "ah"))
+        ys = np.where(rest[:, :, 3] > 32)[0]
+        y0, y1 = int(ys.min()), int(ys.max())
+        eyes = layer[y0:y0 + int((y1 - y0) * 0.12), :, 3]
+        self.assertEqual(int(eyes.max()), 0)
+        self.assertGreater(int(layer[:, :, 3].max()), 0)
+
+
+class LessonScriptTests(unittest.TestCase):
+    def test_colour_lesson_names_the_objects_in_order(self):
+        import json
+        from pipeline.lessonscript import precise_lines
+
+        ep = json.loads((ROOT / "data" / "episodes" / "science_mix_colours.json").read_text(encoding="utf-8"))
+        lines = precise_lines(ep)
+        text = " ".join(line["text"] for line in lines)
+        self.assertIn("yellow and blue paint", text)
+        self.assertIn("mixing plate", text)
+        self.assertIn("paper", text)
+        self.assertIn("Yellow and blue make green", text)
+        self.assertLess(text.lower().count("guess first, then mix"), 4)
+        self.assertEqual(lines[0]["who"], "leela")
+        self.assertIn("Step 1", lines[2]["text"])
+
 
 if __name__ == "__main__":
     unittest.main()

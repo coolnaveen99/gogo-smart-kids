@@ -8,14 +8,14 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
 1. Picks the next topic from `data/episodes/*.json` (the 16-series plan)
    that is not already in `data/posted.csv`. It never consumes backlog
    long-form ids such as `ep05`.
-2. Uses the pre-written script and 8 scene prompts in that JSON. If a
-   Gemini / Google AI key exists on disk or in `GEMINI_API_KEY` /
-   `GOOGLE_API_KEY` (never printed), a future topic can be drafted via
-   the text API. Otherwise the bank is the source of truth.
+2. Builds a precise spoken script from that topic: the objects in the scene
+   (paint and a mixing plate, a tap and soap, a balloon on a string), then the
+   idea, a yes-or-no check, and the safety line. A photo of those objects
+   plays above the cast. The photo files live in `assets/lessons/`.
 3. Every Short uses the **3D lip-sync** cast: Gobika, Gokul Raam and Ms. Leela
-   stand in the classroom, and the speaking mouth follows the audio
-   (Rhubarb phonemes when the tool is installed, otherwise the word timings).
-   The body stays still. Only that mouth changes. The spoken word turns yellow.
+   stand in the classroom. Rhubarb picks the mouth shape from the waveform.
+   The mouth eases open with the loudness of the voice, and only the lips
+   move, so the eyes do not pop. The spoken word turns yellow.
    If the 3D render fails, the cinematic stage is used, then Ken Burns stills.
    Browser generation stays best-effort and is not required.
 4. ffmpeg assembly matches the handmade Shorts: 1080×1920, under 60s,

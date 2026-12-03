@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from pipeline.config import FONT_BOLD, ROOT
+from pipeline.lessonscript import lesson_photo, precise_lines, prop_label
 from pipeline.scriptread import Word
 from pipeline.stage3d import H as TALL_H
 from pipeline.stage3d import W as TALL_W
@@ -113,6 +114,69 @@ def shape_at(track: list[dict], now: float, who: str | None) -> str:
             if who is None or cue.get("who") in (None, who):
                 return cue["shape"]
     return "rest"
+
+
+# How far each mouth drawing may open. Full strength looks like a stuck shout.
+_OPEN_CAP = {"ah": 0.70, "ee": 0.56, "oh": 0.62, "rest": 0.0}
+
+
+def blend_open(track: list[dict], now: float, loud: float) -> tuple[str, float]:
+    """Crossfade into the current mouth, and never slam it fully open.
+
+    Rhubarb and word timings pick the shape. The amount eases in over about
+    50ms and follows how loud that moment is, the same idea as a blend-shape
+    weight. A closed M, B, or P stays shut.
+    """
+    best = None
+    best_w = 0.0
+    for cue in track:
+        start = float(cue["start"]) - 0.03
+        end = float(cue["end"]) + 0.03
+        if now < start or now >= end:
+            continue
+        edge = min(now - start, end - now)
+        weight = min(1.0, edge / 0.05)
+        weight = weight * weight * (3.0 - 2.0 * weight)
+        if weight >= best_w:
+            best_w = weight
+            best = cue
+    if best is None or best_w <= 0.0:
+        return "rest", 0.0
+    shape = best.get("shape") or "rest"
+    cap = _OPEN_CAP.get(shape, 0.55)
+    if cap <= 0.0:
+        return "rest", 0.0
+    loud = max(0.0, min(1.0, float(loud)))
+    return shape, cap * best_w * (0.40 + 0.60 * loud)
+
+
+def loudness_track(wav: Path, nframes: int) -> list[float]:
+    """0 to 1 loudness for each video frame. Silence stays 0."""
+    import wave
+
+    try:
+        with wave.open(str(wav)) as handle:
+            channels = handle.getnchannels()
+            width = handle.getsampwidth()
+            rate = handle.getframerate()
+            raw = handle.readframes(handle.getnframes())
+    except (wave.Error, OSError, EOFError):
+        return [0.55] * nframes
+    if width != 2 or not raw:
+        return [0.55] * nframes
+    samples = np.frombuffer(raw, dtype="<i2").astype(np.float32)
+    if channels > 1:
+        samples = samples[: len(samples) // channels * channels].reshape(-1, channels).mean(axis=1)
+    hop = max(1, int(rate / FPS))
+    vals = []
+    for i in range(nframes):
+        window = samples[i * hop:(i + 1) * hop]
+        vals.append(0.0 if window.size == 0 else float(np.sqrt(np.mean(window * window)) / 32768.0))
+    arr = np.asarray(vals, np.float32)
+    peak = float(np.percentile(arr, 92)) if arr.size else 0.0
+    if peak < 1e-4:
+        return [0.0] * nframes
+    return [max(0.0, min(1.0, float(v / peak))) for v in arr]
 
 
 def _edge_flood(cand: np.ndarray) -> np.ndarray:
@@ -240,6 +304,43 @@ def _mouth_on_rest(rest: np.ndarray, shaped: np.ndarray) -> np.ndarray:
     return out
 
 
+def _lips_only(rest: np.ndarray, shaped: np.ndarray) -> np.ndarray:
+    """A transparent layer with only the lower-face mouth. Eyes stay on rest."""
+    if rest.shape != shaped.shape:
+        shaped = np.asarray(
+            Image.fromarray(shaped).resize((rest.shape[1], rest.shape[0]), Image.Resampling.LANCZOS)
+        )
+    opaque = (rest[:, :, 3] > 32) & (shaped[:, :, 3] > 32)
+    ys, xs = np.where(rest[:, :, 3] > 32)
+    out = np.zeros_like(rest)
+    if len(ys) == 0:
+        return out
+    y0, y1 = int(ys.min()), int(ys.max())
+    x0, x1 = int(xs.min()), int(xs.max())
+    body = max(1, y1 - y0)
+    # Measured on the keyed cast: eyes sit above ~13% of the body, the mouth
+    # is the band below that, and the globe is lower still.
+    top = y0 + int(body * 0.135)
+    bot = y0 + int(body * 0.225)
+    pad = int((x1 - x0) * 0.32)
+    diff = np.abs(rest[:, :, :3].astype(np.int16) - shaped[:, :, :3].astype(np.int16)).max(axis=2)
+    mouth = np.zeros(diff.shape, dtype=bool)
+    mouth[top:bot, x0 + pad:x1 - pad + 1] = True
+    mouth &= opaque & (diff > 32)
+    for _ in range(3):
+        grown = mouth.copy()
+        grown[1:] |= mouth[:-1]
+        grown[:-1] |= mouth[1:]
+        grown[:, 1:] |= mouth[:, :-1]
+        grown[:, :-1] |= mouth[:, 1:]
+        band = np.zeros(diff.shape, dtype=bool)
+        band[top:bot, x0 + pad:x1 - pad + 1] = True
+        mouth = grown & band & opaque
+    out[:, :, :3] = shaped[:, :, :3]
+    out[:, :, 3] = np.where(mouth, 255, 0).astype(np.uint8)
+    return out
+
+
 _SPRITE: dict[tuple[str, str, int], np.ndarray] = {}
 
 
@@ -269,6 +370,22 @@ def _sprite(name: str, shape: str, height: int) -> np.ndarray:
     width = max(1, int(rgba.shape[1] * height / rgba.shape[0]))
     arr = _resize_sprite(rgba, width, height)
     _SPRITE[key] = arr
+    return arr
+
+
+_LIPS: dict[tuple[str, str, int], np.ndarray] = {}
+
+
+def _lip_sprite(name: str, shape: str, height: int) -> np.ndarray:
+    name, shape = _asset_name(name, shape if shape != "rest" else "ah")
+    key = (name, shape, height)
+    cached = _LIPS.get(key)
+    if cached is not None:
+        return cached
+    layer = _lips_only(_keyed(name, "rest"), _keyed(name, shape))
+    width = max(1, int(layer.shape[1] * height / max(1, layer.shape[0])))
+    arr = _resize_sprite(layer, width, height)
+    _LIPS[key] = arr
     return arr
 
 
@@ -326,34 +443,96 @@ def _caption(frame: np.ndarray, words: list[Word], now: float, title: str) -> np
     return np.asarray(im)
 
 
-def render_frame(now: float, speaker: str, shape: str, words: list[Word], title: str, wide: bool) -> np.ndarray:
+def _cover(im: Image.Image, size: tuple[int, int]) -> Image.Image:
+    scale = max(size[0] / im.width, size[1] / im.height)
+    resized = im.resize((max(size[0], int(im.width * scale)), max(size[1], int(im.height * scale))), Image.Resampling.LANCZOS)
+    left = max(0, (resized.width - size[0]) // 2)
+    top = max(0, (resized.height - size[1]) // 2)
+    return resized.crop((left, top, left + size[0], top + size[1]))
+
+
+def _paint_prop(frame: np.ndarray, prop: Path, label: str, wide: bool) -> np.ndarray:
+    """The lesson photo sits above the cast (or beside them in a wide video)."""
+    im = Image.fromarray(frame, "RGB")
+    photo = Image.open(prop).convert("RGB")
+    height, width = frame.shape[:2]
+    if wide:
+        box = (0, 0, int(width * 0.46), height)
+    else:
+        box = (0, 0, width, int(height * 0.36))
+    im.paste(_cover(photo, (box[2] - box[0], box[3] - box[1])), (box[0], box[1]))
+    if label:
+        draw = ImageDraw.Draw(im)
+        size = 36 if wide else 40
+        font = ImageFont.truetype(str(FONT_BOLD), size) if FONT_BOLD.is_file() else ImageFont.load_default()
+        text = label if len(label) < 72 else label[:69] + "..."
+        y = box[3] - (70 if not wide else 64)
+        draw.rounded_rectangle((28, y - 8, min(width - 28, 28 + int(draw.textlength(text, font=font)) + 36), y + size + 16), 16, fill=(20, 24, 28))
+        draw.text((46, y), text, font=font, fill=(255, 255, 255))
+    return np.array(im)
+
+
+def render_frame(
+    now: float,
+    speaker: str,
+    shape: str,
+    words: list[Word],
+    title: str,
+    wide: bool,
+    open_amount: float | None = None,
+    prop: Path | None = None,
+    prop_label: str = "",
+) -> np.ndarray:
     frame = _background(wide).copy()
+    if prop is not None and prop.is_file():
+        frame = _paint_prop(frame, prop, prop_label, wide)
     height = frame.shape[0]
     width = frame.shape[1]
-    slots = {
-        "gobika": (0.22 if wide else 0.27, int(height * (0.72 if wide else 0.62))),
-        "leela": (0.50, int(height * (0.78 if wide else 0.70))),
-        "gokul": (0.78 if wide else 0.76, int(height * (0.68 if wide else 0.56))),
-    }
+    if prop is not None and prop.is_file() and not wide:
+        slots = {
+            "gobika": (0.24, int(height * 0.46)),
+            "leela": (0.50, int(height * 0.52)),
+            "gokul": (0.76, int(height * 0.44)),
+        }
+        feet = int(height * 0.90)
+    elif prop is not None and prop.is_file() and wide:
+        slots = {
+            "gobika": (0.62, int(height * 0.62)),
+            "leela": (0.78, int(height * 0.78)),
+            "gokul": (0.90, int(height * 0.58)),
+        }
+        feet = int(height * 0.92)
+    else:
+        slots = {
+            "gobika": (0.22 if wide else 0.27, int(height * (0.72 if wide else 0.62))),
+            "leela": (0.50, int(height * (0.78 if wide else 0.70))),
+            "gokul": (0.78 if wide else 0.76, int(height * (0.68 if wide else 0.56))),
+        }
+        feet = int(height * (0.92 if wide else 0.80))
     if speaker not in slots:
         speaker = "leela"
-    # Fixed order so a new speaker does not pop in front. The mouth is the only change.
+    # None means a still preview: open part way, never the full shocked face.
+    amount = 0.0 if shape == "rest" else (0.62 if open_amount is None else max(0.0, min(0.75, open_amount)))
     order = ("gobika", "gokul", "leela")
-    feet = int(height * (0.92 if wide else 0.80))
     for name in order:
         cx, body = slots[name]
-        use = shape if name == speaker else "rest"
-        sprite = _sprite(name, use, body)
+        sprite = _sprite(name, "rest", body)
         x = int(width * cx - sprite.shape[1] / 2)
         y = feet - sprite.shape[0]
         _paste(frame, sprite, x, y)
-    shown = words if words else []
-    return _caption(frame, shown, now, title if not wide else "")
+        if name == speaker and amount > 0.04 and shape != "rest":
+            lip = _lip_sprite(name, shape, body).copy()
+            lip[:, :, 3] = np.clip(lip[:, :, 3].astype(np.float32) * amount, 0, 255).astype(np.uint8)
+            _paste(frame, lip, x, y)
+    return _caption(frame, words if words else [], now, title if not wide else "")
 
 
 def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: bool = False) -> list[dict]:
     if not (ASSET / "classroom.jpg").is_file():
         raise RuntimeError("missing assets/3d classroom")
+    ep = dict(ep)
+    if ep.get("scenes"):
+        ep["lines"] = precise_lines(ep)
     cues, voice, duration = build_read(ep, work, speak=speak, fit=not wide)
     transcript = " ".join(c["text"] for c in cues)
     local = mouth_track(voice, transcript)
@@ -365,6 +544,8 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     print(f"lip-sync {source} cues={len(track)} duration={duration:.1f}s", flush=True)
     size = (1920, 1080) if wide else (TALL_W, TALL_H)
     nframes = max(1, int(math.ceil(duration * FPS)))
+    levels = loudness_track(voice, nframes)
+    photo = lesson_photo(str(ep.get("id") or ""))
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         "ffmpeg", "-y",
@@ -386,14 +567,16 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
                 if item["start"] - 0.05 <= now <= item["end"] + 0.08:
                     cue = item
             speaker = (cue or {}).get("who") or "leela"
-            # Rhubarb cues are for the whole mix, so they apply only while someone is talking.
-            shape = shape_at(track, now, None if local else speaker) if cue else "rest"
-            if not cue:
-                shape = "rest"
+            if cue:
+                shape, amount = blend_open(track, now, levels[i] if i < len(levels) else 0.5)
+            else:
+                shape, amount = "rest", 0.0
             words = []
             if cue and now >= cue["start"] - 0.02:
                 words = [Word(w["text"], w["start"], w["end"], w.get("viseme") or "rest") for w in cue["words"]]
-            frame = render_frame(now, speaker, shape, words, title, wide)
+            scene = int((cue or {}).get("scene") or 1)
+            label = prop_label(ep, scene) if photo else ""
+            frame = render_frame(now, speaker, shape, words, title, wide, open_amount=amount, prop=photo, prop_label=label)
             proc.stdin.write(np.ascontiguousarray(frame).tobytes())
     finally:
         proc.stdin.close()

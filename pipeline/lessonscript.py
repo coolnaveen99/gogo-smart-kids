@@ -1,0 +1,104 @@
+"""Step-by-step lesson script, spoken in the same order as the objects on screen.
+
+The daily job has no image model. Photos live in assets/lessons. The script
+is built from the episode's own title, object list, idea, and safety line,
+so a colour lesson talks about the paint and the plate, not a repeated slogan.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from pipeline.config import ROOT
+
+LESSONS = ROOT / "assets" / "lessons"
+
+# Topics whose scene prompt does not name the objects.
+FALLBACK = {
+    "count_more_less": ["two plates of grapes"],
+    "rocket_lab_01": ["balloon on a string"],
+    "rocket_lab_02": ["balloon", "paper nozzle"],
+    "shapes_all_around_us": ["circle", "square", "triangle", "rectangle"],
+}
+
+
+def objects_of(ep: dict) -> list[str]:
+    for scene in ep.get("scenes") or []:
+        text = scene.get("still_prompt") or ""
+        if "Set shows:" not in text:
+            continue
+        chunk = text.split("Set shows:", 1)[1]
+        parts = [part.strip(" .") for part in chunk.split(",") if part.strip(" .")]
+        if parts:
+            return parts
+    return list(FALLBACK.get(ep.get("id") or "", []))
+
+
+def _bare(obj: str) -> str:
+    text = obj.strip(" .")
+    for prefix in ("a ", "an ", "the "):
+        if text.lower().startswith(prefix):
+            return text[len(prefix):]
+    return text
+
+
+def _join(items: list[str]) -> str:
+    items = [_bare(item) for item in items if item.strip(" .")]
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} and {items[1]}"
+    return ", ".join(items[:-1]) + ", and " + items[-1]
+
+
+def precise_lines(ep: dict) -> list[dict]:
+    """Use the episode's own lines unless it is a topic with scene objects."""
+    if not ep.get("scenes"):
+        return list(ep.get("lines") or [])
+    objs = objects_of(ep)
+    title = (ep.get("title_on_screen") or "today's lesson").strip().rstrip(".")
+    idea = (ep.get("description") or title).strip().rstrip(".")
+    safety = (ep.get("safety") or "").strip()
+    nxt = (ep.get("next_spoken") or "").strip()
+    lines = [{"who": "leela", "text": f"Hello! Today we learn {title}.", "scene": 1}]
+    if objs:
+        lines.append({"who": "gobika", "text": f"Look closely. We have {_join(objs)}.", "scene": 1})
+    speakers = ("gokul", "leela", "gobika", "gokul")
+    actions = (
+        "We set out the {obj}.",
+        "We use the {obj}.",
+        "We add the {obj}.",
+        "We finish with the {obj}.",
+    )
+    for index, obj in enumerate(objs[:4]):
+        lines.append({
+            "who": speakers[index],
+            "text": f"Step {index + 1}. {actions[index].format(obj=_bare(obj))}",
+            "scene": min(index + 2, 6),
+        })
+    lines.append({"who": "leela", "text": f"{idea}.", "scene": 6})
+    lines.append({"who": "gokul", "text": "Now I see how it works.", "scene": 6})
+    lines.append({"who": "leela", "text": f"Which is right? {idea}. Yes, or no?", "scene": 7})
+    lines.append({"who": "gokul", "text": "Yes!", "scene": 7})
+    lines.append({"who": "leela", "text": f"Yes. {idea}.", "scene": 7})
+    if safety:
+        lines.append({"who": "leela", "text": safety if safety.endswith(".") else safety + ".", "scene": 8})
+    if nxt:
+        lines.append({"who": "gobika", "text": nxt if nxt.endswith(".") else nxt + ".", "scene": 8})
+    return lines
+
+
+def lesson_photo(episode_id: str) -> Path | None:
+    path = LESSONS / f"{episode_id}.jpg"
+    return path if path.is_file() else None
+
+
+def prop_label(ep: dict, scene: int) -> str:
+    objs = objects_of(ep)
+    if objs and 2 <= scene <= 5:
+        index = min(scene - 2, len(objs) - 1)
+        return f"Step {index + 1}: {_bare(objs[index])}"
+    if objs and scene <= 1:
+        return _join(objs[:3])
+    return (ep.get("title_on_screen") or "").strip()
