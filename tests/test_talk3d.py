@@ -117,7 +117,19 @@ class LessonScriptTests(unittest.TestCase):
         self.assertIn("Say it with me", text)
         self.assertNotIn("yes, or no", text.lower())
 
-    def test_only_the_3d_cast_may_upload(self):
+    def test_a_shot_is_one_real_action(self):
+        from pipeline.shotprompt import shot_prompt
+
+        prompt = shot_prompt(
+            {"title_on_screen": "Shapes All Around Us"},
+            {"who": "gokul", "text": "Like this clock!"},
+        )
+        low = prompt.lower()
+        self.assertIn("clock", low)
+        self.assertIn("one continuous", low)
+        self.assertIn("in their hands", low)
+        self.assertIn("no diagram", low)
+        self.assertIn("gokul", low)
         from pipeline.daily3d import upload_allowed
 
         self.assertTrue(upload_allowed("talk3d"))

@@ -493,10 +493,16 @@ def upload_allowed(renderer: str) -> bool:
 
 
 def assemble_for(ep: dict, video: Path, work: Path, renderer: str) -> str:
-    """Prefer the finished scene, the kind already on the shapes Short.
+    """Prefer a generated scene. The cast drawing is only the backup."""
+    from pipeline.lessonscript import precise_lines
+    from pipeline.shotprompt import shot_list
 
-    Flow clips are next. The cast render is only the backup.
-    """
+    work.mkdir(parents=True, exist_ok=True)
+    lines = precise_lines(ep) if ep.get("scenes") else list(ep.get("lines") or [])
+    (work / "shots.json").write_text(
+        json.dumps(shot_list(ep, lines), indent=2),
+        encoding="utf-8",
+    )
     if renderer == "auto":
         local = existing_local_video(ep)
         if local is not None and local.stat().st_size > 400_000:
