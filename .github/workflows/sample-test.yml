@@ -9,7 +9,7 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -17,15 +17,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ffmpeg and packages
+      - name: Install ffmpeg, lip sync, and packages
         run: |
           sudo apt-get update -o Acquire::Retries=3
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          pip install edge-tts Pillow numpy google-api-python-client google-auth google-auth-httplib2
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core unzip
+          pip install -r requirements.txt
+          curl -fsSL -o /tmp/rhubarb.zip "$RHUBARB_URL"
+          rm -rf /opt/rhubarb /opt/rhubarb-src
+          unzip -q /tmp/rhubarb.zip -d /opt/rhubarb-src
+          mv /opt/rhubarb-src/Rhubarb-Lip-Sync-* /opt/rhubarb
+        env:
+          RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
 
       - name: Render and upload one unlisted test
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python tools/sample_upload.py
+          RHUBARB_BINARY: /opt/rhubarb/rhubarb
+        run: python -m unittest tests.test_talk3d tests.test_stage3d && python tools/sample_upload.py

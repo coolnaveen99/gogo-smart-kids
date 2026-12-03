@@ -62,6 +62,13 @@ class StageFrameTests(unittest.TestCase):
         self.assertEqual(times, sorted(times))
         self.assertEqual(len(cues), 18)
 
+    def test_a_long_lesson_is_not_squeezed_into_a_short(self):
+        from pipeline.stage3d import build_read
+        lines = [{"who": "leela", "text": " ".join(["grape"] * 12), "scene": 1} for _ in range(20)]
+        work = Path("/tmp/gogo-stage-wide")
+        _cues, _voice, dur = build_read({"lines": lines}, work, speak=False, fit=False)
+        self.assertGreater(dur, 70)
+
     def test_unknown_speaker_still_draws(self):
         from pipeline.scriptread import Word
         frame = render_frame(0.4, "teacher", "ee", 1, [Word("Hello", 0.2, 0.6, "oh")], "Hi")

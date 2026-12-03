@@ -39,6 +39,23 @@ class MouthTests(unittest.TestCase):
         # Backdrop holes would be transparent. A keyed saree would not.
         self.assertLess(float((cloth[:, :, 3] < 32).mean()), 0.05)
 
+    def test_only_the_speaker_mouth_moves(self):
+        import numpy as np
+        from pipeline.talk3d import render_frame
+
+        rest = render_frame(3.0, "gobika", "rest", [], "", False)
+        opened = render_frame(3.0, "gobika", "ah", [], "", False)
+        diff = np.abs(rest.astype(np.int16) - opened.astype(np.int16)).max(axis=2) > 25
+        h, w = diff.shape
+        self.assertEqual((h, w), (1920, 1080))
+        self.assertGreater(int(diff[:, : int(w * 0.42)].sum()), 40)
+        self.assertLess(int(diff[:, int(w * 0.42):].sum()), 20)
+
+    def test_wide_frame_is_landscape(self):
+        from pipeline.talk3d import render_frame
+        frame = render_frame(3.0, "leela", "oh", [], "", True)
+        self.assertEqual(frame.shape, (1080, 1920, 3))
+
 
 if __name__ == "__main__":
     unittest.main()
