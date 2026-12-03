@@ -100,6 +100,28 @@ class LessonScriptTests(unittest.TestCase):
         self.assertEqual(lines[0]["who"], "leela")
         self.assertIn("Step 1", lines[2]["text"])
 
+    def test_daily_captions_read_talk3d_and_stage_cue_files(self):
+        from pipeline.daily3d import spoken_cues
+
+        wrapped = {"cues": [{"start": 0.1, "end": 1.2, "text": "Hello."}], "mouth": [{"shape": "ah"}]}
+        self.assertEqual(spoken_cues(wrapped), [(0.1, 1.2, "Hello.")])
+        listed = [{"start": 0.0, "end": 0.5, "text": "Yes!"}]
+        self.assertEqual(spoken_cues(listed), [(0.0, 0.5, "Yes!")])
+        self.assertEqual(spoken_cues({"mouth": []}), [])
+        self.assertEqual(spoken_cues(["nope", {"text": "x"}]), [])
+
+    def test_every_lesson_line_fits_on_a_caption(self):
+        import json
+        from pipeline.lessonscript import precise_lines
+
+        too_long = []
+        for path in sorted((ROOT / "data" / "episodes").glob("*.json")):
+            ep = json.loads(path.read_text(encoding="utf-8"))
+            for line in precise_lines(ep):
+                if len(line["text"].split()) > 22:
+                    too_long.append(f"{ep['id']}: {line['text']}")
+        self.assertEqual(too_long, [])
+
 
 if __name__ == "__main__":
     unittest.main()

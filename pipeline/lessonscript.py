@@ -6,6 +6,7 @@ so a colour lesson talks about the paint and the plate, not a repeated slogan.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from pipeline.config import ROOT
@@ -52,6 +53,33 @@ def _join(items: list[str]) -> str:
     return ", ".join(items[:-1]) + ", and " + items[-1]
 
 
+def _pieces(text: str, limit: int = 16) -> list[str]:
+    """Break a paragraph into caption-sized spoken lines."""
+    raw = text.strip().rstrip(".")
+    bits: list[str] = []
+    for sentence in re.split(r"(?<=[.!?])\s+", raw):
+        sentence = sentence.strip(" .")
+        if not sentence:
+            continue
+        if len(sentence.split()) <= limit:
+            bits.append(sentence)
+            continue
+        buf = ""
+        for part in re.split(r"\s*[—;:]\s*|\s*,\s*", sentence):
+            part = part.strip(" .")
+            if not part:
+                continue
+            trial = f"{buf}, {part}".strip(", ") if buf else part
+            if buf and len(trial.split()) > limit:
+                bits.append(buf)
+                buf = part
+            else:
+                buf = trial
+        if buf:
+            bits.append(buf)
+    return bits or [raw]
+
+
 def precise_lines(ep: dict) -> list[dict]:
     """Use the episode's own lines unless it is a topic with scene objects."""
     if not ep.get("scenes"):
@@ -77,11 +105,14 @@ def precise_lines(ep: dict) -> list[dict]:
             "text": f"Step {index + 1}. {actions[index].format(obj=_bare(obj))}",
             "scene": min(index + 2, 6),
         })
-    lines.append({"who": "leela", "text": f"{idea}.", "scene": 6})
+    pieces = _pieces(idea)
+    for index, piece in enumerate(pieces):
+        lines.append({"who": ("leela", "gobika", "gokul")[index % 3], "text": f"{piece}.", "scene": 6})
+    short = pieces[0]
     lines.append({"who": "gokul", "text": "Now I see how it works.", "scene": 6})
-    lines.append({"who": "leela", "text": f"Which is right? {idea}. Yes, or no?", "scene": 7})
+    lines.append({"who": "leela", "text": f"Which is right? {short}. Yes, or no?", "scene": 7})
     lines.append({"who": "gokul", "text": "Yes!", "scene": 7})
-    lines.append({"who": "leela", "text": f"Yes. {idea}.", "scene": 7})
+    lines.append({"who": "leela", "text": f"Yes. {short}.", "scene": 7})
     if safety:
         lines.append({"who": "leela", "text": safety if safety.endswith(".") else safety + ".", "scene": 8})
     if nxt:

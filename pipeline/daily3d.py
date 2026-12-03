@@ -675,6 +675,31 @@ def run_tests() -> int:
     return 1 if failures else 0
 
 
+def spoken_cues(data) -> list[tuple[float, float, str]]:
+    """Read either the talk3d cue file ({cues, mouth}) or the older stage list."""
+    rows = data.get("cues") if isinstance(data, dict) else data
+    if not isinstance(rows, list):
+        return []
+    out: list[tuple[float, float, str]] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        text = str(row.get("text") or "").strip()
+        if not text or "start" not in row or "end" not in row:
+            continue
+        out.append((float(row["start"]), float(row["end"]), text))
+    return out
+
+
+def load_spoken_cues(path: Path) -> list[tuple[float, float, str]]:
+    if not path.is_file():
+        return []
+    try:
+        return spoken_cues(json.loads(path.read_text(encoding="utf-8")))
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return []
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="GoGo Smart Kids daily 3D Short pipeline")
     parser.add_argument("--test", action="store_true", help="Run non-browser tests and a Ken Burns assemble")
@@ -735,12 +760,7 @@ def main() -> int:
     srt = WORK_ROOT / ep["id"] / f"{ep['id']}.srt"
     srt.parent.mkdir(parents=True, exist_ok=True)
     cue_file = (WORK_ROOT / ep["id"] / "cues.json")
-    cues = []
-    if cue_file.is_file():
-        for row in json.loads(cue_file.read_text(encoding="utf-8")):
-            text = (row.get("text") or "").strip()
-            if text:
-                cues.append((float(row["start"]), float(row["end"]), text))
+    cues = load_spoken_cues(cue_file)
     if not cues:
         dur = probe(video)
         n = max(1, len(ep.get("lines") or []))
