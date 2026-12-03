@@ -142,6 +142,39 @@ class LessonScriptTests(unittest.TestCase):
         self.assertIn("no diagram", low)
         self.assertIn("no second mouth", low)
         self.assertIn("gokul", low)
+
+    def test_pixar_generator_is_used_when_present(self):
+        import os
+        import subprocess
+        import textwrap
+        from pathlib import Path
+        from pipeline.pixar import backend, try_pixar
+
+        os.environ.pop("WAN_HOME", None)
+        os.environ.pop("SADTALKER_HOME", None)
+        os.environ.pop("PIXAR_CMD", None)
+        self.assertIsNone(backend())
+        tool = Path("/tmp/gogo-pixar-fake.py")
+        tool.write_text(textwrap.dedent("""
+            import sys, subprocess
+            out = sys.argv[sys.argv.index("--out") + 1]
+            subprocess.check_call(["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=0x2244aa:s=320x568:d=0.4", "-pix_fmt", "yuv420p", out], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        """), encoding="utf-8")
+        os.environ["PIXAR_CMD"] = f"{sys.executable} {tool}"
+        try:
+            dest = Path("/tmp/gogo-pixar-out.mp4")
+            work = Path("/tmp/gogo-pixar-work")
+            made = try_pixar(
+                {"title_on_screen": "Shapes"},
+                [{"who": "gokul", "text": "Like this clock!"}],
+                dest, work, speak=False,
+            )
+            self.assertIsNotNone(made)
+            self.assertTrue(dest.is_file())
+            info = subprocess.run(["ffmpeg", "-i", str(dest)], capture_output=True, text=True)
+            self.assertIn("1080x1920", info.stderr)
+        finally:
+            os.environ.pop("PIXAR_CMD", None)
         from pipeline.daily3d import upload_allowed
 
         self.assertTrue(upload_allowed("talk3d"))

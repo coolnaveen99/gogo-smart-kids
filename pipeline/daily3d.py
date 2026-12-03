@@ -514,6 +514,11 @@ def assemble_for(ep: dict, video: Path, work: Path, renderer: str) -> str:
         if has_motion_clips(ep):
             assemble_from_stills(ep, video, work)
             return "scene"
+        from pipeline.pixar import try_pixar
+
+        if try_pixar(ep, lines, video, work, speak=True) is not None:
+            log("pixar: open-source shot generator")
+            return "scene"
         renderer = "talk3d"
     log(f"renderer={renderer}")
     if renderer == "talk3d":
