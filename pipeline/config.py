@@ -47,12 +47,12 @@ BIG_LONG_MIN_S, BIG_LONG_MAX_S = 8 * 60, 12 * 60
 LONG_MIN_S, LONG_MAX_S = BIG_LONG_MIN_S, BIG_LONG_MAX_S
 SHORT_MIN_S, SHORT_MAX_S = 30, 40
 
-# Latest edge-tts voices that stay Indian English. Expressive is the newer
-# teacher voice. Each child has their own pitch so they are not the same person.
+# Indian English, inside the range these neural voices were trained for.
+# A big pitch shift sounds like a cartoon. A real child is only a little higher, and slower.
 VOICES = {
-    "leela": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+0%", "pitch": "+0Hz", "volume": "+0%"},
-    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-4%", "pitch": "+10Hz", "volume": "+4%"},
-    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-4%", "pitch": "+12Hz", "volume": "+2%"},
+    "leela": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-6%", "pitch": "+0Hz", "volume": "+0%"},
+    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-8%", "pitch": "+4Hz", "volume": "+0%"},
+    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-8%", "pitch": "+3Hz", "volume": "+0%"},
 }
 DISPLAY = {"leela": "Ms. Leela", "gobika": "Gobika", "gokul": "Gokul Raam"}
 

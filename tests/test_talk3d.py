@@ -176,6 +176,22 @@ class LessonScriptTests(unittest.TestCase):
         finally:
             os.environ.pop("PIXAR_CMD", None)
 
+    def test_kids_voices_stay_in_a_human_range(self):
+        from pipeline.config import VOICES
+        from pipeline.scriptread import spoken_clauses
+        from pipeline.tts import voices_for
+
+        for voice in VOICES.values():
+            pitch = int(voice["pitch"].replace("Hz", ""))
+            rate = int(voice["rate"].replace("%", ""))
+            self.assertLessEqual(abs(pitch), 4)
+            self.assertLessEqual(rate, 0)
+            self.assertEqual(voice["volume"], "+0%")
+        little = voices_for("little")
+        self.assertLess(int(little["gobika"]["rate"].replace("%", "")), int(VOICES["gobika"]["rate"].replace("%", "")))
+        self.assertEqual(spoken_clauses("Watch. I pour the blue."), ["Watch.", "I pour the blue."])
+        self.assertEqual(spoken_clauses("Like this clock!"), ["Like this clock!"])
+
     def test_watched_series_is_remembered(self):
         from pipeline.learn import best_series, scores_for
 
@@ -185,6 +201,8 @@ class LessonScriptTests(unittest.TestCase):
         )
         self.assertEqual(scores["Count with GoGo"], 20)
         self.assertEqual(best_series(), "")
+
+    def test_only_the_3d_cast_may_upload(self):
         from pipeline.daily3d import upload_allowed
 
         self.assertTrue(upload_allowed("talk3d"))

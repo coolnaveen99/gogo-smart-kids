@@ -61,11 +61,17 @@ def _ts(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s:06.3f}".replace(".", ",")
 
 
+def _ease(rate: str, delta: int) -> str:
+    number = int(str(rate).replace("%", "") or "0")
+    number = max(-14, min(8, number + delta))
+    return f"{number:+d}%"
+
+
 def voices_for(band: str = "big") -> dict:
     out = {k: dict(v) for k, v in VOICES.items()}
     if band == "little":
         for v in out.values():
-            v["rate"] = "+0%"
+            v["rate"] = _ease(v.get("rate") or "+0%", -4)
     return out
 
 

@@ -8,6 +8,7 @@ the real duration so captions still track the voice.
 from __future__ import annotations
 
 import asyncio
+import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -110,16 +111,65 @@ async def _stream(text: str, voice: dict, dest: Path) -> list[Word]:
         return []
 
 
+def spoken_clauses(text: str) -> list[str]:
+    """Split on a sentence so a breath can sit between them. One clause stays whole."""
+    parts = re.split(r"(?<=[.!?])\s+", (text or "").strip())
+    return [part.strip() for part in parts if part.strip()]
+
+
+def _silence_wav(path: Path, seconds: float) -> None:
+    subprocess.check_call(
+        ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{seconds:.3f}", "-c:a", "pcm_s16le", str(path)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
+
+def _mp3_to_wav(src: Path, dest: Path) -> None:
+    subprocess.check_call(
+        ["ffmpeg", "-y", "-i", str(src), "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", str(dest)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
+
 def read_line(text: str, voice: dict, dest_mp3: Path) -> tuple[list[Word], float]:
     """Speak one line. Returns word timings relative to the start of this line, and duration."""
     text = (text or "").strip()
     if not text:
         raise ValueError("empty line")
-    words = asyncio.run(_stream(text, voice, dest_mp3))
-    dur = _probe(dest_mp3)
-    if not words:
-        words = even_words(text, dur)
-    return words, dur
+    clauses = spoken_clauses(text)
+    if len(clauses) <= 1:
+        words = asyncio.run(_stream(text, voice, dest_mp3))
+        dur = _probe(dest_mp3)
+        if not words:
+            words = even_words(text, dur)
+        return words, dur
+    words: list[Word] = []
+    wavs: list[Path] = []
+    cursor = 0.0
+    breath = 0.16
+    for index, clause in enumerate(clauses):
+        mp3 = dest_mp3.with_name(f"{dest_mp3.stem}_{index}.mp3")
+        wav = dest_mp3.with_name(f"{dest_mp3.stem}_{index}.wav")
+        part = asyncio.run(_stream(clause, voice, mp3))
+        _mp3_to_wav(mp3, wav)
+        dur = _probe(wav)
+        if not part:
+            part = even_words(clause, dur)
+        words.extend(Word(w.text, w.start + cursor, w.end + cursor, w.viseme) for w in part)
+        wavs.append(wav)
+        cursor += dur
+        if index != len(clauses) - 1:
+            gap = dest_mp3.with_name(f"{dest_mp3.stem}_breath_{index}.wav")
+            _silence_wav(gap, breath)
+            wavs.append(gap)
+            cursor += breath
+    listing = dest_mp3.with_suffix(".txt")
+    listing.write_text("".join(f"file '{p.resolve()}'\n" for p in wavs), encoding="utf-8")
+    subprocess.check_call(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c:a", "libmp3lame", "-q:a", "4", str(dest_mp3)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    return words, _probe(dest_mp3)
 
 
 def with_script_tokens(text: str, words: list[Word]) -> list[Word]:
