@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import sys
+import time
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -74,12 +75,20 @@ def main() -> int:
             print(f"DELETE FAIL {video_id} HTTP {getattr(getattr(exc, 'resp', None), 'status', None)} {exc}")
             failed += 1
             continue
-        left = youtube.videos().list(part="id", id=video_id).execute().get("items") or []
-        if left:
+        gone = False
+        for attempt in range(6):
+            time.sleep(3)
+            left = youtube.videos().list(part="id,status", id=video_id).execute().get("items") or []
+            if not left:
+                gone = True
+                break
+            privacy_now = (left[0].get("status") or {}).get("privacyStatus")
+            print(f"still listed {video_id} try {attempt + 1} privacy={privacy_now}")
+        if gone:
+            print(f"DELETED {video_id}")
+        else:
             print(f"STILL THERE {video_id}")
             failed += 1
-        else:
-            print(f"DELETED {video_id}")
     return 1 if failed else 0
 
 
