@@ -1,24 +1,38 @@
-"""Upload a private Made-for-Kids video and attach English captions."""
+"""Upload a Made-for-Kids video and attach English captions.
+
+Resumable uploads retry transient HTTP 500/502/503/504 and dropped
+connections in-process, which is the YouTube Data API resumable protocol.
+A 1-unit playlist listing skips a second upload when this exact title was
+already accepted in the last 36 hours (a run that died after YouTube said
+yes, before posted.csv was written).
+"""
 from __future__ import annotations
 
 import os
+import random
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from pipeline.config import (
     CATEGORY_EDUCATION, CHANNEL_ID, CHANNEL_TITLE, DEFAULT_AUDIO,
     DEFAULT_LANG, DESCRIPTION_FOOTER, PRIVACY_STATUS,
 )
+from pipeline.qc import MediaQcError, assert_media_ok
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube",
     "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
+RETRIABLE = {500, 502, 503, 504}
+MAX_RETRIES = 8
 
 
 def has_secrets() -> bool:
@@ -47,7 +61,7 @@ def client():
 
 def assert_gogo_channel(youtube=None) -> dict:
     youtube = youtube or client()
-    items = youtube.channels().list(part="id,snippet", mine=True).execute().get("items") or []
+    items = youtube.channels().list(part="id,snippet,contentDetails", mine=True).execute().get("items") or []
     if not items:
         raise SystemExit("OAuth token is not linked to any YouTube channel.")
     item = items[0]
@@ -62,12 +76,107 @@ def assert_gogo_channel(youtube=None) -> dict:
     return item
 
 
+def _norm_title(title: str) -> str:
+    return " ".join((title or "").lower().split())
+
+
+def _parse_rfc3339(value: str) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def find_recent_same_title(youtube, title: str, channel: dict | None = None, hours: float = 36) -> str | None:
+    """Return a video id if this exact title was uploaded recently. Soft-fails closed."""
+    try:
+        uploads = (
+            ((channel or {}).get("contentDetails") or {}).get("relatedPlaylists") or {}
+        ).get("uploads")
+        if not uploads:
+            return None
+        resp = youtube.playlistItems().list(
+            part="snippet", playlistId=uploads, maxResults=25,
+        ).execute()
+        want = _norm_title(title)[:100]
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
+        for item in resp.get("items") or []:
+            sn = item.get("snippet") or {}
+            published = _parse_rfc3339(sn.get("publishedAt") or "")
+            if published is not None and published < cutoff:
+                continue
+            if _norm_title(sn.get("title") or "")[:100] == want:
+                vid = ((sn.get("resourceId") or {}).get("videoId")) or ""
+                if vid:
+                    return vid
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: duplicate check skipped: {type(exc).__name__}")
+    return None
+
+
+def resumable_insert(request):
+    """Finish a resumable videos.insert, retrying only transient failures."""
+    response = None
+    retries = 0
+    while response is None:
+        try:
+            status, response = request.next_chunk()
+            if status:
+                print(f"  upload {int(status.progress() * 100)}%", flush=True)
+            retries = 0
+        except HttpError as exc:
+            code = getattr(getattr(exc, "resp", None), "status", None)
+            if code in RETRIABLE and retries < MAX_RETRIES:
+                retries += 1
+                delay = min(2 ** retries, 60) + random.random()
+                print(f"Transient upload HTTP {code}; retry {retries}/{MAX_RETRIES} in {delay:.1f}s", flush=True)
+                time.sleep(delay)
+                continue
+            raise
+        except (OSError, ConnectionError, TimeoutError) as exc:
+            if retries < MAX_RETRIES:
+                retries += 1
+                delay = min(2 ** retries, 60) + random.random()
+                print(f"Transient network error ({exc}); retry {retries}/{MAX_RETRIES} in {delay:.1f}s", flush=True)
+                time.sleep(delay)
+                continue
+            raise
+    if not isinstance(response, dict) or "id" not in response:
+        raise RuntimeError(f"Upload failed with an unexpected response: {response}")
+    return response
+
+
+def _attach_captions(youtube, video_id: str, srt: Path) -> None:
+    youtube.captions().insert(
+        part="snippet",
+        body={"snippet": {"videoId": video_id, "language": "en", "name": "English", "isDraft": False}},
+        media_body=MediaFileUpload(str(srt), mimetype="application/x-subrip"),
+    ).execute()
+    print(f"Attached English captions from {srt.name}")
+
+
 def upload_video(path: Path, title: str, description: str, tags: list[str], is_short: bool = False, srt: Path | None = None) -> str:
+    try:
+        assert_media_ok(path, max_seconds=90 if is_short else 20 * 60)
+    except MediaQcError as exc:
+        raise SystemExit(f"Refusing to upload: {exc}") from exc
     youtube = client()
-    assert_gogo_channel(youtube)
+    channel = assert_gogo_channel(youtube)
+    title = title[:100]
+    dup = find_recent_same_title(youtube, title, channel)
+    if dup:
+        print(f"Already uploaded as https://youtu.be/{dup}; not sending the file again")
+        if srt and srt.exists():
+            try:
+                _attach_captions(youtube, dup, srt)
+            except Exception as exc:  # noqa: BLE001
+                print(f"WARNING: captions not reattached: {type(exc).__name__}")
+        return dup
     body = {
         "snippet": {
-            "title": title[:100],
+            "title": title,
             "description": (description + DESCRIPTION_FOOTER)[:4900],
             "tags": tags[:20],
             "categoryId": CATEGORY_EDUCATION,
@@ -77,21 +186,23 @@ def upload_video(path: Path, title: str, description: str, tags: list[str], is_s
         "status": {
             "privacyStatus": PRIVACY_STATUS,
             "selfDeclaredMadeForKids": True,
+            "embeddable": True,
         },
     }
     media = MediaFileUpload(str(path), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
-    response = None
-    while response is None:
-        _, response = request.next_chunk()
+    response = resumable_insert(request)
     video_id = response["id"]
     privacy = (response.get("status") or {}).get("privacyStatus") or PRIVACY_STATUS
     print(f"Uploaded {path.name} -> https://youtu.be/{video_id} ({privacy}, madeForKids)")
     if srt and srt.exists():
-        youtube.captions().insert(
-            part="snippet",
-            body={"snippet": {"videoId": video_id, "language": "en", "name": "English", "isDraft": False}},
-            media_body=MediaFileUpload(str(srt), mimetype="application/x-subrip"),
-        ).execute()
-        print(f"Attached English captions from {srt.name}")
+        try:
+            _attach_captions(youtube, video_id, srt)
+        except HttpError as exc:
+            code = getattr(getattr(exc, "resp", None), "status", None)
+            if code in RETRIABLE:
+                time.sleep(2)
+                _attach_captions(youtube, video_id, srt)
+            else:
+                print(f"WARNING: captions failed: HTTP {code}")
     return video_id

@@ -12,12 +12,13 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
    Gemini / Google AI key exists on disk or in `GEMINI_API_KEY` /
    `GOOGLE_API_KEY` (never printed), a future topic can be drafted via
    the text API. Otherwise the bank is the source of truth.
-3. Stills and clips: attach Playwright over CDP to the box's already
-   signed-in Chrome (ports `127.0.0.1:9222-9240`). It does **not** copy
-   cookies or tokens. Google Flow (Omni 1.2 Flash, 9:16, image-to-video)
-   and gemini.google.com UIs are fragile; if generation fails or quota
-   is hit, the job **always** falls back to a Ken Burns pan/zoom over
-   available stills, or simple generated stills, so a video still posts.
+3. Motion: if a Flow clip is already on disk for the topic, it is used
+   (muted, watermark left visible). Otherwise the job renders the
+   **cinematic stage**: locked Gobika, Gokul Raam and Ms. Leela cutouts on
+   a depth-lit classroom, with the line read aloud by edge-tts
+   `WordBoundary` timings. The spoken word turns yellow as it is said.
+   If that render fails, Ken Burns over stills still posts. Browser
+   generation stays best-effort and is not required.
 4. ffmpeg assembly matches the handmade Shorts: 1080×1920, under 60s,
    edge-tts en-IN **+8%**, 1–2s pauses, Poppins captions (white, dark
    outline, key words yellow) in the lower-third left/centre, clear of
@@ -36,9 +37,14 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
 # Pick next topic and probe the signed-in Chrome (no generate, no upload)
 .venv/bin/python -m pipeline.daily3d --dry-run
 
-# Assemble the next (or named) topic, skip browser, skip upload
-.venv/bin/python -m pipeline.daily3d --skip-browser --skip-upload
-.venv/bin/python -m pipeline.daily3d --episode count_more_less --skip-browser --skip-upload
+# Assemble with the cinematic stage (no browser, no upload)
+.venv/bin/python -m pipeline.daily3d --renderer stage --skip-browser --skip-upload --episode count_more_less
+
+# One-frame-free self test of the stage (silence, no YouTube)
+.venv/bin/python -m pipeline.stage3d --selftest
+
+# Old Ken Burns path, if you need it
+.venv/bin/python -m pipeline.daily3d --renderer kenburns --skip-browser --skip-upload
 ```
 
 Log file: `/home/box/logs/gogo-daily3d.log`.
@@ -74,10 +80,10 @@ Install the timer:
 
 ## What is solid vs fragile
 
-**Works reliably:** topic picker, script bank, TTS, Ken Burns / clip
-assembly, captions, watermark-safe layout, upload helpers, posted.csv,
-commit authoring, existing local videos (so a finished encode can upload
-on the next run if YouTube's daily upload cap has cleared).
+**Works reliably:** topic picker, script bank, word-timed script reading,
+cinematic stage (no browser), Ken Burns / clip assembly, captions,
+watermark-safe layout, resumable upload with a same-title guard,
+posted.csv, commit authoring, existing local videos.
 
 **Fragile:** driving gemini.google.com and labs.google / Flow in a live
 Chrome tab. Selectors change, quotas hit, and other work may already be

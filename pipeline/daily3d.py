@@ -4,8 +4,8 @@
 Picks the next unposted topic from data/episodes (16-series plan bank),
 optionally drafts a script with a Gemini text API if a key is on disk,
 builds stills/clips (Playwright over CDP to the already-signed-in box
-Chrome, or Ken Burns fallback), assembles a 9:16 Short under 60s, and
-can upload public / Made for Kids / category 27.
+Chrome, or the cinematic stage when no motion clip is on disk), assembles
+a 9:16 Short under 60s, and can upload public / Made for Kids / category 27.
 
 This is meant to run from a box timer at 02:00 IST with no agent tokens.
 
@@ -469,6 +469,37 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return out
 
 
+def has_motion_clips(ep: dict) -> bool:
+    """True when a real generated clip is already on disk for this topic."""
+    scenes = {int(line.get("scene") or 1) for line in (ep.get("lines") or [])} or {1}
+    for scene in scenes:
+        candidates = [Path(f"/workspace/kids-channel/daily/{ep['id']}/clip{scene}.mp4")]
+        if ep.get("id") == "rocket_lab_01":
+            candidates.append(Path(f"/workspace/kids-channel/daily/rockets/clip{scene}.mp4"))
+        if ep.get("id") == "shapes_all_around_us":
+            candidates.append(Path(f"/workspace/kids-channel/daily/shapes/clip{scene}.mp4"))
+        if any(p.is_file() for p in candidates):
+            return True
+    return False
+
+
+def assemble_for(ep: dict, video: Path, work: Path, renderer: str) -> str:
+    """Pick stage (script-read 3D set) or Ken Burns. Stage failure falls back."""
+    if renderer == "auto":
+        renderer = "kenburns" if has_motion_clips(ep) else "stage"
+    log(f"renderer={renderer}")
+    if renderer == "stage":
+        try:
+            from pipeline.stage3d import assemble_stage
+            assemble_stage(ep, video, work, speak=True)
+            return "stage"
+        except Exception as exc:
+            log(f"stage failed {type(exc).__name__}: {str(exc)[:180]}")
+            log("falling back to Ken Burns stills")
+    assemble_from_stills(ep, video, work)
+    return "kenburns"
+
+
 def write_srt(path: Path, cues: list[tuple[float, float, str]]) -> None:
     def ts(sec: float) -> str:
         h = int(sec // 3600)
@@ -642,6 +673,12 @@ def main() -> int:
     parser.add_argument("--skip-browser", action="store_true", help="Skip Flow/Gemini browser generation")
     parser.add_argument("--skip-upload", action="store_true", help="Assemble only, do not upload")
     parser.add_argument("--episode", help="Build this episode id instead of picking next")
+    parser.add_argument(
+        "--renderer",
+        choices=["auto", "stage", "kenburns"],
+        default="auto",
+        help="auto uses motion clips when they exist, otherwise the cinematic stage",
+    )
     args = parser.parse_args()
 
     if args.test:
@@ -674,13 +711,12 @@ def main() -> int:
     if video:
         log(f"using existing local video {video}")
     else:
-        if not args.skip_browser:
-            br = dry_run_browser()
-            log(f"browser: ok={br.get('ok')} port={br.get('port')} signed_in={br.get('signed_in_hint')}")
-            log("INFO Flow/Gemini generation is best-effort and fragile; falling back to Ken Burns stills for a guaranteed post.")
         work = WORK_ROOT / ep["id"]
         video = Path(f"/workspace/kids-channel/daily/{ep['id']}/{ep['id']}_1080x1920.mp4")
-        assemble_from_stills(ep, video, work)
+        if not args.skip_browser and args.renderer != "stage":
+            br = dry_run_browser()
+            log(f"browser: ok={br.get('ok')} port={br.get('port')} signed_in={br.get('signed_in_hint')}")
+        assemble_for(ep, video, work, args.renderer)
 
     if args.skip_upload:
         log(f"skip upload; video at {video}")
@@ -689,17 +725,22 @@ def main() -> int:
     # SRT from a rough equal split if we do not have locked cues; fine for auto captions.
     srt = WORK_ROOT / ep["id"] / f"{ep['id']}.srt"
     srt.parent.mkdir(parents=True, exist_ok=True)
-    # Without a locked timeline, one cue per line roughly even is better than nothing;
-    # prefer a sidecar script if present.
+    cue_file = (WORK_ROOT / ep["id"] / "cues.json")
     cues = []
-    dur = probe(video)
-    n = max(1, len(ep.get("lines") or []))
-    t = 0.0
-    slice_s = max(0.8, (dur - 2.0) / n)
-    for i, line in enumerate(ep.get("lines") or []):
-        a, b = t, min(dur - 0.2, t + slice_s)
-        cues.append((a, b, line["text"]))
-        t = b + 0.15
+    if cue_file.is_file():
+        for row in json.loads(cue_file.read_text(encoding="utf-8")):
+            text = (row.get("text") or "").strip()
+            if text:
+                cues.append((float(row["start"]), float(row["end"]), text))
+    if not cues:
+        dur = probe(video)
+        n = max(1, len(ep.get("lines") or []))
+        t = 0.0
+        slice_s = max(0.8, (dur - 2.0) / n)
+        for i, line in enumerate(ep.get("lines") or []):
+            a, b = t, min(dur - 0.2, t + slice_s)
+            cues.append((a, b, line["text"]))
+            t = b + 0.15
     write_srt(srt, cues)
     try:
         vid = upload_episode(ep, video, srt)
