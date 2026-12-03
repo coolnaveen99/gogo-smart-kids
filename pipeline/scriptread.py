@@ -116,6 +116,14 @@ def read_line(text: str, voice: dict, dest_mp3: Path) -> tuple[list[Word], float
     return words, dur
 
 
+def with_script_tokens(text: str, words: list[Word]) -> list[Word]:
+    """Use the script's spelling when the speech service still returned one token per word."""
+    tokens = [t for t in (text or "").split() if t]
+    if len(tokens) != len(words):
+        return list(words)
+    return [Word(tok, w.start, w.end, w.viseme) for tok, w in zip(tokens, words)]
+
+
 def shift_words(words: list[Word], offset: float) -> list[Word]:
     return [Word(w.text, w.start + offset, w.end + offset, w.viseme) for w in words]
 

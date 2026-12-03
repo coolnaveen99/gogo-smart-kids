@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from pipeline.config import CUTOUTS, FONT_BOLD, VOICES
-from pipeline.scriptread import Word, active_viseme, even_words, read_line, shift_words
+from pipeline.scriptread import Word, active_viseme, even_words, read_line, shift_words, with_script_tokens
 
 W, H, FPS = 1080, 1920, 12
 MARGIN_L, MARGIN_R, MARGIN_V = 70, 240, 340
@@ -170,6 +170,8 @@ def render_frame(now: float, speaker: str, viseme: str, scene: int, line_words: 
         "gobika": (0.27, 700),
         "gokul": (0.76, 640),
     }
+    if speaker not in slots:
+        speaker = "leela"
     # Paint the speaker last so they step in front of the others.
     order.sort(key=lambda name: 1 if name == speaker else 0)
     for name in order:
@@ -297,7 +299,8 @@ def build_read(ep: dict, work: Path, *, speak: bool) -> tuple[list[dict], Path, 
         _silence(sil, lead)
         parts.append(sil)
     for i, piece in enumerate(pieces):
-        words = shift_words(piece["rel"], cursor)
+        rel = with_script_tokens(piece["text"], piece["rel"])
+        words = shift_words(rel, cursor)
         cues.append({
             "who": piece["who"],
             "text": piece["text"],
@@ -324,7 +327,32 @@ def build_read(ep: dict, work: Path, *, speak: bool) -> tuple[list[dict], Path, 
     _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(voice)])
     trimmed = work / "voice_trim.wav"
     _run(["ffmpeg", "-y", "-i", str(voice), "-t", f"{cursor:.3f}", "-c", "copy", str(trimmed)])
+    trimmed, cursor = _fit_short(trimmed, cues, cursor, work)
     return cues, trimmed, cursor
+
+
+def _fit_short(voice: Path, cues: list[dict], duration: float, work: Path) -> tuple[Path, float]:
+    """YouTube Shorts in this pipeline must stay under 60s. Speed the read, don't cut the lesson."""
+    limit = 58.0
+    if duration <= limit + 0.4:
+        return voice, duration
+    factor = duration / limit
+    filters = []
+    left = factor
+    while left > 2.0:
+        filters.append("atempo=2.0")
+        left /= 2.0
+    filters.append(f"atempo={left:.4f}")
+    sped = work / "voice_short.wav"
+    _run(["ffmpeg", "-y", "-i", str(voice), "-filter:a", ",".join(filters), str(sped)])
+    scale = limit / duration
+    for cue in cues:
+        cue["start"] *= scale
+        cue["end"] *= scale
+        for word in cue["words"]:
+            word["start"] *= scale
+            word["end"] *= scale
+    return sped, _probe(sped)
 
 
 def _words(raw: list[dict]) -> list[Word]:
