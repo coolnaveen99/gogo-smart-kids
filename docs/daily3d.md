@@ -36,14 +36,12 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
 # Pick next topic and probe the signed-in Chrome (no generate, no upload)
 .venv/bin/python -m pipeline.daily3d --dry-run
 
-# Assemble with the cinematic stage (no browser, no upload)
+# Assemble a local preview that is not the 3D cast. These are not uploaded.
 .venv/bin/python -m pipeline.daily3d --renderer stage --skip-browser --skip-upload --episode count_more_less
-
-# One-frame-free self test of the stage (silence, no YouTube)
-.venv/bin/python -m pipeline.stage3d --selftest
-
-# Old Ken Burns path, if you need it
 .venv/bin/python -m pipeline.daily3d --renderer kenburns --skip-browser --skip-upload
+
+# One-frame self test of the stage (silence, no YouTube)
+.venv/bin/python -m pipeline.stage3d --selftest
 ```
 
 Log file: `/home/box/logs/gogo-daily3d.log`.

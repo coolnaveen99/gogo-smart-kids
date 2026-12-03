@@ -73,8 +73,8 @@ job both render `pipeline/talk3d.py`: the 3D cast, a photo of that lesson's
 objects, and a script that names those objects in order. The mouth eases
 open with the voice, and only the lips move. `pipeline/scriptread.py` speaks
 each line with edge-tts. Upload uses resumable retries and will not send the
-same title twice inside 36 hours. `--renderer stage` is the flat cutout
-fallback. `--renderer kenburns` keeps the previous stills path.
+same title twice inside 36 hours. If the 3D render fails, nothing is uploaded.
+A flat cutout or a Ken Burns still can be previewed with `--skip-upload` only.
 
 This is original channel art. It is not a film-studio character pack, and
 this repo stays public so GitHub Actions minutes stay free.

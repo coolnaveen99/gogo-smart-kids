@@ -483,28 +483,24 @@ def has_motion_clips(ep: dict) -> bool:
     return False
 
 
+def upload_allowed(renderer: str) -> bool:
+    """YouTube gets the 3D cast only. A flat cutout or a still is not uploaded."""
+    return renderer == "talk3d"
+
+
 def assemble_for(ep: dict, video: Path, work: Path, renderer: str) -> str:
-    """3D lip-synced cast. Stage, then Ken Burns, only if that render fails."""
+    """Render the 3D cast. Other renderers are local previews and must not upload."""
     if renderer == "auto":
         renderer = "talk3d"
     log(f"renderer={renderer}")
     if renderer == "talk3d":
-        try:
-            from pipeline.talk3d import assemble_talk
-            assemble_talk(ep, video, work, speak=True)
-            return "talk3d"
-        except Exception as exc:
-            log(f"talk3d failed {type(exc).__name__}: {str(exc)[:180]}")
-            log("falling back to the cinematic stage")
-            renderer = "stage"
+        from pipeline.talk3d import assemble_talk
+        assemble_talk(ep, video, work, speak=True)
+        return "talk3d"
     if renderer == "stage":
-        try:
-            from pipeline.stage3d import assemble_stage
-            assemble_stage(ep, video, work, speak=True)
-            return "stage"
-        except Exception as exc:
-            log(f"stage failed {type(exc).__name__}: {str(exc)[:180]}")
-            log("falling back to Ken Burns stills")
+        from pipeline.stage3d import assemble_stage
+        assemble_stage(ep, video, work, speak=True)
+        return "stage"
     assemble_from_stills(ep, video, work)
     return "kenburns"
 
@@ -756,20 +752,24 @@ def main() -> int:
         log("dry-run complete (no generate, no upload)")
         return 0
 
-    video = existing_local_video(ep)
-    if video:
-        log(f"using existing local video {video}")
-    else:
-        work = WORK_ROOT / ep["id"]
-        video = Path(f"/workspace/kids-channel/daily/{ep['id']}/{ep['id']}_1080x1920.mp4")
-        if not args.skip_browser and args.renderer != "stage":
-            br = dry_run_browser()
-            log(f"browser: ok={br.get('ok')} port={br.get('port')} signed_in={br.get('signed_in_hint')}")
-        assemble_for(ep, video, work, args.renderer)
+    video = Path(f"/workspace/kids-channel/daily/{ep['id']}/{ep['id']}_1080x1920.mp4")
+    work = WORK_ROOT / ep["id"]
+    if not args.skip_browser and args.renderer == "auto":
+        br = dry_run_browser()
+        log(f"browser: ok={br.get('ok')} port={br.get('port')} signed_in={br.get('signed_in_hint')}")
+    try:
+        used = assemble_for(ep, video, work, args.renderer)
+    except Exception as exc:
+        log(f"3D render failed {type(exc).__name__}: {str(exc)[:180]}")
+        log("not uploading; only the 3D cast is allowed")
+        return 2
 
     if args.skip_upload:
-        log(f"skip upload; video at {video}")
+        log(f"skip upload; video at {video} renderer={used}")
         return 0
+    if not upload_allowed(used):
+        log(f"REFUSING upload: {used} is not the 3D cast")
+        return 2
 
     # SRT from a rough equal split if we do not have locked cues; fine for auto captions.
     srt = WORK_ROOT / ep["id"] / f"{ep['id']}.srt"

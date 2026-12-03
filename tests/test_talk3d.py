@@ -104,6 +104,14 @@ class LessonScriptTests(unittest.TestCase):
         self.assertIn("Say it with me", text)
         self.assertNotIn("yes, or no", text.lower())
 
+    def test_only_the_3d_cast_may_upload(self):
+        from pipeline.daily3d import upload_allowed
+
+        self.assertTrue(upload_allowed("talk3d"))
+        self.assertFalse(upload_allowed("stage"))
+        self.assertFalse(upload_allowed("kenburns"))
+        self.assertFalse(upload_allowed("auto"))
+
     def test_a_real_choice_keeps_its_answer(self):
         import json
         from pipeline.lessonscript import precise_lines
