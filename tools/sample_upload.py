@@ -1,7 +1,4 @@
-"""Upload one unlisted GoGo Short so the owner can review it and delete it.
-
-Does not write data/posted.csv, so the daily queue is unchanged.
-"""
+"""Upload the 3D spoken test to GoGo Smart Kids. Unlisted. Not added to the daily queue."""
 from __future__ import annotations
 
 import sys
@@ -13,29 +10,21 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from pipeline.stage3d import assemble_stage  # noqa: E402
 from pipeline.upload import upload_video  # noqa: E402
+
+VIDEO = Path(__file__).resolve().parent / "sample-3d.mp4"
 
 
 def main() -> None:
+    if not VIDEO.is_file():
+        raise SystemExit(f"Missing {VIDEO}")
     stamp = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %b %H:%M")
-    title = f"TEST delete me | GoGo Smart Kids | {stamp}"
-    episode = {
-        "id": "pipeline_test",
-        "title": "Pipeline test",
-        "lines": [
-            {"who": "leela", "text": "Hello! This is a test video.", "scene": 1},
-            {"who": "gobika", "text": "We are checking the stage and the reading.", "scene": 2},
-            {"who": "gokul", "text": "You can delete this after you watch it.", "scene": 3},
-        ],
-    }
-    work = Path("/tmp/gogo-sample-upload")
-    video = work / "sample.mp4"
-    assemble_stage(episode, video, work, speak=True)
+    title = f"TEST 3D voice delete me | GoGo Smart Kids | {stamp}"
     video_id = upload_video(
-        video,
+        VIDEO,
         title,
-        "Pipeline test for GoGo Smart Kids. Not a lesson. Safe to delete after review.",
+        "Test only, not a lesson. Spoken lines: Hello, this is a three-D test. "
+        "Can you hear my voice? You can delete this after you watch it.",
         ["GoGo Smart Kids"],
         is_short=True,
         privacy="unlisted",
