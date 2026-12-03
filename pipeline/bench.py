@@ -90,6 +90,39 @@ def draw_colour(step: int, progress: float, size: tuple[int, int]) -> Image.Imag
     return im
 
 
+def draw_shapes(step: int, progress: float, size: tuple[int, int]) -> Image.Image:
+    """The shape being named grows on the table. A circle is not a square."""
+    w, h = size
+    im = Image.new("RGB", size, (186, 220, 245))
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((0, int(h * 0.78), w, h), fill=WOOD)
+    cx, cy = w // 2, int(h * 0.40)
+    colours = ((214, 64, 52), (48, 128, 214), (240, 186, 32), (42, 160, 78))
+
+    def circle(x: int, y: int, r: int, colour: tuple[int, int, int]) -> None:
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=colour, outline=INK, width=4)
+        draw.ellipse((x - int(r * 0.7), y - int(r * 0.7), x - int(r * 0.2), y - int(r * 0.2)), fill=_mix(colour, (255, 255, 255), 0.4))
+
+    def square(x: int, y: int, s: int, colour: tuple[int, int, int]) -> None:
+        draw.rounded_rectangle((x - s, y - s, x + s, y + s), 10, fill=colour, outline=INK, width=4)
+
+    def triangle(x: int, y: int, s: int, colour: tuple[int, int, int]) -> None:
+        draw.polygon([(x, y - s), (x - s, y + int(s * 0.8)), (x + s, y + int(s * 0.8))], fill=colour, outline=INK)
+
+    def rectangle(x: int, y: int, s: int, colour: tuple[int, int, int]) -> None:
+        draw.rounded_rectangle((x - int(s * 1.5), y - s, x + int(s * 1.5), y + s), 10, fill=colour, outline=INK, width=4)
+
+    makers = (circle, square, triangle, rectangle)
+    if step <= 1 or step >= 6:
+        gap = w // 5
+        for index, maker in enumerate(makers):
+            maker(gap + index * gap, cy, int(min(w, h) * 0.08), colours[index])
+        return im
+    shown = min(max(step - 2, 0), 3)
+    makers[shown](cx, cy, int(min(w, h) * (0.16 + 0.06 * progress)), colours[shown])
+    return im
+
+
 def draw_rocket(step: int, progress: float, size: tuple[int, int]) -> Image.Image:
     """Air leaves the balloon one way. The balloon, then the rocket, goes the other way."""
     w, h = size
@@ -183,6 +216,8 @@ def action_panel(
     size: tuple[int, int],
 ) -> Image.Image:
     blob = " ".join(objects).lower() + " " + (episode_id or "")
+    if episode_id == "shapes_all_around_us":
+        return draw_shapes(step, progress, size)
     if "rocket" in (episode_id or ""):
         return draw_rocket(step, progress, size)
     if "paint" in blob and ("plate" in blob or "mix" in blob or "colour" in blob or "color" in blob):

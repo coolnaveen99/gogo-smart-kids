@@ -38,14 +38,6 @@ jobs:
           YOUTUBE_PUBLISH_APPROVED: "1"
         run: python tools/publish_one.py
 
-      - name: Hide the mismatched rocket upload
-        if: success()
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python tools/set_privacy.py 1omiEBbpBAA unlisted
-
       - name: Record the upload
         if: always()
         run: |
