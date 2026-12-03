@@ -13,6 +13,6 @@ else
 fi
 {
   echo "===== $(date -u +'%Y-%m-%d %H:%M:%S UTC') daily3d start ====="
-  "$PY" -m pipeline.daily3d "$@"
+  "$PY" -m pipeline.daily3d --skip-browser "$@"
   echo "===== $(date -u +'%Y-%m-%d %H:%M:%S UTC') daily3d exit $? ====="
 } >> "$LOG" 2>&1
