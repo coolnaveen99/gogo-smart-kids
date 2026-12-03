@@ -481,37 +481,41 @@ def _background(wide: bool, now: float = 0.0) -> np.ndarray:
 
 
 def _caption(frame: np.ndarray, words: list[Word], now: float, title: str) -> np.ndarray:
-    """White words, black edge, the spoken word in yellow. Same as the shapes Short."""
+    """Three words, centred in the safe band. The spoken word is yellow.
+
+    YouTube Shorts covers the top 15% and the bottom 25%. A full sentence
+    down there is hidden, and a title card hides the experiment. The title
+    stays on the YouTube page, not on the picture.
+    """
+    del title
     im = Image.fromarray(frame, "RGB")
-    draw = ImageDraw.Draw(im)
-    wide = frame.shape[1] > frame.shape[0]
-    size = 52 if wide else 64
-    font = ImageFont.truetype(str(FONT_BOLD), size) if FONT_BOLD.is_file() else ImageFont.load_default()
-    if title and now < 2.2:
-        anchor_x = frame.shape[1] // 2
-        for ox, oy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
-            draw.text((anchor_x + ox, 78 + oy), title, font=font, fill=(0, 0, 0), anchor="mm")
-        draw.text((anchor_x, 78), title, font=font, fill=(255, 255, 255), anchor="mm")
     if not words:
         return np.asarray(im)
-    y = frame.shape[0] - (150 if wide else 280)
-    x = 70.0
-    limit = frame.shape[1] - 70
+    draw = ImageDraw.Draw(im)
+    wide = frame.shape[1] > frame.shape[0]
+    size = 48 if wide else 64
+    font = ImageFont.truetype(str(FONT_BOLD), size) if FONT_BOLD.is_file() else ImageFont.load_default()
+    active_i = 0
+    for index, word in enumerate(words):
+        if (word.start - 0.05) <= now <= (word.end + 0.06):
+            active_i = index
+            break
+    else:
+        active_i = 0 if now < words[0].start else len(words) - 1
+    start = max(0, min(active_i - 1, len(words) - 3))
+    chunk = words[start:start + 3]
+    y = int(frame.shape[0] * (0.78 if wide else 0.70))
+    widths = [draw.textlength(word.text, font=font) for word in chunk]
     space = draw.textlength(" ", font=font)
-    placed: list[tuple[float, float, str, bool]] = []
-    for word in words:
-        width = draw.textlength(word.text, font=font)
-        if x + width > limit:
-            x = 70.0
-            y += size + 12
+    total = sum(widths) + space * (len(chunk) - 1)
+    x = (frame.shape[1] - total) / 2
+    for word, width in zip(chunk, widths):
         active = (word.start - 0.05) <= now <= (word.end + 0.06)
-        placed.append((x, y, word.text, active))
-        x += width + space
-    for px, py, text, active in placed:
         for ox, oy in ((-3, 0), (3, 0), (0, -3), (0, 3), (-2, -2), (2, -2), (-2, 2), (2, 2)):
-            draw.text((int(px) + ox, int(py) + oy), text, font=font, fill=(0, 0, 0))
+            draw.text((int(x) + ox, y + oy), word.text, font=font, fill=(0, 0, 0))
         fill = (255, 214, 64) if active else (255, 255, 255)
-        draw.text((int(px), int(py)), text, font=font, fill=fill)
+        draw.text((int(x), y), word.text, font=font, fill=fill)
+        x += width + space
     return np.asarray(im)
 
 
