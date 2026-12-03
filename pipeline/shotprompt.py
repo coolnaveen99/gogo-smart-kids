@@ -1,8 +1,8 @@
-"""One video-model shot per spoken line.
+"""One Pixar-style shot per spoken line.
 
-The realistic Shorts are not a chart pasted on a photo. One model makes the
-whole frame: the child, the object in their hands, and the light. These
-prompts ask for that shot.
+The polished 3D Shorts are one rendered scene, not a photo with a chart on top.
+The speaker fills the frame, the mouth belongs to the face, and the object
+is in their hands under the same light as the room.
 """
 from __future__ import annotations
 
@@ -19,11 +19,14 @@ def shot_prompt(ep: dict, line: dict) -> str:
     place = (ep.get("title_on_screen") or "the lesson").strip()
     person = CAST.get(who, CAST["leela"])
     return (
-        "One continuous vertical 9:16 shot, five seconds, one camera. "
-        f"{person}. They are in a real classroom with wooden desks and natural window light. "
-        f"The lesson is {place}. They do exactly this and nothing else: {text} "
-        "The object is in their hands and moves with the action. "
-        "Real textures, soft daylight, no collage, no diagram, no labels, no extra arms, no second mouth."
+        "Pixar-style 3D animated vertical 9:16 shot, five seconds. "
+        "Feature-film render: soft skin, big expressive eyes, rounded forms, "
+        "global illumination, shallow depth of field, a close-up on the speaker. "
+        f"{person}. The other two children stay in the classroom behind them, smaller in frame. "
+        f"The lesson is {place}. The speaker does exactly this: {text} "
+        "The object is a real 3D prop in their hands, lit by the same window light as their face. "
+        "The mouth is part of the face and moves with the words. "
+        "No cutout, no collage, no diagram, no labels, no extra arms, no second mouth."
     )
 
 

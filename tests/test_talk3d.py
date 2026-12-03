@@ -126,9 +126,11 @@ class LessonScriptTests(unittest.TestCase):
         )
         low = prompt.lower()
         self.assertIn("clock", low)
-        self.assertIn("one continuous", low)
+        self.assertIn("close-up", low)
+        self.assertIn("pixar-style", low)
         self.assertIn("in their hands", low)
         self.assertIn("no diagram", low)
+        self.assertIn("no second mouth", low)
         self.assertIn("gokul", low)
         from pipeline.daily3d import upload_allowed
 
