@@ -613,25 +613,35 @@ def render_frame(
     objects = list(objects or [])
     height = frame.shape[0]
     width = frame.shape[1]
+    # Close-up on whoever is speaking, the way a 3D Short cuts to the tomato.
+    # The other two stay in the room, smaller and further back.
+    if speaker not in ("gobika", "gokul", "leela"):
+        speaker = "leela"
+    others = [name for name in ("gokul", "gobika", "leela") if name != speaker]
     if wide:
         slots = {
-            "gobika": (0.73, int(height * 0.62)),
-            "leela": (0.50, int(height * 0.70)),
-            "gokul": (0.28, int(height * 0.58)),
+            speaker: (0.58, int(height * 0.78)),
+            others[0]: (0.18, int(height * 0.42)),
+            others[1]: (0.88, int(height * 0.40)),
         }
-        feet = int(height * 0.96)
+        feet = {
+            speaker: int(height * 0.98),
+            others[0]: int(height * 0.78),
+            others[1]: int(height * 0.76),
+        }
     else:
-        # Teacher in the middle, children at her sides, the way the shapes Short is staged.
         slots = {
-            "gobika": (0.78, int(height * 0.46)),
-            "leela": (0.50, int(height * 0.54)),
-            "gokul": (0.24, int(height * 0.44)),
+            speaker: (0.50, int(height * 0.86)),
+            others[0]: (0.16, int(height * 0.34)),
+            others[1]: (0.84, int(height * 0.32)),
         }
-        feet = int(height * 0.90)
-    if speaker not in slots:
-        speaker = "leela"
+        feet = {
+            speaker: int(height * 0.98),
+            others[0]: int(height * 0.62),
+            others[1]: int(height * 0.60),
+        }
     amount = 0.0 if shape == "rest" else (0.62 if open_amount is None else max(0.0, min(0.75, open_amount)))
-    order = ("leela", "gobika", "gokul")
+    order = others + [speaker]
     hand = None
     for name in order:
         cx, body = slots[name]
@@ -643,8 +653,8 @@ def render_frame(
                 lip = np.asarray(Image.fromarray(lip, "RGBA").resize((sprite.shape[1], sprite.shape[0]), Image.Resampling.BILINEAR))
             sprite = _cover_mouth(sprite, lip)
         x = int(width * cx - sprite.shape[1] / 2) + dx
-        y = feet - sprite.shape[0] + dy
-        _shadow(frame, int(width * cx) + dx, feet - 8 + dy // 2, int(sprite.shape[1] * 0.28))
+        y = feet[name] - sprite.shape[0] + dy
+        _shadow(frame, int(width * cx) + dx, min(height - 12, feet[name] - 8 + dy // 2), int(sprite.shape[1] * 0.22))
         _paste(frame, sprite, x, y)
         if name == speaker:
             hand = (int(width * cx) + dx, int(y + sprite.shape[0] * 0.55))

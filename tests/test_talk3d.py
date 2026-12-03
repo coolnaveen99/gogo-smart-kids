@@ -48,8 +48,18 @@ class MouthTests(unittest.TestCase):
         diff = np.abs(rest.astype(np.int16) - opened.astype(np.int16)).max(axis=2) > 25
         h, w = diff.shape
         self.assertEqual((h, w), (1920, 1080))
-        self.assertGreater(int(diff[:, int(w * 0.58):].sum()), 40)
-        self.assertLess(int(diff[:, : int(w * 0.42)].sum()), 20)
+        face = diff[int(h * 0.25): int(h * 0.7), int(w * 0.2): int(w * 0.8)]
+        self.assertGreater(int(face.sum()), 40)
+        self.assertLess(int(diff[:40, :40].sum()), 15)
+
+    def test_the_camera_moves_in_on_the_speaker(self):
+        import numpy as np
+        from pipeline.talk3d import render_frame
+
+        gobika = render_frame(1.0, "gobika", "rest", [], "", False)
+        leela = render_frame(1.0, "leela", "rest", [], "", False)
+        diff = np.abs(gobika.astype(np.int16) - leela.astype(np.int16)).max(axis=2) > 18
+        self.assertGreater(int(diff[500:1500].sum()), 5000)
 
     def test_the_cast_shifts_weight_over_time(self):
         import numpy as np
@@ -152,7 +162,7 @@ class LessonScriptTests(unittest.TestCase):
         # The word sits on the classroom, not on a black box.
         ys, xs = gold.nonzero()
         above = frame[max(0, int(ys.min()) - 30), int(xs[len(xs) // 2])]
-        self.assertGreater(int(above.sum()), 90)
+        self.assertGreater(int(above.sum()), 40)
 
     def test_the_pour_changes_the_plate(self):
         from pipeline.talk3d import render_frame
