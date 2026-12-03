@@ -161,6 +161,30 @@ class LessonScriptTests(unittest.TestCase):
         ep = json.loads((ROOT / "data" / "episodes" / "rocket_lab_01.json").read_text(encoding="utf-8"))
         self.assertIn("rocket", precise_lines(ep)[0]["text"].lower())
 
+    def test_the_rocket_picture_matches_the_words(self):
+        import json
+        import numpy as np
+        from pipeline.bench import draw_rocket
+        from pipeline.lessonscript import precise_lines
+
+        ep = json.loads((ROOT / "data" / "episodes" / "rocket_lab_01.json").read_text(encoding="utf-8"))
+        lines = precise_lines(ep)
+        text = " ".join(line["text"] for line in lines)
+        self.assertIn("Air goes out", text)
+        self.assertIn("the other way", text)
+        self.assertNotIn("pick up the balloon", text)
+        balloon_line = next(line for line in lines if "Air goes out" in line["text"])
+        self.assertEqual(balloon_line["act"], balloon_line["scene"])
+        still = np.asarray(draw_rocket(1, 0.2, (640, 480)))
+        flying = np.asarray(draw_rocket(5, 1.0, (640, 480)))
+        red = lambda im: np.where((im[:, :, 0] > 160) & (im[:, :, 1] < 90) & (im[:, :, 2] < 90))
+        still_x = red(still[:, :, :])[1].mean()
+        flying_x = red(flying[:, :, :])[1].mean()
+        self.assertGreater(float(flying_x), float(still_x) + 80)
+        gas = np.asarray(draw_rocket(6, 1.0, (640, 480)))
+        gold = np.where((gas[:, :, 0] > 220) & (gas[:, :, 1] > 150) & (gas[:, :, 2] < 90))
+        self.assertGreater(int(gold[0].mean()), 200)
+
     def test_title_drops_shorts_tag_and_brackets(self):
         from pipeline.upload import clean_title, write_lesson_thumb
 

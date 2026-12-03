@@ -131,6 +131,36 @@ def _colour_steps() -> list[dict]:
     ]
 
 
+def _act_for(ep: dict, scene: int) -> int:
+    """The picture step is the scene being spoken, so the action matches the line."""
+    if "rocket" in str(ep.get("id") or ""):
+        return min(max(scene, 1), 7)
+    return min(max(scene, 1), 6)
+
+
+def _keep_authored(ep: dict) -> list[dict] | None:
+    """The written lesson, when every line fits a caption. The picture uses its scene."""
+    authored = []
+    for line in ep.get("lines") or []:
+        text = (line.get("text") or "").strip()
+        if not text:
+            continue
+        if len(text.split()) > 22:
+            return None
+        if text[-1] not in ".!?":
+            text += "."
+        scene = int(line.get("scene") or 1)
+        authored.append({
+            "who": line.get("who") or "leela",
+            "text": text,
+            "scene": scene,
+            "act": _act_for(ep, scene),
+        })
+    if len(authored) < 4:
+        return None
+    return authored
+
+
 def _doing_lines(objs: list[str]) -> list[dict]:
     speakers = ("gobika", "leela", "gokul", "gobika")
     lines = []
@@ -154,6 +184,10 @@ def precise_lines(ep: dict) -> list[dict]:
     if not ep.get("scenes"):
         return list(ep.get("lines") or [])
     objs = objects_of(ep)
+    if not _is_colour_mix(ep, objs):
+        authored = _keep_authored(ep)
+        if authored:
+            return authored
     title = (ep.get("title_on_screen") or "today's lesson").strip().rstrip(".")
     idea = (ep.get("description") or title).strip().rstrip(".")
     safety = (ep.get("safety") or "").strip()

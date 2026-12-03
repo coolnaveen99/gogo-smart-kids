@@ -87,6 +87,58 @@ def draw_colour(step: int, progress: float, size: tuple[int, int]) -> Image.Imag
     return im
 
 
+def draw_rocket(step: int, progress: float, size: tuple[int, int]) -> Image.Image:
+    """Air leaves the balloon one way. The balloon, then the rocket, goes the other way."""
+    w, h = size
+    t = max(0.0, min(1.0, progress))
+    sky = (186, 220, 245)
+    if step >= 7:
+        sky = (16, 22, 54)
+    im = Image.new("RGB", size, sky)
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((0, int(h * 0.78), w, h), fill=(92, 140, 72) if step < 7 else (28, 32, 48))
+    string_y = int(h * 0.62)
+    draw.line((36, string_y, w - 36, string_y), fill=(70, 74, 82), width=4)
+    if step <= 1:
+        bx, puff = int(w * 0.30), 0.0
+    elif step == 2:
+        bx, puff = int(w * 0.32), 0.15
+    elif step == 3:
+        bx, puff = int(w * (0.36 + 0.08 * t)), 0.55 + 0.45 * t
+    elif step == 4:
+        bx, puff = int(w * (0.50 + 0.10 * t)), 1.0
+    elif step == 5:
+        bx, puff = int(w * (0.66 + 0.08 * t)), 1.0
+    else:
+        bx, puff = int(w * 0.74), 0.0
+    draw.ellipse((bx - 46, string_y - 128, bx + 46, string_y - 22), fill=(214, 48, 46), outline=INK, width=3)
+    draw.polygon(
+        [(bx - 10, string_y - 22), (bx + 10, string_y - 22), (bx + 5, string_y - 4), (bx - 5, string_y - 4)],
+        fill=(214, 48, 46),
+        outline=INK,
+    )
+    if puff > 0:
+        for i in range(5):
+            px = bx - 28 - int((36 + i * 26) * puff)
+            py = string_y - 8
+            radius = 8 + i * 3
+            draw.ellipse((px - radius, py - radius, px + radius, py + radius), fill=(236, 240, 244), outline=(170, 180, 190))
+    if step >= 6:
+        lift = int(h * (0.22 + 0.28 * t)) if step == 6 else int(h * 0.50)
+        rx = w // 2
+        ry = int(h * 0.70) - lift
+        draw.polygon([(rx - 26, ry + 10), (rx, ry - 34), (rx + 26, ry + 10)], fill=(214, 48, 46), outline=INK)
+        draw.rounded_rectangle((rx - 26, ry + 8, rx + 26, ry + 110), 10, fill=(244, 244, 246), outline=INK, width=3)
+        draw.polygon([(rx - 26, ry + 78), (rx - 52, ry + 118), (rx - 26, ry + 108)], fill=(214, 48, 46))
+        draw.polygon([(rx + 26, ry + 78), (rx + 52, ry + 118), (rx + 26, ry + 108)], fill=(214, 48, 46))
+        for i in range(6):
+            gy = ry + 118 + int((18 + i * 16) * (0.45 + 0.55 * (t if step == 6 else 1)))
+            gw = 10 + i * 5
+            colour = (255, 186, 48) if i < 3 else (210, 216, 222)
+            draw.ellipse((rx - gw, gy, rx + gw, gy + 16), fill=colour)
+    return im
+
+
 def draw_generic(objects: list[str], step: int, progress: float, size: tuple[int, int]) -> Image.Image:
     """Each step, one object is picked up and put to use. Earlier ones stay used."""
     w, h = size
@@ -127,6 +179,8 @@ def action_panel(
     size: tuple[int, int],
 ) -> Image.Image:
     blob = " ".join(objects).lower() + " " + (episode_id or "")
+    if "rocket" in (episode_id or ""):
+        return draw_rocket(step, progress, size)
     if "paint" in blob and ("plate" in blob or "mix" in blob or "colour" in blob or "color" in blob):
         return draw_colour(step, progress, size)
     return draw_generic(objects, step, progress, size)

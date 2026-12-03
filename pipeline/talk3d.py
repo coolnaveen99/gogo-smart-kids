@@ -522,6 +522,15 @@ def _paint_action(frame: np.ndarray, episode_id: str, objects: list[str], step: 
     return np.array(im)
 
 
+def _hand_balloon(frame: np.ndarray, x: int, y: int) -> None:
+    """The child holds the balloon that the lesson is flying."""
+    tool = Image.new("RGBA", (frame.shape[1], frame.shape[0]), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(tool)
+    pen.ellipse((x - 28, y - 78, x + 28, y - 16), fill=(214, 48, 46, 255), outline=(32, 36, 42, 255))
+    pen.line((x, y - 16, x, y + 24), fill=(70, 74, 82, 255), width=3)
+    frame[:] = np.array(Image.alpha_composite(Image.fromarray(frame, "RGB").convert("RGBA"), tool).convert("RGB"))
+
+
 def _hand_tool(frame: np.ndarray, x: int, y: int, step: int, colour_mix: bool) -> None:
     """A bottle in the child's hand, so the pour belongs to them."""
     if step <= 0:
@@ -598,7 +607,11 @@ def render_frame(
         if name == speaker:
             hand = (int(width * cx), int(y + sprite.shape[0] * 0.55))
     if hand and show_action and act > 0:
-        _hand_tool(frame, hand[0], hand[1], act, "paint" in " ".join(objects).lower())
+        blob = " ".join(objects).lower()
+        if "rocket" in episode_id and act <= 5:
+            _hand_balloon(frame, hand[0], hand[1])
+        elif "paint" in blob:
+            _hand_tool(frame, hand[0], hand[1], act, True)
     return _caption(frame, words if words else [], now, title if not wide else "")
 
 
