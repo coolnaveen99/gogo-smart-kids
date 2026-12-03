@@ -29,9 +29,9 @@ SHORT_MIN_S, SHORT_MAX_S = 30, 40
 
 # Conversational kids' pace (~130–150 wpm). Kid voices sit a little higher.
 VOICES = {
-    "leela": {"name": "en-IN-NeerjaNeural", "fallback": "en-IN-NeerjaExpressiveNeural", "rate": "+8%", "pitch": "+0Hz"},
-    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+8%", "pitch": "+6Hz"},
-    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+8%", "pitch": "+8Hz"},
+    "leela": {"name": "en-IN-NeerjaNeural", "fallback": "en-IN-NeerjaExpressiveNeural", "rate": "+0%", "pitch": "+0Hz"},
+    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+0%", "pitch": "+6Hz"},
+    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+0%", "pitch": "+8Hz"},
 }
 DISPLAY = {"leela": "Ms. Leela", "gobika": "Gobika", "gokul": "Gokul Raam"}
 

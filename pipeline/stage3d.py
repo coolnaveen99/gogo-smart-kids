@@ -312,10 +312,14 @@ def build_read(ep: dict, work: Path, *, speak: bool, fit: bool = True) -> tuple[
         parts.append(piece["wav"])
         cursor += piece["dur"]
         if i != len(pieces) - 1:
+            # A question needs a beat so a child can answer before the next line.
+            this_gap = gap
+            if piece["text"].rstrip().endswith("?") and room >= 0:
+                this_gap = max(gap, 0.65)
             sil = work / f"gap_{i:02d}.wav"
-            _silence(sil, gap)
+            _silence(sil, this_gap)
             parts.append(sil)
-            cursor += gap
+            cursor += this_gap
     end_hold = 0.8 if speech > 50 else 1.3
     sil = work / "tail.wav"
     _silence(sil, end_hold)

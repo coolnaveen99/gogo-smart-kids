@@ -71,8 +71,10 @@ You can still tick skip upload on a manual dispatch to render only.
 The 02:00 IST Short (`python -m pipeline.daily3d`) and the 5:00 PM Actions
 job both render `pipeline/talk3d.py`: the 3D cast, a photo of that lesson's
 objects, and a script that names those objects in order. The mouth eases
-open with the voice, and only the lips move. `pipeline/scriptread.py` speaks
-each line with edge-tts. Upload uses resumable retries and will not send the
+open with the voice, and only the lips move. Speech is at a normal pace, with a
+short pause after a question. Captions sit on a dark plate in large type.
+Picture is 24 frames a second, and the voice is levelled for a phone speaker.
+Upload uses resumable retries and will not send the
 same title twice inside 36 hours. If the 3D render fails, nothing is uploaded.
 A flat cutout or a Ken Burns still can be previewed with `--skip-upload` only.
 

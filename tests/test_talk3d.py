@@ -112,6 +112,19 @@ class LessonScriptTests(unittest.TestCase):
         self.assertFalse(upload_allowed("kenburns"))
         self.assertFalse(upload_allowed("auto"))
 
+    def test_caption_sits_on_a_dark_plate(self):
+        from pipeline.scriptread import Word
+        from pipeline.talk3d import render_frame
+
+        words = [Word("Green", 0.2, 0.8, "ee")]
+        frame = render_frame(0.4, "leela", "rest", words, "", False)
+        low = frame[1400:]
+        gold = (low[:, :, 0] > 230) & (low[:, :, 1] > 180) & (low[:, :, 1] < 240) & (low[:, :, 2] < 90)
+        ys, xs = gold.nonzero()
+        self.assertGreater(len(ys), 20)
+        above = frame[1400 + int(ys.min()) - 8, int(xs[len(xs) // 2])]
+        self.assertLess(int(above.sum()), 90)
+
     def test_a_real_choice_keeps_its_answer(self):
         import json
         from pipeline.lessonscript import precise_lines

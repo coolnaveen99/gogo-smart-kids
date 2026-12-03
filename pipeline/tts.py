@@ -61,7 +61,7 @@ def voices_for(band: str = "big") -> dict:
     out = {k: dict(v) for k, v in VOICES.items()}
     if band == "little":
         for v in out.values():
-            v["rate"] = "+5%"
+            v["rate"] = "+0%"
     return out
 
 

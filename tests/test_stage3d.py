@@ -62,6 +62,19 @@ class StageFrameTests(unittest.TestCase):
         self.assertEqual(times, sorted(times))
         self.assertEqual(len(cues), 18)
 
+    def test_a_question_leaves_a_beat(self):
+        from pipeline.stage3d import build_read
+
+        lines = [
+            {"who": "leela", "text": "Yellow and blue make green.", "scene": 1},
+            {"who": "gokul", "text": "Which colour is it?", "scene": 1},
+            {"who": "leela", "text": "Green.", "scene": 1},
+        ]
+        cues, _voice, _dur = build_read({"lines": lines}, Path("/tmp/gogo-ask-gap"), speak=False)
+        after_fact = cues[1]["start"] - cues[0]["end"]
+        after_question = cues[2]["start"] - cues[1]["end"]
+        self.assertGreater(after_question, after_fact + 0.2)
+
     def test_a_long_lesson_is_not_squeezed_into_a_short(self):
         from pipeline.stage3d import build_read
         lines = [{"who": "leela", "text": " ".join(["grape"] * 12), "scene": 1} for _ in range(20)]

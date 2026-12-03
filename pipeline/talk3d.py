@@ -25,7 +25,7 @@ from pipeline.stage3d import W as TALL_W
 from pipeline.stage3d import build_read
 
 ASSET = ROOT / "assets" / "3d"
-FPS = 12
+FPS = 24
 RHUBARB_URL = (
     "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/"
     "v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip"
@@ -418,28 +418,38 @@ def _background(wide: bool) -> np.ndarray:
 
 
 def _caption(frame: np.ndarray, words: list[Word], now: float, title: str) -> np.ndarray:
+    """Large type on a dark plate. Parents often watch muted, and a bare word vanishes on the room."""
     im = Image.fromarray(frame, "RGB")
     draw = ImageDraw.Draw(im)
     wide = frame.shape[1] > frame.shape[0]
-    size = 42 if wide else 52
+    size = 54 if wide else 68
     font = ImageFont.truetype(str(FONT_BOLD), size) if FONT_BOLD.is_file() else ImageFont.load_default()
     if title and now < 2.2:
-        draw.text((frame.shape[1] // 2, 70), title, font=font, fill=(255, 255, 255), anchor="mm")
+        anchor_x = frame.shape[1] // 2
+        draw.text((anchor_x + 2, 72), title, font=font, fill=(16, 20, 24), anchor="mm")
+        draw.text((anchor_x, 70), title, font=font, fill=(255, 255, 255), anchor="mm")
     if not words:
         return np.asarray(im)
-    y = frame.shape[0] - (150 if wide else 280)
-    x = 70.0
-    limit = frame.shape[1] - 220
+    y = frame.shape[0] - (170 if wide else 340)
+    x = 80.0
+    limit = frame.shape[1] - 160
     space = draw.textlength(" ", font=font)
+    placed: list[tuple[float, float, str, bool]] = []
     for word in words:
         width = draw.textlength(word.text, font=font)
         if x + width > limit:
-            x = 70.0
-            y += size + 12
+            x = 80.0
+            y += size + 16
         active = (word.start - 0.05) <= now <= (word.end + 0.06)
-        colour = (255, 220, 50) if active else (255, 255, 255)
-        draw.text((int(x), int(y)), word.text, font=font, fill=colour)
+        placed.append((x, y, word.text, active))
         x += width + space
+    xs = [px for px, _, text, _ in placed]
+    widths = [draw.textlength(text, font=font) for _, _, text, _ in placed]
+    ys = [py for _, py, _, _ in placed]
+    plate = (min(xs) - 22, min(ys) - 14, max(px + w for px, w in zip(xs, widths)) + 22, max(ys) + size + 18)
+    draw.rounded_rectangle(plate, 18, fill=(16, 20, 24))
+    for px, py, text, active in placed:
+        draw.text((int(px), int(py)), text, font=font, fill=(255, 214, 64) if active else (255, 255, 255))
     return np.asarray(im)
 
 
@@ -552,8 +562,9 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{size[0]}x{size[1]}", "-r", str(FPS), "-i", "pipe:0",
         "-i", str(voice),
         "-t", f"{duration:.3f}",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-ar", "48000",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
+        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+        "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-ar", "48000",
         "-movflags", "+faststart", str(out),
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
