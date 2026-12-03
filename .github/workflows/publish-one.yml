@@ -1,0 +1,53 @@
+name: Publish one full lesson
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg, lip sync, and packages
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core unzip
+          pip install -r requirements.txt
+          curl -fsSL -o /tmp/rhubarb.zip "$RHUBARB_URL"
+          rm -rf /opt/rhubarb /opt/rhubarb-src
+          unzip -q /tmp/rhubarb.zip -d /opt/rhubarb-src
+          mv /opt/rhubarb-src/Rhubarb-Lip-Sync-* /opt/rhubarb
+        env:
+          RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+
+      - name: Render and upload one public lesson
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          RHUBARB_BINARY: /opt/rhubarb/rhubarb
+          YOUTUBE_PUBLISH_APPROVED: "1"
+        run: python tools/publish_one.py
+
+      - name: Record the upload
+        if: always()
+        run: |
+          set -euo pipefail
+          git add data/posted.csv data/jobs.json || true
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+            exit 0
+          fi
+          git config user.name "Naveen"
+          git config user.email "coolnaveen99@outlook.com"
+          git commit -m "Record the rocket lesson as posted."
+          git push

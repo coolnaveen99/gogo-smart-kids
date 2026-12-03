@@ -526,14 +526,14 @@ def load_yt_secrets() -> None:
         raise SystemExit("Missing YouTube secrets on disk.")
 
 
-def append_posted(episode: str, video_id: str, video: Path, privacy: str) -> None:
+def append_posted(episode: str, video_id: str, video: Path, privacy: str, kind: str = "short") -> None:
     with POSTED.open(newline="") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
         rows = list(reader)
     if any(r.get("video_id") == video_id for r in rows):
         return
-    rows.append({"date": ist_now(), "episode": episode, "kind": "short",
+    rows.append({"date": ist_now(), "episode": episode, "kind": kind,
                  "video_id": video_id, "privacy": privacy, "path": str(video)})
     tmp = POSTED.with_suffix(".csv.tmp")
     with tmp.open("w", newline="\n") as f:
