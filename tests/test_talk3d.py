@@ -175,6 +175,16 @@ class LessonScriptTests(unittest.TestCase):
             self.assertIn("1080x1920", info.stderr)
         finally:
             os.environ.pop("PIXAR_CMD", None)
+
+    def test_watched_series_is_remembered(self):
+        from pipeline.learn import best_series, scores_for
+
+        scores = scores_for(
+            [{"video_id": "a", "series": "Count with GoGo"}, {"video_id": "b", "series": "Count with GoGo"}],
+            {"a": 10, "b": 30},
+        )
+        self.assertEqual(scores["Count with GoGo"], 20)
+        self.assertEqual(best_series(), "")
         from pipeline.daily3d import upload_allowed
 
         self.assertTrue(upload_allowed("talk3d"))

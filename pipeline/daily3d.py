@@ -88,6 +88,13 @@ def load_bank() -> list[dict]:
 
 
 def pick_next(bank: list[dict] | None = None) -> dict | None:
+    try:
+        from pipeline.learn import best_series
+        watched = best_series()
+        if watched:
+            log(f"most watched series so far: {watched}. The queue order stays.")
+    except Exception:
+        pass
     posted = posted_ids()
     bank = bank or load_bank()
     for ep in bank:
@@ -827,6 +834,13 @@ def main() -> int:
     try:
         vid = upload_episode(ep, video, srt)
         log(f"DONE https://youtu.be/{vid}")
+        try:
+            from pipeline.learn import refresh, remember
+            from pipeline.upload import client
+            remember(vid, ep.get("series") or "")
+            refresh(client())
+        except Exception as exc:
+            log(f"learn skipped: {type(exc).__name__}")
     except Exception as e:
         msg = str(e)
         if "uploadLimitExceeded" in msg or "exceeded the number of videos" in msg:
