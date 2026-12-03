@@ -481,38 +481,37 @@ def _background(wide: bool, now: float = 0.0) -> np.ndarray:
 
 
 def _caption(frame: np.ndarray, words: list[Word], now: float, title: str) -> np.ndarray:
-    """Large type on a dark plate. Parents often watch muted, and a bare word vanishes on the room."""
+    """White words, black edge, the spoken word in yellow. Same as the shapes Short."""
     im = Image.fromarray(frame, "RGB")
     draw = ImageDraw.Draw(im)
     wide = frame.shape[1] > frame.shape[0]
-    size = 54 if wide else 68
+    size = 52 if wide else 64
     font = ImageFont.truetype(str(FONT_BOLD), size) if FONT_BOLD.is_file() else ImageFont.load_default()
     if title and now < 2.2:
         anchor_x = frame.shape[1] // 2
-        draw.text((anchor_x + 2, 72), title, font=font, fill=(16, 20, 24), anchor="mm")
-        draw.text((anchor_x, 70), title, font=font, fill=(255, 255, 255), anchor="mm")
+        for ox, oy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+            draw.text((anchor_x + ox, 78 + oy), title, font=font, fill=(0, 0, 0), anchor="mm")
+        draw.text((anchor_x, 78), title, font=font, fill=(255, 255, 255), anchor="mm")
     if not words:
         return np.asarray(im)
-    y = frame.shape[0] - (170 if wide else 340)
-    x = 80.0
-    limit = frame.shape[1] - 160
+    y = frame.shape[0] - (150 if wide else 280)
+    x = 70.0
+    limit = frame.shape[1] - 70
     space = draw.textlength(" ", font=font)
     placed: list[tuple[float, float, str, bool]] = []
     for word in words:
         width = draw.textlength(word.text, font=font)
         if x + width > limit:
-            x = 80.0
-            y += size + 16
+            x = 70.0
+            y += size + 12
         active = (word.start - 0.05) <= now <= (word.end + 0.06)
         placed.append((x, y, word.text, active))
         x += width + space
-    xs = [px for px, _, text, _ in placed]
-    widths = [draw.textlength(text, font=font) for _, _, text, _ in placed]
-    ys = [py for _, py, _, _ in placed]
-    plate = (min(xs) - 22, min(ys) - 14, max(px + w for px, w in zip(xs, widths)) + 22, max(ys) + size + 18)
-    draw.rounded_rectangle(plate, 18, fill=(16, 20, 24))
     for px, py, text, active in placed:
-        draw.text((int(px), int(py)), text, font=font, fill=(255, 214, 64) if active else (255, 255, 255))
+        for ox, oy in ((-3, 0), (3, 0), (0, -3), (0, 3), (-2, -2), (2, -2), (-2, 2), (2, 2)):
+            draw.text((int(px) + ox, int(py) + oy), text, font=font, fill=(0, 0, 0))
+        fill = (255, 214, 64) if active else (255, 255, 255)
+        draw.text((int(px), int(py)), text, font=font, fill=fill)
     return np.asarray(im)
 
 
@@ -545,17 +544,31 @@ def _paint_prop(frame: np.ndarray, prop: Path, label: str, wide: bool) -> np.nda
     return np.array(im)
 
 
-def _paint_action(frame: np.ndarray, episode_id: str, objects: list[str], step: int, progress: float, wide: bool) -> np.ndarray:
-    """The experiment fills the top of a Short, or the left of a wide lesson."""
-    im = Image.fromarray(frame, "RGB")
+def _held_lesson(frame: np.ndarray, episode_id: str, objects: list[str], step: int) -> None:
+    """The object sits in the teacher's hands, not on a chart above the children."""
+    if not objects:
+        return
     height, width = frame.shape[:2]
-    if wide:
-        box = (0, 0, int(width * 0.46), height)
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(layer)
+    cx, cy = width // 2, int(height * 0.50)
+    if episode_id == "shapes_all_around_us":
+        if step in (3,):
+            pen.rounded_rectangle((cx - 110, cy - 110, cx + 110, cy + 110), 12, fill=(236, 236, 240, 255), outline=(32, 36, 42, 255), width=8)
+        elif step == 4:
+            pen.polygon([(cx, cy - 130), (cx - 130, cy + 100), (cx + 130, cy + 100)], fill=(240, 186, 40, 255), outline=(32, 36, 42, 255))
+        elif step == 5:
+            pen.rounded_rectangle((cx - 150, cy - 90, cx + 150, cy + 110), 10, fill=(186, 140, 84, 255), outline=(32, 36, 42, 255), width=8)
+        else:
+            pen.ellipse((cx - 230, cy - 80, cx - 70, cy + 80), fill=(248, 248, 246, 255), outline=(32, 36, 42, 255), width=8)
+            pen.line((cx - 150, cy - 55, cx - 150, cy + 55), fill=(32, 36, 42, 255), width=4)
+            pen.line((cx - 205, cy, cx - 95, cy), fill=(32, 36, 42, 255), width=4)
+            pen.rounded_rectangle((cx + 20, cy - 90, cx + 190, cy + 90), 14, fill=(36, 64, 140, 255), outline=(16, 20, 32, 255), width=6)
+            pen.ellipse((cx + 70, cy - 40, cx + 145, cy + 36), fill=(255, 236, 170, 255), outline=(32, 36, 42, 255), width=4)
     else:
-        box = (0, 0, width, int(height * 0.40))
-    panel = action_panel(episode_id, objects, step, progress, (box[2] - box[0], box[3] - box[1]))
-    im.paste(panel, (box[0], box[1]))
-    return np.array(im)
+        card = action_panel(episode_id, objects, step, 0.8, (460, 340))
+        layer.paste(card.convert("RGBA"), (cx - 230, cy - 40))
+    frame[:] = np.array(Image.alpha_composite(Image.fromarray(frame, "RGB").convert("RGBA"), layer).convert("RGB"))
 
 
 def _hand_balloon(frame: np.ndarray, x: int, y: int) -> None:
@@ -598,39 +611,27 @@ def render_frame(
 ) -> np.ndarray:
     frame = _background(wide, now).copy()
     objects = list(objects or [])
-    show_action = bool(objects)
-    if show_action:
-        frame = _paint_action(frame, episode_id, objects, act, act_t, wide)
-    elif prop is not None and prop.is_file():
-        frame = _paint_prop(frame, prop, prop_label, wide)
     height = frame.shape[0]
     width = frame.shape[1]
-    lowered = show_action or (prop is not None and prop.is_file())
-    if lowered and not wide:
+    if wide:
         slots = {
-            "gobika": (0.24, int(height * 0.46)),
-            "leela": (0.50, int(height * 0.52)),
-            "gokul": (0.76, int(height * 0.44)),
+            "gobika": (0.73, int(height * 0.62)),
+            "leela": (0.50, int(height * 0.70)),
+            "gokul": (0.28, int(height * 0.58)),
+        }
+        feet = int(height * 0.96)
+    else:
+        # Teacher in the middle, children at her sides, the way the shapes Short is staged.
+        slots = {
+            "gobika": (0.78, int(height * 0.46)),
+            "leela": (0.50, int(height * 0.54)),
+            "gokul": (0.24, int(height * 0.44)),
         }
         feet = int(height * 0.90)
-    elif lowered and wide:
-        slots = {
-            "gobika": (0.62, int(height * 0.62)),
-            "leela": (0.78, int(height * 0.78)),
-            "gokul": (0.90, int(height * 0.58)),
-        }
-        feet = int(height * 0.92)
-    else:
-        slots = {
-            "gobika": (0.22 if wide else 0.27, int(height * (0.72 if wide else 0.62))),
-            "leela": (0.50, int(height * (0.78 if wide else 0.70))),
-            "gokul": (0.78 if wide else 0.76, int(height * (0.68 if wide else 0.56))),
-        }
-        feet = int(height * (0.92 if wide else 0.80))
     if speaker not in slots:
         speaker = "leela"
     amount = 0.0 if shape == "rest" else (0.62 if open_amount is None else max(0.0, min(0.75, open_amount)))
-    order = ("gobika", "gokul", "leela")
+    order = ("leela", "gobika", "gokul")
     hand = None
     for name in order:
         cx, body = slots[name]
@@ -647,7 +648,9 @@ def render_frame(
         _paste(frame, sprite, x, y)
         if name == speaker:
             hand = (int(width * cx) + dx, int(y + sprite.shape[0] * 0.55))
-    if hand and show_action and act > 0:
+    if objects:
+        _held_lesson(frame, episode_id, objects, act)
+    if hand and objects and act > 0:
         blob = " ".join(objects).lower()
         if "rocket" in episode_id and act <= 5:
             _hand_balloon(frame, hand[0], hand[1])

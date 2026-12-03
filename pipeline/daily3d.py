@@ -19,6 +19,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -484,13 +485,29 @@ def has_motion_clips(ep: dict) -> bool:
 
 
 def upload_allowed(renderer: str) -> bool:
-    """YouTube gets the 3D cast only. A flat cutout or a still is not uploaded."""
-    return renderer == "talk3d"
+    """Upload a finished 3D scene, or the cast render when no scene exists.
+
+    A flat fallback still is not uploaded.
+    """
+    return renderer in ("talk3d", "scene")
 
 
 def assemble_for(ep: dict, video: Path, work: Path, renderer: str) -> str:
-    """Render the 3D cast. Other renderers are local previews and must not upload."""
+    """Prefer the finished scene, the kind already on the shapes Short.
+
+    Flow clips are next. The cast render is only the backup.
+    """
     if renderer == "auto":
+        local = existing_local_video(ep)
+        if local is not None and local.stat().st_size > 400_000:
+            if local.resolve() != video.resolve():
+                video.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(local, video)
+            log(f"keeping finished scene {local}")
+            return "scene"
+        if has_motion_clips(ep):
+            assemble_from_stills(ep, video, work)
+            return "scene"
         renderer = "talk3d"
     log(f"renderer={renderer}")
     if renderer == "talk3d":

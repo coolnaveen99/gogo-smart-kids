@@ -48,8 +48,8 @@ class MouthTests(unittest.TestCase):
         diff = np.abs(rest.astype(np.int16) - opened.astype(np.int16)).max(axis=2) > 25
         h, w = diff.shape
         self.assertEqual((h, w), (1920, 1080))
-        self.assertGreater(int(diff[:, : int(w * 0.42)].sum()), 40)
-        self.assertLess(int(diff[:, int(w * 0.42):].sum()), 20)
+        self.assertGreater(int(diff[:, int(w * 0.58):].sum()), 40)
+        self.assertLess(int(diff[:, : int(w * 0.42)].sum()), 20)
 
     def test_the_cast_shifts_weight_over_time(self):
         import numpy as np
@@ -121,22 +121,24 @@ class LessonScriptTests(unittest.TestCase):
         from pipeline.daily3d import upload_allowed
 
         self.assertTrue(upload_allowed("talk3d"))
+        self.assertTrue(upload_allowed("scene"))
         self.assertFalse(upload_allowed("stage"))
         self.assertFalse(upload_allowed("kenburns"))
         self.assertFalse(upload_allowed("auto"))
 
-    def test_caption_sits_on_a_dark_plate(self):
+    def test_caption_highlights_the_spoken_word(self):
+        import numpy as np
         from pipeline.scriptread import Word
         from pipeline.talk3d import render_frame
 
-        words = [Word("Green", 0.2, 0.8, "ee")]
+        words = [Word("circle", 0.2, 0.8, "ee")]
         frame = render_frame(0.4, "leela", "rest", words, "", False)
-        low = frame[1400:]
-        gold = (low[:, :, 0] > 230) & (low[:, :, 1] > 180) & (low[:, :, 1] < 240) & (low[:, :, 2] < 90)
+        gold = (frame[:, :, 0] > 230) & (frame[:, :, 1] > 180) & (frame[:, :, 1] < 240) & (frame[:, :, 2] < 90)
+        self.assertGreater(int(gold.sum()), 20)
+        # The word sits on the classroom, not on a black box.
         ys, xs = gold.nonzero()
-        self.assertGreater(len(ys), 20)
-        above = frame[1400 + int(ys.min()) - 8, int(xs[len(xs) // 2])]
-        self.assertLess(int(above.sum()), 90)
+        above = frame[max(0, int(ys.min()) - 30), int(xs[len(xs) // 2])]
+        self.assertGreater(int(above.sum()), 90)
 
     def test_the_pour_changes_the_plate(self):
         from pipeline.talk3d import render_frame
@@ -144,8 +146,8 @@ class LessonScriptTests(unittest.TestCase):
         objs = ["yellow and blue paint", "mixing plate", "paper"]
         blue = render_frame(0.5, "gobika", "rest", [], "", False, act=2, act_t=0.9, episode_id="science_mix_colours", objects=objs)
         green = render_frame(0.5, "leela", "rest", [], "", False, act=4, act_t=1.0, episode_id="science_mix_colours", objects=objs)
-        top_b = blue[:700]
-        top_g = green[:700]
+        top_b = blue[700:1400]
+        top_g = green[700:1400]
         blue_px = ((top_b[:, :, 2] > 160) & (top_b[:, :, 0] < 90)).sum()
         green_px = ((top_g[:, :, 1] > 120) & (top_g[:, :, 0] < 90) & (top_g[:, :, 2] < 120)).sum()
         self.assertGreater(int(blue_px), 400)
