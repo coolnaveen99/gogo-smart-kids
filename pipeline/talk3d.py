@@ -10,6 +10,7 @@ import json
 import math
 import os
 import subprocess
+import hashlib
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -19,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from pipeline.config import FONT_BOLD, ROOT
 from pipeline.bench import action_panel
-from pipeline.scriptcheck import validate_script
+from pipeline.scriptcheck import validate_episode, validate_script
 from pipeline.lessonscript import lesson_photo, objects_of, precise_lines, prop_label
 from pipeline.scriptread import Word
 from pipeline.stage3d import H as TALL_H
@@ -32,6 +33,7 @@ RHUBARB_URL = (
     "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/"
     "v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip"
 )
+RHUBARB_SHA256 = "a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667"
 SHAPE = {
     "X": "rest", "A": "rest", "B": "ah", "C": "ah",
     "D": "ee", "E": "ee", "F": "oh", "G": "ee", "H": "ah",
@@ -41,6 +43,16 @@ VISEME = {"ah": "ah", "ee": "ee", "oh": "oh", "mm": "rest", "ff": "rest", "rest"
 
 def _run(cmd: list[str]) -> None:
     subprocess.check_call(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def _safe_members(zf: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
+    members = []
+    for info in zf.infolist():
+        parts = Path(info.filename).parts
+        if not info.filename or info.filename.startswith("/") or ".." in parts:
+            raise RuntimeError(f"refusing archive path {info.filename}")
+        members.append(info)
+    return members
 
 
 def rhubarb_bin() -> Path | None:
@@ -61,13 +73,18 @@ def rhubarb_bin() -> Path | None:
         dest.mkdir(parents=True, exist_ok=True)
         pack = dest / "rhubarb.zip"
         urllib.request.urlretrieve(RHUBARB_URL, pack)
+        digest = hashlib.sha256(pack.read_bytes()).hexdigest()
+        if digest != RHUBARB_SHA256:
+            pack.unlink(missing_ok=True)
+            raise RuntimeError("rhubarb download failed the checksum")
         with zipfile.ZipFile(pack) as zf:
-            zf.extractall(dest)
+            zf.extractall(dest, members=_safe_members(zf))
         for found in dest.rglob("rhubarb"):
             if found.is_file() and os.access(found, os.X_OK) or found.is_file():
                 found.chmod(0o755)
                 return found
-    except Exception:
+    except Exception as exc:
+        print(f"lip-sync download failed: {exc}", flush=True)
         return None
     return None
 
@@ -585,13 +602,35 @@ def render_frame(
     return _caption(frame, words if words else [], now, title if not wide else "")
 
 
+def write_storyboard(ep: dict, dest: Path) -> Path:
+    """One still for each step, so the lesson can be checked before the full render."""
+    objs = objects_of(ep)
+    title = ep.get("title_on_screen") or ep.get("title") or ""
+    acts = (0, 1, 2, 4) if objs else (0,)
+    tiles = []
+    for act in acts:
+        frame = render_frame(
+            0.3, "gobika" if act else "leela", "rest", [], title, False,
+            act=act, act_t=0.85, episode_id=str(ep.get("id") or ""), objects=objs,
+        )
+        tiles.append(Image.fromarray(frame).resize((270, 480), Image.Resampling.LANCZOS))
+    sheet = Image.new("RGB", (270 * len(tiles), 480))
+    for index, tile in enumerate(tiles):
+        sheet.paste(tile, (270 * index, 0))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(dest, quality=80)
+    return dest
+
+
 def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: bool = False) -> list[dict]:
     if not (ASSET / "classroom.jpg").is_file():
         raise RuntimeError("missing assets/3d classroom")
     ep = dict(ep)
+    validate_episode(ep)
     if ep.get("scenes"):
         ep["lines"] = precise_lines(ep)
     validate_script(ep, short=True)
+    write_storyboard(ep, work / "storyboard.jpg")
     cues, voice, duration = build_read(ep, work, speak=speak, fit=not wide)
     transcript = " ".join(c["text"] for c in cues)
     local = mouth_track(voice, transcript)
@@ -651,5 +690,5 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
         code = proc.wait()
     if code != 0 or not out.is_file():
         raise RuntimeError(f"3d encode failed ({code})")
-    (work / "cues.json").write_text(json.dumps({"cues": cues, "mouth": track}, indent=2), encoding="utf-8")
+    (work / "cues.json").write_text(json.dumps({"cues": cues, "mouth": track, "mouth_source": source}, indent=2), encoding="utf-8")
     return cues

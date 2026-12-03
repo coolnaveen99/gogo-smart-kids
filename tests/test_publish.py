@@ -1,6 +1,7 @@
 """Privacy, captions, script rules, and the upload lock."""
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import unittest
@@ -51,6 +52,47 @@ class PublishTests(unittest.TestCase):
             finish("colours", "short", "abc", "private")
             with self.assertRaises(SystemExit):
                 begin("colours", "short")
+
+    def test_a_missing_title_is_refused(self) -> None:
+        from pipeline.scriptcheck import ScriptError, validate_episode
+
+        with self.assertRaises(ScriptError):
+            validate_episode({"id": "colours", "lines": [{"who": "leela", "text": "Hi."}]})
+
+    def test_a_tiny_file_writes_a_failed_report(self) -> None:
+        from pipeline.qc import MediaQcError, write_qc_report
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tiny.mp4"
+            path.write_bytes(b"not a video")
+            with self.assertRaises(MediaQcError):
+                write_qc_report(path, short=True)
+            report = json.loads(path.with_suffix(".qc.json").read_text(encoding="utf-8"))
+            self.assertFalse(report["ok"])
+            self.assertIn("bytes", report["error"])
+
+    def test_a_zip_path_that_escapes_is_refused(self) -> None:
+        import io
+        import zipfile
+        from pipeline.talk3d import _safe_members
+
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("../escape.txt", "no")
+        buf.seek(0)
+        with zipfile.ZipFile(buf) as zf:
+            with self.assertRaises(RuntimeError):
+                _safe_members(zf)
+
+    def test_storyboard_shows_each_step(self) -> None:
+        import json as js
+        from pipeline.talk3d import write_storyboard
+
+        ep = js.loads((ROOT / "data" / "episodes" / "science_mix_colours.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "storyboard.jpg"
+            write_storyboard(ep, dest)
+            self.assertGreater(dest.stat().st_size, 10_000)
 
 
 if __name__ == "__main__":

@@ -562,6 +562,7 @@ def _lesson_thumb(ep: dict) -> Path | None:
 def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
     load_yt_secrets()
     sys.path.insert(0, str(ROOT))
+    from pipeline.config import CHANNEL_ID
     from pipeline.state import begin, fail, finish
     from pipeline.upload import assert_gogo_channel, client, upload_video
     youtube = client()
@@ -575,7 +576,7 @@ def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
     except (SystemExit, Exception):
         fail(ep["id"], "short", "upload refused")
         raise
-    finish(ep["id"], "short", video_id, privacy, str(video))
+    finish(ep["id"], "short", video_id, privacy, str(video), url=f"https://youtu.be/{video_id}", channel_id=CHANNEL_ID, qc=str(video.with_suffix(".qc.json")))
     log(f"uploaded https://youtu.be/{video_id} ({privacy})")
     wanted_names = ep.get("playlists") or ["GoGo Smart Kids Shorts", "All Episodes | GoGo Smart Kids"]
     stored = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}

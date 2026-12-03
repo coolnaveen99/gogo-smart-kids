@@ -55,16 +55,31 @@ def begin(episode: str, kind: str) -> None:
     _save(data)
 
 
-def finish(episode: str, kind: str, video_id: str, privacy: str, path: str = "") -> None:
+def finish(
+    episode: str,
+    kind: str,
+    video_id: str,
+    privacy: str,
+    path: str = "",
+    *,
+    url: str = "",
+    channel_id: str = "",
+    qc: str = "",
+) -> None:
     key = f"{episode}:{kind}"
     data = _load()
+    previous = data.get(key) or {}
     data[key] = {
         "status": "UPLOADED",
         "episode": episode,
         "kind": kind,
         "video_id": video_id,
         "privacy": privacy,
+        "url": url or f"https://youtu.be/{video_id}",
+        "channel_id": channel_id,
         "path": path,
+        "qc": qc,
+        "attempt": int(previous.get("attempt") or 0) + 1,
         "started": time.time(),
     }
     _save(data)

@@ -25,7 +25,7 @@ from pipeline.config import (
     CATEGORY_EDUCATION, CHANNEL_ID, CHANNEL_TITLE, DEFAULT_AUDIO,
     DEFAULT_LANG, DESCRIPTION_FOOTER, FONT_BOLD, publish_privacy,
 )
-from pipeline.qc import MediaQcError, assert_captions_ok, assert_media_ok
+from pipeline.qc import MediaQcError, write_qc_report
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -238,9 +238,7 @@ def upload_video(
 ) -> tuple[str, str]:
     """Upload one file. Returns the video id and the privacy YouTube confirmed."""
     try:
-        assert_media_ok(path, max_seconds=90 if is_short else 20 * 60, short=is_short)
-        if srt is not None:
-            assert_captions_ok(srt)
+        report = write_qc_report(path, srt, short=is_short)
     except MediaQcError as exc:
         raise SystemExit(f"Refusing to upload: {exc}") from exc
     chosen = publish_privacy(privacy)

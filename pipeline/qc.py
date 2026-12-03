@@ -1,6 +1,7 @@
 """Reject a file before it spends YouTube upload quota."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -82,3 +83,46 @@ def assert_captions_ok(path: Path) -> None:
     for row in rows:
         if _ms(*row[:4]) >= _ms(*row[4:]):
             raise MediaQcError(f"{path.name} has a caption that ends before it starts")
+
+
+def audio_levels(path: Path) -> tuple[float | None, float | None]:
+    """Mean and peak loudness in dB. None when ffmpeg cannot measure them."""
+    proc = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    text = proc.stderr or ""
+    mean = re.search(r"mean_volume:\s*(-?[\d.]+)\s*dB", text)
+    peak = re.search(r"max_volume:\s*(-?[\d.]+)\s*dB", text)
+    return (float(mean.group(1)) if mean else None, float(peak.group(1)) if peak else None)
+
+
+def write_qc_report(path: Path, srt: Path | None = None, *, short: bool = False) -> dict:
+    """Run every required check and save the result next to the video.
+
+    A failed check is stored, then raised. Nothing here is warning-only.
+    """
+    report: dict = {"file": path.name, "ok": False, "checks": []}
+    dest = path.with_suffix(".qc.json")
+    try:
+        dur = assert_media_ok(path, max_seconds=90 if short else 20 * 60, short=short)
+        report["checks"].append({"name": "media", "ok": True, "duration": dur})
+        if srt is not None:
+            assert_captions_ok(srt)
+            report["checks"].append({"name": "captions", "ok": True})
+        mean, peak = audio_levels(path)
+        if mean is None or peak is None:
+            raise MediaQcError(f"{path.name} loudness could not be measured")
+        if mean < -38:
+            raise MediaQcError(f"{path.name} mean loudness {mean:.1f} dB is too quiet")
+        if peak > -0.1:
+            raise MediaQcError(f"{path.name} peak {peak:.1f} dB is clipping")
+        report["checks"].append({"name": "loudness", "ok": True, "mean_db": mean, "peak_db": peak})
+        report["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        report["ok"] = True
+    except MediaQcError as exc:
+        report["error"] = str(exc)
+        dest.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        raise
+    dest.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report

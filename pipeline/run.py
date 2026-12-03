@@ -7,8 +7,8 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from pipeline.config import DATA, OUT, ROOT, SCRIPTS
-from pipeline.scriptcheck import ScriptError, validate_script
+from pipeline.config import CHANNEL_ID, DATA, OUT, ROOT, SCRIPTS
+from pipeline.scriptcheck import ScriptError, validate_episode, validate_script
 from pipeline.state import begin, fail, finish
 from pipeline.render import duration_ok, render_long, render_short
 from pipeline import upload as up
@@ -79,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     ep = next_episode(args.episode)
     script = load_script(ep["id"])
     try:
+        validate_episode(script)
         validate_script(script)
     except ScriptError as exc:
         raise SystemExit(f"Refusing to render: {exc}") from exc
@@ -130,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             except SystemExit:
                 fail(ep["id"], "long", "upload refused")
                 raise
-            finish(ep["id"], "long", vid, privacy, str(long_path.relative_to(ROOT)))
+            finish(ep["id"], "long", vid, privacy, str(long_path.relative_to(ROOT)), url=f"https://youtu.be/{vid}", channel_id=CHANNEL_ID, qc=str(long_path.with_suffix(".qc.json")))
             record(ep["id"], "long", vid, privacy, str(long_path.relative_to(ROOT)))
         if short_path:
             begin(ep["id"], "short")
@@ -140,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
             except SystemExit:
                 fail(ep["id"], "short", "upload refused")
                 raise
-            finish(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)))
+            finish(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)), url=f"https://youtu.be/{vid}", channel_id=CHANNEL_ID, qc=str(short_path.with_suffix(".qc.json")))
             record(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)))
     else:
         print("Render only. No upload.")
