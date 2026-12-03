@@ -47,11 +47,12 @@ BIG_LONG_MIN_S, BIG_LONG_MAX_S = 8 * 60, 12 * 60
 LONG_MIN_S, LONG_MAX_S = BIG_LONG_MIN_S, BIG_LONG_MAX_S
 SHORT_MIN_S, SHORT_MAX_S = 30, 40
 
-# Conversational kids' pace (~130–150 wpm). Kid voices sit a little higher.
+# Latest edge-tts voices that stay Indian English. Expressive is the newer
+# teacher voice. Each child has their own pitch so they are not the same person.
 VOICES = {
-    "leela": {"name": "en-IN-NeerjaNeural", "fallback": "en-IN-NeerjaExpressiveNeural", "rate": "+0%", "pitch": "+0Hz"},
-    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+0%", "pitch": "+6Hz"},
-    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+0%", "pitch": "+8Hz"},
+    "leela": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "+0%", "pitch": "+0Hz", "volume": "+0%"},
+    "gobika": {"name": "en-IN-NeerjaExpressiveNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-4%", "pitch": "+10Hz", "volume": "+4%"},
+    "gokul": {"name": "en-IN-PrabhatNeural", "fallback": "en-IN-NeerjaNeural", "rate": "-4%", "pitch": "+12Hz", "volume": "+2%"},
 }
 DISPLAY = {"leela": "Ms. Leela", "gobika": "Gobika", "gokul": "Gokul Raam"}
 

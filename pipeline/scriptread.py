@@ -77,7 +77,10 @@ async def _stream(text: str, voice: dict, dest: Path) -> list[Word]:
     rate = voice.get("rate") or "+0%"
     pitch = voice.get("pitch") or "+0Hz"
     try:
-        comm = edge_tts.Communicate(text, name, rate=rate, pitch=pitch, boundary="WordBoundary")
+        comm = edge_tts.Communicate(
+            text, name, rate=rate, pitch=pitch, volume=voice.get("volume") or "+0%",
+            boundary="WordBoundary", connect_timeout=10, receive_timeout=60, max_retries=3,
+        )
         audio = bytearray()
         words: list[Word] = []
         async for chunk in comm.stream():
@@ -99,7 +102,10 @@ async def _stream(text: str, voice: dict, dest: Path) -> list[Word]:
         return words
     except Exception:
         fallback = voice.get("fallback") or name
-        comm = edge_tts.Communicate(text, fallback, rate=rate, pitch=pitch, boundary="WordBoundary")
+        comm = edge_tts.Communicate(
+            text, fallback, rate=rate, pitch=pitch, volume=voice.get("volume") or "+0%",
+            boundary="WordBoundary", connect_timeout=10, receive_timeout=60, max_retries=3,
+        )
         await comm.save(str(dest))
         return []
 

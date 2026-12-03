@@ -31,7 +31,9 @@ def _silence(path: Path, seconds: float) -> None:
 
 async def _speak(text: str, voice: dict, dest: Path) -> None:
     comm = edge_tts.Communicate(
-        text, voice=voice["name"], rate=voice.get("rate") or "+0%", pitch=voice.get("pitch") or "+0Hz",
+        text, voice=voice["name"], rate=voice.get("rate") or "+0%",
+        pitch=voice.get("pitch") or "+0Hz", volume=voice.get("volume") or "+0%",
+        connect_timeout=10, receive_timeout=60, max_retries=3,
     )
     try:
         await comm.save(str(dest))
@@ -39,7 +41,9 @@ async def _speak(text: str, voice: dict, dest: Path) -> None:
         fb = dict(voice)
         fb["name"] = voice.get("fallback") or voice["name"]
         await edge_tts.Communicate(
-            text, voice=fb["name"], rate=fb.get("rate") or "+0%", pitch=fb.get("pitch") or "+0Hz",
+            text, voice=fb["name"], rate=fb.get("rate") or "+0%",
+            pitch=fb.get("pitch") or "+0Hz", volume=fb.get("volume") or "+0%",
+            connect_timeout=10, receive_timeout=60, max_retries=3,
         ).save(str(dest))
 
 
