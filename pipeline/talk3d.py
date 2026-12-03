@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from pipeline.config import FONT_BOLD, ROOT
 from pipeline.bench import action_panel
+from pipeline.scriptcheck import validate_script
 from pipeline.lessonscript import lesson_photo, objects_of, precise_lines, prop_label
 from pipeline.scriptread import Word
 from pipeline.stage3d import H as TALL_H
@@ -590,6 +591,7 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     ep = dict(ep)
     if ep.get("scenes"):
         ep["lines"] = precise_lines(ep)
+    validate_script(ep, short=True)
     cues, voice, duration = build_read(ep, work, speak=speak, fit=not wide)
     transcript = " ".join(c["text"] for c in cues)
     local = mouth_track(voice, transcript)

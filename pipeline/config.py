@@ -14,8 +14,28 @@ OUT = ROOT / "out"
 CHANNEL_ID = "UCPuF9N6npxcGVcYZUfb4e4w"
 CHANNEL_TITLE = "GoGo Smart Kids"
 CHANNEL_HANDLE = "@gogosmartkids"
+
+
+def publish_privacy(requested: str | None = None) -> str:
+    """One privacy rule for every upload.
+
+    Unlisted and private are allowed. Public is refused until
+    YOUTUBE_PUBLISH_APPROVED=1, so a timer cannot publish on its own.
+    """
+    import os
+
+    raw = (requested or os.environ.get("YOUTUBE_PRIVACY_STATUS") or PRIVACY_STATUS).strip().lower()
+    if raw not in ("private", "unlisted", "public"):
+        raise SystemExit("YOUTUBE_PRIVACY_STATUS must be private, unlisted, or public.")
+    approved = os.environ.get("YOUTUBE_PUBLISH_APPROVED", "").strip().lower() in ("1", "true", "yes")
+    if raw == "public" and not approved:
+        raise SystemExit("Refusing a public upload. Watch the video, then set YOUTUBE_PUBLISH_APPROVED=1.")
+    return raw
 CATEGORY_EDUCATION = "27"
-PRIVACY_STATUS = "public"
+# Private unless a person sets both of these after watching the file:
+#   YOUTUBE_PRIVACY_STATUS=public
+#   YOUTUBE_PUBLISH_APPROVED=1
+PRIVACY_STATUS = "private"
 DEFAULT_LANG = "en"
 DEFAULT_AUDIO = "en-IN"
 

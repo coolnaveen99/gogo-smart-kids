@@ -5,7 +5,7 @@ Picks the next unposted topic from data/episodes (16-series plan bank),
 optionally drafts a script with a Gemini text API if a key is on disk,
 builds stills/clips (Playwright over CDP to the already-signed-in box
 Chrome, or the cinematic stage when no motion clip is on disk), assembles
-a 9:16 Short under 60s, and can upload public / Made for Kids / category 27.
+a 9:16 Short under 60s. Upload stays private unless a person has approved it. Made for Kids, category 27.
 
 This is meant to run from a box timer at 02:00 IST with no agent tokens.
 
@@ -526,7 +526,7 @@ def load_yt_secrets() -> None:
         raise SystemExit("Missing YouTube secrets on disk.")
 
 
-def append_posted(episode: str, video_id: str, video: Path) -> None:
+def append_posted(episode: str, video_id: str, video: Path, privacy: str) -> None:
     with POSTED.open(newline="") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
@@ -534,12 +534,14 @@ def append_posted(episode: str, video_id: str, video: Path) -> None:
     if any(r.get("video_id") == video_id for r in rows):
         return
     rows.append({"date": ist_now(), "episode": episode, "kind": "short",
-                 "video_id": video_id, "privacy": "public", "path": str(video)})
-    with POSTED.open("w", newline="\n") as f:
+                 "video_id": video_id, "privacy": privacy, "path": str(video)})
+    tmp = POSTED.with_suffix(".csv.tmp")
+    with tmp.open("w", newline="\n") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         w.writeheader()
         for r in rows:
             w.writerow(r)
+    os.replace(tmp, POSTED)
 
 
 def _lesson_thumb(ep: dict) -> Path | None:
@@ -560,14 +562,21 @@ def _lesson_thumb(ep: dict) -> Path | None:
 def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
     load_yt_secrets()
     sys.path.insert(0, str(ROOT))
+    from pipeline.state import begin, fail, finish
     from pipeline.upload import assert_gogo_channel, client, upload_video
     youtube = client()
     assert_gogo_channel(youtube)
     title = (ep.get("youtube_title") or ep.get("title_on_screen") or ep["id"])[:140]
     desc = (ep.get("description") or "") + "\n\n" + (ep.get("safety") or "") + "\n\n#shorts\n"
     tags = (ep.get("tags") or ["GoGo Smart Kids", "Ages 2-10", "shorts", "kids"])[:20]
-    video_id = upload_video(video, title, desc, tags, is_short=True, srt=srt, thumbnail=_lesson_thumb(ep))
-    log(f"uploaded https://youtu.be/{video_id}")
+    begin(ep["id"], "short")
+    try:
+        video_id, privacy = upload_video(video, title, desc, tags, is_short=True, srt=srt, thumbnail=_lesson_thumb(ep))
+    except (SystemExit, Exception):
+        fail(ep["id"], "short", "upload refused")
+        raise
+    finish(ep["id"], "short", video_id, privacy, str(video))
+    log(f"uploaded https://youtu.be/{video_id} ({privacy})")
     wanted_names = ep.get("playlists") or ["GoGo Smart Kids Shorts", "All Episodes | GoGo Smart Kids"]
     stored = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}
     page = None
@@ -596,13 +605,13 @@ def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
             log(f"added to {name} ({pid})")
         except Exception as e:
             log(f"playlist add failed {name}: {type(e).__name__}")
-    append_posted(ep["id"], video_id, video)
+    append_posted(ep["id"], video_id, video, privacy)
     return video_id
 
 
 def git_commit_posted() -> None:
     repo = ROOT
-    subprocess.check_call(["git", "-C", str(repo), "add", "data/posted.csv", "data/playlists.json", "data/episodes", "data/daily3d", "pipeline/daily3d.py", "docs/daily3d.md", "tools/run_daily3d.sh"], stdout=subprocess.DEVNULL)
+    subprocess.check_call(["git", "-C", str(repo), "add", "data/posted.csv", "data/jobs.json", "data/playlists.json", "data/episodes", "data/daily3d", "pipeline/daily3d.py", "docs/daily3d.md", "tools/run_daily3d.sh"], stdout=subprocess.DEVNULL)
     # Only commit if there is a staged change.
     st = subprocess.run(["git", "-C", str(repo), "diff", "--cached", "--quiet"])
     if st.returncode == 0:

@@ -23,9 +23,9 @@ from googleapiclient.http import MediaFileUpload
 
 from pipeline.config import (
     CATEGORY_EDUCATION, CHANNEL_ID, CHANNEL_TITLE, DEFAULT_AUDIO,
-    DEFAULT_LANG, DESCRIPTION_FOOTER, FONT_BOLD, PRIVACY_STATUS,
+    DEFAULT_LANG, DESCRIPTION_FOOTER, FONT_BOLD, publish_privacy,
 )
-from pipeline.qc import MediaQcError, assert_media_ok
+from pipeline.qc import MediaQcError, assert_captions_ok, assert_media_ok
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -235,11 +235,15 @@ def upload_video(
     srt: Path | None = None,
     privacy: str | None = None,
     thumbnail: Path | None = None,
-) -> str:
+) -> tuple[str, str]:
+    """Upload one file. Returns the video id and the privacy YouTube confirmed."""
     try:
-        assert_media_ok(path, max_seconds=90 if is_short else 20 * 60)
+        assert_media_ok(path, max_seconds=90 if is_short else 20 * 60, short=is_short)
+        if srt is not None:
+            assert_captions_ok(srt)
     except MediaQcError as exc:
         raise SystemExit(f"Refusing to upload: {exc}") from exc
+    chosen = publish_privacy(privacy)
     youtube = client()
     channel = assert_gogo_channel(youtube)
     title = clean_title(title)
@@ -253,7 +257,7 @@ def upload_video(
                 _attach_captions(youtube, dup, srt)
             except Exception as exc:  # noqa: BLE001
                 print(f"WARNING: captions not reattached: {type(exc).__name__}")
-        return dup
+        return dup, chosen
     body = {
         "snippet": {
             "title": title,
@@ -264,7 +268,7 @@ def upload_video(
             "defaultAudioLanguage": DEFAULT_AUDIO,
         },
         "status": {
-            "privacyStatus": privacy or PRIVACY_STATUS,
+            "privacyStatus": chosen,
             "selfDeclaredMadeForKids": True,
             # Fictional stylized characters. Not a real child, so this stays false.
             "containsSyntheticMedia": False,
@@ -275,8 +279,8 @@ def upload_video(
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
     response = resumable_insert(request)
     video_id = response["id"]
-    privacy = (response.get("status") or {}).get("privacyStatus") or PRIVACY_STATUS
-    print(f"Uploaded {path.name} -> https://youtu.be/{video_id} ({privacy}, madeForKids)")
+    confirmed = (response.get("status") or {}).get("privacyStatus") or chosen
+    print(f"Uploaded {path.name} -> https://youtu.be/{video_id} ({confirmed}, madeForKids)")
     if (srt and srt.exists()) or (thumbnail is not None and thumbnail.is_file()):
         _wait_ready(youtube, video_id)
     if srt and srt.exists():
@@ -290,4 +294,4 @@ def upload_video(
             else:
                 print(f"WARNING: captions failed: HTTP {code}")
     _set_thumbnail(youtube, video_id, thumbnail)
-    return video_id
+    return video_id, confirmed

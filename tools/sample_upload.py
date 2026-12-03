@@ -34,7 +34,7 @@ def main() -> None:
     photo = lesson_photo(EPISODE)
     thumb = write_lesson_thumb(photo, ep.get("title_on_screen") or "Mix Colours", work / "thumb.jpg") if photo else None
     title = f"TEST review delete me | Mix Colours | GoGo | {stamp}"
-    video_id = upload_video(
+    video_id, privacy = upload_video(
         video,
         title,
         "Unlisted review copy of the colour lesson. Delete after watching. Not the daily post.\n\n"
@@ -47,7 +47,7 @@ def main() -> None:
         privacy="unlisted",
         thumbnail=thumb,
     )
-    print(f"REVIEW https://youtube.com/shorts/{video_id}")
+    print(f"REVIEW https://youtube.com/shorts/{video_id} ({privacy})")
 
 
 if __name__ == "__main__":

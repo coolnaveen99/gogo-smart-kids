@@ -68,5 +68,4 @@ an issue, or a chat.
 
 Uploads are **private** and `selfDeclaredMadeForKids` is **true**. Nothing
 is published automatically. When you are happy with a private video, change
-it to public in YouTube Studio, or later change `PRIVACY_STATUS` in
-`pipeline/config.py`.
+it to public in YouTube Studio, or set `YOUTUBE_PRIVACY_STATUS=public` and `YOUTUBE_PUBLISH_APPROVED=1` for a later run.

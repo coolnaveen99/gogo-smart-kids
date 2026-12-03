@@ -23,7 +23,7 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
    outline, key words yellow) in the lower-third left/centre, clear of
    the lower-right Google watermark (left visible, no logo badge). Clip
    audio is muted. No age on screen or in narration.
-5. Upload is public, Made for Kids, category 27, English captions, and
+5. Upload is private unless `YOUTUBE_PUBLISH_APPROVED=1`, Made for Kids, category 27, English captions, and
    the series playlists. Then `data/posted.csv` is updated and committed
    as **Naveen &lt;coolnaveen99@outlook.com&gt;**.
 

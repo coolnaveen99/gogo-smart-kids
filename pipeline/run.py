@@ -8,6 +8,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from pipeline.config import DATA, OUT, ROOT, SCRIPTS
+from pipeline.scriptcheck import ScriptError, validate_script
+from pipeline.state import begin, fail, finish
 from pipeline.render import duration_ok, render_long, render_short
 from pipeline import upload as up
 
@@ -76,6 +78,10 @@ def main(argv: list[str] | None = None) -> int:
 
     ep = next_episode(args.episode)
     script = load_script(ep["id"])
+    try:
+        validate_script(script)
+    except ScriptError as exc:
+        raise SystemExit(f"Refusing to render: {exc}") from exc
     # merge script title/safety onto episode metadata
     for k in ("title", "youtube_title", "description", "safety", "teaser", "board", "short_title"):
         if script.get(k):
@@ -111,19 +117,31 @@ def main(argv: list[str] | None = None) -> int:
             except OSError:
                 thumb = None
         if long_path:
-            vid = up.upload_video(
-                long_path,
-                (ep.get("youtube_title") or ep["title"])[:100],
-                ep.get("description") or ep["title"],
-                tags,
-                srt=srt,
-                thumbnail=thumb,
-            )
-            record(ep["id"], "long", vid, "public", str(long_path.relative_to(ROOT)))
+            begin(ep["id"], "long")
+            try:
+                vid, privacy = up.upload_video(
+                    long_path,
+                    (ep.get("youtube_title") or ep["title"])[:100],
+                    ep.get("description") or ep["title"],
+                    tags,
+                    srt=srt,
+                    thumbnail=thumb,
+                )
+            except SystemExit:
+                fail(ep["id"], "long", "upload refused")
+                raise
+            finish(ep["id"], "long", vid, privacy, str(long_path.relative_to(ROOT)))
+            record(ep["id"], "long", vid, privacy, str(long_path.relative_to(ROOT)))
         if short_path:
-            stitle = (ep.get("short_title") or ep["title"])[:100]
-            vid = up.upload_video(short_path, stitle, ep.get("description") or ep["title"], tags, is_short=True, thumbnail=thumb)
-            record(ep["id"], "short", vid, "public", str(short_path.relative_to(ROOT)))
+            begin(ep["id"], "short")
+            try:
+                stitle = (ep.get("short_title") or ep["title"])[:100]
+                vid, privacy = up.upload_video(short_path, stitle, ep.get("description") or ep["title"], tags, is_short=True, thumbnail=thumb)
+            except SystemExit:
+                fail(ep["id"], "short", "upload refused")
+                raise
+            finish(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)))
+            record(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)))
     else:
         print("Render only. No upload.")
     return 0
