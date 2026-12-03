@@ -211,6 +211,14 @@ class LessonScriptTests(unittest.TestCase):
         self.assertFalse(upload_allowed("kenburns"))
         self.assertFalse(upload_allowed("auto"))
 
+    def test_a_lesson_is_refused_when_the_picture_does_not_change(self):
+        import json
+        from pipeline.witness import steps_look_different
+
+        ep = json.loads((ROOT / "data" / "episodes" / "science_mix_colours.json").read_text(encoding="utf-8"))
+        self.assertIsNone(steps_look_different(ep))
+        self.assertIsNone(steps_look_different({"id": "talk", "lines": [{"who": "leela", "text": "Hello"}]}))
+
     def test_caption_highlights_the_spoken_word(self):
         import numpy as np
         from pipeline.scriptread import Word

@@ -815,6 +815,12 @@ def main() -> int:
     if not upload_allowed(used):
         log(f"REFUSING upload: {used} is not the 3D cast")
         return 2
+    from pipeline.witness import steps_look_different
+
+    mismatch = steps_look_different(ep)
+    if mismatch:
+        log(f"REFUSING upload: {mismatch}")
+        return 2
 
     # SRT from a rough equal split if we do not have locked cues; fine for auto captions.
     srt = WORK_ROOT / ep["id"] / f"{ep['id']}.srt"
