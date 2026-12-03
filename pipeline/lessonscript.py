@@ -122,12 +122,13 @@ def _real_check(ep: dict) -> list[dict]:
 
 
 def _colour_steps() -> list[dict]:
-    """The children pour. They do not only name the paint."""
+    """Hands, bottle, pour, then the colour that appears. Not a list of names."""
     return [
-        {"who": "gobika", "text": "Step 1. I take the blue bottle.", "scene": 2, "act": 1},
-        {"who": "gobika", "text": "I pour the blue into the plate.", "scene": 3, "act": 2},
-        {"who": "leela", "text": "Step 2. I take the yellow paint.", "scene": 4, "act": 3},
+        {"who": "gobika", "text": "Step 1. I take the blue bottle in my hand.", "scene": 2, "act": 1},
+        {"who": "gobika", "text": "I tip it and pour the blue into the empty plate.", "scene": 3, "act": 2},
+        {"who": "leela", "text": "Step 2. I take the yellow bottle beside it.", "scene": 4, "act": 3},
         {"who": "leela", "text": "I pour the yellow onto the blue.", "scene": 5, "act": 4},
+        {"who": "gokul", "text": "Look. The plate turned green.", "scene": 6, "act": 5},
     ]
 
 
@@ -161,13 +162,33 @@ def _keep_authored(ep: dict) -> list[dict] | None:
     return authored
 
 
+def _step_sentence(obj: str, index: int) -> str:
+    """One line that says which hand, which object, and what changes."""
+    name = _bare(obj)
+    low = name.lower()
+    if any(word in low for word in ("bottle", "paint", "ink", "water")):
+        action = f"I take the {name} and pour it in slowly"
+    elif "paper" in low:
+        action = f"I lay the {name} flat and hold it still"
+    elif any(word in low for word in ("rocket", "balloon")):
+        action = f"I hold the {name} up, then I let it go"
+    elif any(word in low for word in ("circle", "square", "triangle", "shape")):
+        action = f"I trace the {name} slowly with my finger"
+    else:
+        action = f"I hold the {name} up close and turn it"
+    line = f"Step {index + 1}. {action}."
+    if len(line.split()) > 22:
+        line = f"Step {index + 1}. I use the {name} slowly."
+    return line
+
+
 def _doing_lines(objs: list[str]) -> list[dict]:
     speakers = ("gobika", "leela", "gokul", "gobika")
     lines = []
     for index, obj in enumerate(objs[:4]):
         lines.append({
             "who": speakers[index],
-            "text": f"Step {index + 1}. I pick up the {_bare(obj)} and use it.",
+            "text": _step_sentence(obj, index),
             "scene": min(index + 2, 6),
             "act": index + 1,
         })

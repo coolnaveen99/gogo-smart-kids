@@ -123,6 +123,8 @@ class LessonScriptTests(unittest.TestCase):
         self.assertIn("blue bottle", text)
         self.assertIn("pour the blue", text)
         self.assertIn("pour the yellow", text)
+        self.assertIn("empty plate", text)
+        self.assertIn("turned green", text)
         self.assertNotIn("We set out", text)
         self.assertIn("Say it with me", text)
         self.assertNotIn("yes, or no", text.lower())

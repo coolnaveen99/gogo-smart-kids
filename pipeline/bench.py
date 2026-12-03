@@ -1,7 +1,7 @@
 """The children do the step on the table. The picture changes with the action.
 
 A colour lesson shows the blue bottle, the pour, the yellow pour, then green.
-Every other lesson shows the child pick up that step's object and use it.
+Every other lesson shows the child take that step's object and do the action.
 """
 from __future__ import annotations
 
