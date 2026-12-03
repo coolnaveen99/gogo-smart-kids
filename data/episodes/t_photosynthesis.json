@@ -1,0 +1,72 @@
+{
+  "id": "t_photosynthesis",
+  "series": "Plant Science",
+  "band": "teen",
+  "queue": 6,
+  "theme": "nature",
+  "title_on_screen": "How Plants Make Food",
+  "youtube_title": "Photosynthesis Explained: How Plants Make Food From Light #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "photosynthesis",
+    "plants",
+    "biology"
+  ],
+  "description": "Plants use sunlight, water and carbon dioxide to make sugar, and they release oxygen.",
+  "safety": "Try experiments only with an adult nearby.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Plants do not eat lunch. So where does their food come from?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "They make it themselves, using a process called photosynthesis.",
+      "scene": 1,
+      "point": "Photosynthesis = making food with light"
+    },
+    {
+      "who": "gokul",
+      "text": "What are the ingredients?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Water from the roots, carbon dioxide from the air, and energy from sunlight.",
+      "scene": 2,
+      "point": "Water + CO2 + light"
+    },
+    {
+      "who": "leela",
+      "text": "Green chlorophyll in the leaves catches the light and builds sugar.",
+      "scene": 3,
+      "point": "Chlorophyll catches light"
+    },
+    {
+      "who": "gobika",
+      "text": "And the leftover is oxygen, which we breathe!",
+      "scene": 3,
+      "point": "Plants release oxygen"
+    },
+    {
+      "who": "gokul",
+      "text": "So every breath I take is a gift from a plant.",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. That is why forests matter so much. Follow for more plant science!",
+      "scene": 4
+    }
+  ]
+}

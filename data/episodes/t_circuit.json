@@ -1,0 +1,72 @@
+{
+  "id": "t_circuit",
+  "series": "How Things Work",
+  "band": "teen",
+  "queue": 3,
+  "theme": "tech",
+  "title_on_screen": "How a Circuit Works",
+  "youtube_title": "How Does a Switch Light a Bulb? #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "electricity",
+    "circuits",
+    "physics"
+  ],
+  "description": "A circuit is a closed loop. Close the loop and current flows; open it and the bulb goes out.",
+  "safety": "Never touch wall sockets. Use small batteries, with an adult.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "I flip a switch and the light comes on instantly. How?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Electricity needs a complete loop called a circuit.",
+      "scene": 1,
+      "point": "A circuit is a closed loop"
+    },
+    {
+      "who": "gobika",
+      "text": "So the switch just opens and closes the loop?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. Closed loop, current flows. Open loop, current stops.",
+      "scene": 2,
+      "point": "Switch on = loop closed"
+    },
+    {
+      "who": "gokul",
+      "text": "But the electrons do not race from the power station, right?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Right. Electrons already fill the wire. The push travels fast, like a full pipe of marbles.",
+      "scene": 3,
+      "point": "The push travels, not one electron"
+    },
+    {
+      "who": "gobika",
+      "text": "And the bulb glows because the current pushes through a thin filament or an LED chip.",
+      "scene": 4,
+      "point": "The bulb turns energy into light"
+    },
+    {
+      "who": "leela",
+      "text": "Never touch wall sockets. Use small batteries for experiments, with an adult. Follow for more!",
+      "scene": 4
+    }
+  ]
+}

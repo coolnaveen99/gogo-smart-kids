@@ -1,0 +1,78 @@
+{
+  "id": "t_heart_pump",
+  "series": "Human Body",
+  "band": "teen",
+  "queue": 2,
+  "theme": "body",
+  "title_on_screen": "Your Heart Is a Pump",
+  "youtube_title": "How Your Heart Pumps 7,000 Litres a Day #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "human body",
+    "heart",
+    "biology"
+  ],
+  "description": "Your heart beats about 100,000 times a day and moves around 7,000 litres of blood.",
+  "safety": "If you ever feel chest pain, tell an adult straight away.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Put two fingers on your wrist. Feel that tap? That is your heart.",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Your heart is a muscle about the size of your fist.",
+      "scene": 1,
+      "point": "A muscle the size of a fist"
+    },
+    {
+      "who": "gokul",
+      "text": "What does it actually do all day?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "It pumps blood. The right side sends blood to the lungs to pick up oxygen.",
+      "scene": 2,
+      "point": "Right side: blood to lungs"
+    },
+    {
+      "who": "leela",
+      "text": "The left side pushes that oxygen-rich blood to the whole body.",
+      "scene": 2,
+      "point": "Left side: blood to body"
+    },
+    {
+      "who": "gobika",
+      "text": "How many times does it beat?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "About a hundred thousand times a day. That moves roughly seven thousand litres.",
+      "scene": 3,
+      "point": "100,000 beats a day"
+    },
+    {
+      "who": "gokul",
+      "text": "That is like filling a big water tank every single day!",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Running, sleep and good food keep that pump strong. Follow for more body science!",
+      "scene": 4,
+      "point": "Exercise keeps it strong"
+    }
+  ]
+}

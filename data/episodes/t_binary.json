@@ -1,0 +1,65 @@
+{
+  "id": "t_binary",
+  "series": "Coding Ideas",
+  "band": "teen",
+  "queue": 12,
+  "theme": "code",
+  "title_on_screen": "Counting in Binary",
+  "youtube_title": "How Computers Count With Only 0 and 1 #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "binary",
+    "coding",
+    "computers"
+  ],
+  "description": "Binary uses only two digits. Each place is worth double the one before: 1, 2, 4, 8.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Computers only understand zero and one. So how do they count to ten?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "They use binary. Each place is worth double the place on its right.",
+      "scene": 1,
+      "point": "Places: 8, 4, 2, 1"
+    },
+    {
+      "who": "gokul",
+      "text": "So the places are one, two, four, eight?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Yes. To make five, switch on the four and the one. That is 1 0 1.",
+      "scene": 2,
+      "point": "5 = 101"
+    },
+    {
+      "who": "gobika",
+      "text": "And ten is eight plus two, so 1 0 1 0!",
+      "scene": 3,
+      "point": "10 = 1010"
+    },
+    {
+      "who": "leela",
+      "text": "Perfect. Every photo, song and game is stored as billions of these switches.",
+      "scene": 3,
+      "point": "Everything is 0s and 1s"
+    },
+    {
+      "who": "gokul",
+      "text": "Can you write your age in binary? Comment below. Follow for more coding ideas!",
+      "scene": 4
+    }
+  ]
+}

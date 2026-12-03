@@ -1,0 +1,82 @@
+{
+  "id": "t_sun_scale",
+  "series": "Space Explained",
+  "band": "teen",
+  "queue": 1,
+  "theme": "space",
+  "title_on_screen": "How Big Is the Sun?",
+  "youtube_title": "How Big Is the Sun, Really? #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "solar system",
+    "the sun",
+    "space facts"
+  ],
+  "description": "About 1.3 million Earths could fit inside the Sun. Here is how scientists picture that size.",
+  "safety": "Never look directly at the Sun.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Ms. Leela, the Sun looks small in the sky. How big is it really?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "It looks small because it is about 150 million kilometres away.",
+      "scene": 1,
+      "point": "Distance: 150 million km"
+    },
+    {
+      "who": "gobika",
+      "text": "So how many Earths would fit inside it?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "About 1.3 million Earths, if you could drop them in like marbles.",
+      "scene": 2,
+      "point": "1.3 million Earths fit inside"
+    },
+    {
+      "who": "gokul",
+      "text": "That is huge! Is it the biggest star?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "No. It is a medium yellow star. Some stars are a thousand times wider.",
+      "scene": 3,
+      "point": "The Sun is a medium star"
+    },
+    {
+      "who": "gobika",
+      "text": "And sunlight takes time to reach us, right?",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Light from the Sun takes about eight minutes and twenty seconds to arrive.",
+      "scene": 4,
+      "point": "Sunlight takes 8 min 20 s"
+    },
+    {
+      "who": "gokul",
+      "text": "So we always see the Sun as it was eight minutes ago. Mind blown!",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Never look straight at the Sun, even for a second. Follow for more space facts!",
+      "scene": 4
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "t_percent",
+  "series": "Maths Made Visual",
+  "band": "teen",
+  "queue": 10,
+  "theme": "board",
+  "title_on_screen": "Percent Means Out of 100",
+  "youtube_title": "Percentages in One Minute: The 10% Trick #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "percentages",
+    "maths",
+    "mental maths"
+  ],
+  "description": "Percent means out of one hundred. Find ten percent first, then build any percentage from it.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "A shirt is twenty percent off. How do I work out the discount fast?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Percent means out of one hundred. Twenty percent is twenty out of every hundred.",
+      "scene": 1,
+      "point": "Percent = out of 100"
+    },
+    {
+      "who": "leela",
+      "text": "Here is the trick. Ten percent is just the price divided by ten.",
+      "scene": 2,
+      "point": "10% = divide by 10"
+    },
+    {
+      "who": "gokul",
+      "text": "So for a five hundred rupee shirt, ten percent is fifty rupees.",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Right. Twenty percent is double that, one hundred rupees.",
+      "scene": 3,
+      "point": "20% = 2 x 10%"
+    },
+    {
+      "who": "gobika",
+      "text": "So I pay four hundred rupees. Easy!",
+      "scene": 3,
+      "point": "500 - 100 = 400"
+    },
+    {
+      "who": "leela",
+      "text": "Five percent is half of ten percent. Try it next time you shop. Follow for more!",
+      "scene": 4
+    }
+  ]
+}

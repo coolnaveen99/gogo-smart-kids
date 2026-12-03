@@ -1,0 +1,66 @@
+{
+  "id": "t_algebra_balance",
+  "series": "Maths Made Visual",
+  "band": "teen",
+  "queue": 11,
+  "theme": "board",
+  "title_on_screen": "Algebra Is a Balance",
+  "youtube_title": "Algebra Basics: Solve x + 3 = 7 Like a Balance Scale #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "algebra",
+    "maths",
+    "equations"
+  ],
+  "description": "An equation is a balance. Whatever you do to one side, do to the other, and x is left alone.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Letters in maths scare me. What is x even doing there?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "x is just a number we do not know yet.",
+      "scene": 1,
+      "point": "x = an unknown number"
+    },
+    {
+      "who": "leela",
+      "text": "Think of an equation as a balance scale. Both sides weigh the same.",
+      "scene": 2,
+      "point": "An equation is a balance"
+    },
+    {
+      "who": "gobika",
+      "text": "So x plus three on one side, seven on the other.",
+      "scene": 2,
+      "point": "x + 3 = 7"
+    },
+    {
+      "who": "leela",
+      "text": "Take three away from both sides. The scale stays balanced.",
+      "scene": 3,
+      "point": "Subtract 3 from both sides"
+    },
+    {
+      "who": "gokul",
+      "text": "That leaves x equals four!",
+      "scene": 3,
+      "point": "x = 4"
+    },
+    {
+      "who": "leela",
+      "text": "Check it: four plus three is seven. You just did algebra. Follow for more!",
+      "scene": 4
+    }
+  ]
+}

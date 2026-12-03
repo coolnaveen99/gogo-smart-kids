@@ -1,0 +1,295 @@
+{
+  "id": "t_long_orbits",
+  "band": "teen",
+  "theme": "space",
+  "title": "Why Don't Planets Fall Into the Sun?",
+  "title_on_screen": "Why Don't Planets Fall Into the Sun?",
+  "youtube_title": "Why Don't Planets Fall Into the Sun? Gravity & Orbits Explained | GoGo Smart Kids",
+  "short_title": "Why Planets Don't Fall Into the Sun",
+  "description": "Gravity pulls every planet toward the Sun, so why don't they crash? Gobika, Gokul Raam and Ms. Leela explain gravity, sideways speed, Newton's cannon, Kepler's ellipses and why astronauts float. For Class 4 to 10 (ages 9-15).\n\nChapters: gravity, sideways speed, Earth's orbit, fast and slow planets, the Moon and the space station, quick quiz.",
+  "safety": "Swing a soft ball on a string only outdoors, away from people, with an adult watching.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "gravity",
+    "orbits",
+    "solar system",
+    "planets",
+    "Newton",
+    "Kepler",
+    "physics for kids",
+    "Class 6 science",
+    "ages 9-15",
+    "science explained"
+  ],
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! Today's question sounds simple, but it puzzled scientists for centuries.",
+      "scene": 1
+    },
+    {
+      "who": "gokul",
+      "text": "Why don't the planets fall into the Sun?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Great question. The Sun's gravity is enormous. It pulls on every planet, all the time.",
+      "scene": 1,
+      "point": "The Sun's gravity pulls every planet"
+    },
+    {
+      "who": "gobika",
+      "text": "So if it is pulling all the time, why hasn't Earth crashed into it already?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "To answer that, we need two ideas: gravity, and sideways speed. Let's take them one at a time.",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "First, gravity. Every object with mass pulls on every other object with mass.",
+      "scene": 2,
+      "point": "Gravity: mass pulls on mass"
+    },
+    {
+      "who": "gokul",
+      "text": "Even me and my pencil?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Even you and your pencil. But the pull is tiny because you are both light. You need something huge, like a planet or a star, to feel it.",
+      "scene": 2,
+      "point": "Bigger mass = stronger pull"
+    },
+    {
+      "who": "gobika",
+      "text": "And the Sun is huge. It holds about ninety nine point eight percent of all the mass in the solar system.",
+      "scene": 2,
+      "point": "Sun = 99.8% of the mass"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. Gravity also gets weaker with distance. Double the distance, and the pull drops to one quarter.",
+      "scene": 2,
+      "point": "Double distance = one quarter pull"
+    },
+    {
+      "who": "gokul",
+      "text": "So planets far away feel a weaker pull than planets close in.",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Now the second idea: sideways speed. Imagine you throw a ball straight ahead. What happens?",
+      "scene": 3,
+      "point": "Idea 2: sideways speed"
+    },
+    {
+      "who": "gobika",
+      "text": "It curves down and lands on the ground.",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Throw it faster, and it lands farther away. Isaac Newton imagined a cannon on a very tall mountain.",
+      "scene": 3,
+      "point": "Newton's cannon"
+    },
+    {
+      "who": "gokul",
+      "text": "A cannon? This is getting exciting.",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "If the cannonball goes fast enough, the ground curves away beneath it as fast as it falls. It keeps falling, but never lands.",
+      "scene": 3,
+      "point": "Falling, but the ground curves away"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait. So it is falling around the Earth, forever?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Yes! That is exactly what an orbit is. An orbit is falling sideways fast enough to keep missing.",
+      "scene": 3,
+      "point": "Orbit = falling and always missing"
+    },
+    {
+      "who": "gokul",
+      "text": "So the Earth is falling toward the Sun right now?",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Right now. Earth moves sideways at about thirty kilometres every second. That is one hundred and seven thousand kilometres an hour.",
+      "scene": 4,
+      "point": "Earth: 30 km every second"
+    },
+    {
+      "who": "gobika",
+      "text": "Thirty kilometres a second! That is faster than any rocket we have flown.",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "And that speed is just right. Gravity bends Earth's path into a loop around the Sun, once every year.",
+      "scene": 4,
+      "point": "One loop = one year"
+    },
+    {
+      "who": "gokul",
+      "text": "What if Earth slowed down?",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Then gravity would win, and Earth would spiral inward. If Earth sped up a lot, it would drift away into space.",
+      "scene": 4,
+      "point": "Too slow: fall in. Too fast: fly away"
+    },
+    {
+      "who": "gobika",
+      "text": "So the planets are balancing between falling in and flying away.",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Beautifully put. Gravity pulls inward, speed carries them forward, and together they make a curve.",
+      "scene": 4,
+      "point": "Pull + speed = curved path"
+    },
+    {
+      "who": "gokul",
+      "text": "Do all planets move at the same speed?",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "No. Planets close to the Sun feel a stronger pull, so they must move faster to stay in orbit.",
+      "scene": 5,
+      "point": "Closer planets move faster"
+    },
+    {
+      "who": "gobika",
+      "text": "Like Mercury. It zips around the Sun in just eighty eight days.",
+      "scene": 5,
+      "point": "Mercury: 88-day year"
+    },
+    {
+      "who": "leela",
+      "text": "And far away Neptune moves slowly. One Neptune year lasts about one hundred and sixty five Earth years.",
+      "scene": 5,
+      "point": "Neptune: 165-year year"
+    },
+    {
+      "who": "gokul",
+      "text": "So nobody on Neptune would ever have a birthday!",
+      "scene": 5
+    },
+    {
+      "who": "leela",
+      "text": "Ha, not many! Also, orbits are not perfect circles. They are slightly stretched circles called ellipses.",
+      "scene": 5,
+      "point": "Orbits are ellipses"
+    },
+    {
+      "who": "gobika",
+      "text": "Johannes Kepler figured that out, about four hundred years ago, by studying careful sky measurements.",
+      "scene": 5,
+      "point": "Kepler's laws"
+    },
+    {
+      "who": "leela",
+      "text": "Then Newton showed why. The same gravity that drops an apple from a tree keeps the Moon around Earth.",
+      "scene": 5,
+      "point": "Same gravity: apple and Moon"
+    },
+    {
+      "who": "gokul",
+      "text": "So the Moon is falling around Earth too?",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Yes. And satellites, and the International Space Station. Astronauts float because they are falling together with the station.",
+      "scene": 6,
+      "point": "Astronauts float because they fall"
+    },
+    {
+      "who": "gobika",
+      "text": "That is why they look weightless, even though gravity up there is still strong.",
+      "scene": 6,
+      "point": "Gravity in orbit is still about 90%"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. At the station's height, gravity is still about ninety percent as strong as on the ground.",
+      "scene": 6
+    },
+    {
+      "who": "gokul",
+      "text": "Let me sum it up. Gravity pulls the planets in. Sideways speed carries them forward. The result is an orbit.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Perfect summary. Let's do a quick quiz to check.",
+      "scene": 6,
+      "point": "Quick quiz"
+    },
+    {
+      "who": "leela",
+      "text": "Question one. Which planet goes around the Sun fastest?",
+      "scene": 6
+    },
+    {
+      "who": "gobika",
+      "text": "Mercury, because it is closest and feels the strongest pull!",
+      "scene": 6,
+      "point": "1. Mercury"
+    },
+    {
+      "who": "leela",
+      "text": "Question two. What would happen if Earth suddenly stopped moving sideways?",
+      "scene": 6
+    },
+    {
+      "who": "gokul",
+      "text": "Gravity would pull it straight toward the Sun. Not a good day!",
+      "scene": 6,
+      "point": "2. It would fall toward the Sun"
+    },
+    {
+      "who": "leela",
+      "text": "Both correct. You can try a safe model at home. Swing a soft ball on a string in a circle, with an adult watching.",
+      "scene": 6,
+      "point": "Try: ball on a string"
+    },
+    {
+      "who": "gobika",
+      "text": "The string is like gravity, pulling inward. Let go, and the ball flies off in a straight line.",
+      "scene": 6
+    },
+    {
+      "who": "leela",
+      "text": "Do it outdoors, away from people and windows. Thanks for learning with GoGo Smart Kids.",
+      "scene": 6
+    },
+    {
+      "who": "gokul",
+      "text": "Next time, we will find out how rockets escape Earth's gravity. Subscribe so you don't miss it. Bye!",
+      "scene": 6
+    }
+  ]
+}

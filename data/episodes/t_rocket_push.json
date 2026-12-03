@@ -1,0 +1,72 @@
+{
+  "id": "t_rocket_push",
+  "series": "How Things Work",
+  "band": "teen",
+  "queue": 7,
+  "theme": "space",
+  "title_on_screen": "How Rockets Push in Space",
+  "youtube_title": "How Can a Rocket Push When There Is No Air? #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "rockets",
+    "newton's third law",
+    "space"
+  ],
+  "description": "Newton's third law: the rocket throws gas backward, and the gas pushes the rocket forward.",
+  "safety": "Never make homemade fuel or fireworks; that is for trained adults only.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Space has no air. So what does a rocket push against?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Nothing outside. It pushes against its own exhaust gas.",
+      "scene": 1,
+      "point": "It pushes its own exhaust"
+    },
+    {
+      "who": "gobika",
+      "text": "That sounds like Newton's third law.",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Yes. Every action has an equal and opposite reaction.",
+      "scene": 2,
+      "point": "Action = opposite reaction"
+    },
+    {
+      "who": "leela",
+      "text": "The engine throws gas backward very fast, so the rocket moves forward.",
+      "scene": 3,
+      "point": "Gas back, rocket forward"
+    },
+    {
+      "who": "gokul",
+      "text": "Like when I let go of a balloon and it zooms around the room!",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. Rockets just throw a lot more mass, much faster.",
+      "scene": 4,
+      "point": "More mass, more speed, more push"
+    },
+    {
+      "who": "gobika",
+      "text": "Never make homemade fuel. Real rockets need trained adults. Follow for more!",
+      "scene": 4
+    }
+  ]
+}

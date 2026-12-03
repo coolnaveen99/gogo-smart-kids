@@ -1,0 +1,72 @@
+{
+  "id": "t_lightning",
+  "series": "Weather Explained",
+  "band": "teen",
+  "queue": 5,
+  "theme": "nature",
+  "title_on_screen": "What Is Lightning?",
+  "youtube_title": "What Is Lightning, and Why Is Thunder Late? #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "weather",
+    "lightning",
+    "science"
+  ],
+  "description": "Lightning is a giant spark between charged clouds and the ground. Thunder is the sound it makes.",
+  "safety": "During a storm, stay indoors and away from tall trees.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Why do we see lightning first and hear thunder later?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "In a storm cloud, ice bits crash together and build up electric charge.",
+      "scene": 1,
+      "point": "Ice bits build charge"
+    },
+    {
+      "who": "gobika",
+      "text": "Like rubbing a balloon on your hair?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Yes, but much bigger. When the charge gets huge, a giant spark jumps. That is lightning.",
+      "scene": 2,
+      "point": "Lightning is a giant spark"
+    },
+    {
+      "who": "leela",
+      "text": "The spark makes the air expand suddenly. That boom is thunder.",
+      "scene": 3,
+      "point": "Thunder is the boom of air"
+    },
+    {
+      "who": "gokul",
+      "text": "So why is thunder late?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Light is almost instant. Sound travels about one kilometre every three seconds.",
+      "scene": 4,
+      "point": "Count seconds, divide by 3 = km"
+    },
+    {
+      "who": "gobika",
+      "text": "In a storm, stay indoors and away from tall trees. Follow for more weather science!",
+      "scene": 4
+    }
+  ]
+}

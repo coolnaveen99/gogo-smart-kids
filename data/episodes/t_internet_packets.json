@@ -1,0 +1,71 @@
+{
+  "id": "t_internet_packets",
+  "series": "How Things Work",
+  "band": "teen",
+  "queue": 8,
+  "theme": "tech",
+  "title_on_screen": "How the Internet Moves Messages",
+  "youtube_title": "How Does a Message Cross the Internet in a Second? #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "internet",
+    "technology",
+    "how things work"
+  ],
+  "description": "Your message is split into packets that travel through routers and cables, then join up again.",
+  "safety": "Try experiments only with an adult nearby.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "I send a message to my cousin abroad and it arrives in a second. How?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Your phone cuts the message into small pieces called packets.",
+      "scene": 1,
+      "point": "Messages become packets"
+    },
+    {
+      "who": "gokul",
+      "text": "Do all the packets travel together?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Not always. Routers send each packet along the best path at that moment.",
+      "scene": 2,
+      "point": "Routers pick the path"
+    },
+    {
+      "who": "leela",
+      "text": "Many packets cross oceans through cables on the sea floor, as pulses of light.",
+      "scene": 3,
+      "point": "Undersea fibre cables"
+    },
+    {
+      "who": "gobika",
+      "text": "And the other phone puts the pieces back in order.",
+      "scene": 3,
+      "point": "Packets are reassembled"
+    },
+    {
+      "who": "gokul",
+      "text": "So the internet is really a giant, super fast postal system!",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Good way to say it. Follow for more on how things work!",
+      "scene": 4
+    }
+  ]
+}

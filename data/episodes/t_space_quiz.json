@@ -1,0 +1,75 @@
+{
+  "id": "t_space_quiz",
+  "series": "GK Quiz",
+  "band": "teen",
+  "queue": 13,
+  "theme": "quiz",
+  "title_on_screen": "Space Quiz: 3 Questions",
+  "youtube_title": "Space Quiz! Can You Get All 3? #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "space quiz",
+    "general knowledge",
+    "planets"
+  ],
+  "description": "Three quick space questions for Class 4 to 10. How many did you get?",
+  "safety": "Ask an adult before trying any science at home.",
+  "lines": [
+    {
+      "who": "leela",
+      "text": "Space quiz! Three questions. Ready?",
+      "scene": 1
+    },
+    {
+      "who": "gokul",
+      "text": "Question one. Which planet is the hottest?",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Mercury? It is closest to the Sun.",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Good guess, but it is Venus. Its thick clouds trap warmth like a blanket.",
+      "scene": 2,
+      "point": "1. Venus is hottest"
+    },
+    {
+      "who": "gokul",
+      "text": "Question two. How many moons does Earth have?",
+      "scene": 2
+    },
+    {
+      "who": "gobika",
+      "text": "Just one, our Moon!",
+      "scene": 2,
+      "point": "2. Earth has one Moon"
+    },
+    {
+      "who": "gokul",
+      "text": "Question three. Which planet has the biggest storm?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Jupiter. Its Great Red Spot is wider than Earth.",
+      "scene": 3,
+      "point": "3. Jupiter's Great Red Spot"
+    },
+    {
+      "who": "gobika",
+      "text": "How many did you get? Tell us in the comments and follow for more quizzes!",
+      "scene": 4
+    }
+  ]
+}

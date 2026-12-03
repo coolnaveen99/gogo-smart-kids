@@ -1,0 +1,65 @@
+{
+  "id": "t_fractions",
+  "series": "Maths Made Visual",
+  "band": "teen",
+  "queue": 9,
+  "theme": "board",
+  "title_on_screen": "Which Is Bigger: 3/4 or 2/3?",
+  "youtube_title": "Which Is Bigger, 3/4 or 2/3? Fractions Made Easy #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "fractions",
+    "maths",
+    "class 5 maths"
+  ],
+  "description": "Turn both fractions into twelfths and the answer is clear: nine twelfths beats eight twelfths.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Quick one: which is bigger, three quarters or two thirds?",
+      "scene": 1
+    },
+    {
+      "who": "gobika",
+      "text": "Three quarters? But I cannot prove it.",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Make the bottom numbers the same. Both 4 and 3 go into 12.",
+      "scene": 2,
+      "point": "Common denominator: 12"
+    },
+    {
+      "who": "leela",
+      "text": "Three quarters equals nine twelfths.",
+      "scene": 2,
+      "point": "3/4 = 9/12"
+    },
+    {
+      "who": "leela",
+      "text": "Two thirds equals eight twelfths.",
+      "scene": 3,
+      "point": "2/3 = 8/12"
+    },
+    {
+      "who": "gokul",
+      "text": "Nine twelfths is more than eight twelfths. So three quarters wins!",
+      "scene": 3,
+      "point": "9/12 > 8/12"
+    },
+    {
+      "who": "leela",
+      "text": "Same pieces, then compare. That trick works for any fractions. Follow for more maths!",
+      "scene": 4
+    }
+  ]
+}

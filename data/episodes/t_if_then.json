@@ -1,0 +1,65 @@
+{
+  "id": "t_if_then",
+  "series": "Coding Ideas",
+  "band": "teen",
+  "queue": 14,
+  "theme": "code",
+  "title_on_screen": "If-Then: How Computers Decide",
+  "youtube_title": "If-Then Explained: How Apps Make Decisions #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "coding",
+    "programming basics",
+    "logic"
+  ],
+  "description": "Every app makes decisions with simple rules: if something is true, then do this, else do that.",
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "How does a game know I lost a life?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "With a rule called if-then. If something is true, then do something.",
+      "scene": 1,
+      "point": "If true, then act"
+    },
+    {
+      "who": "gobika",
+      "text": "Like, if the player touches lava, then lose a life?",
+      "scene": 2,
+      "point": "if touch_lava: lives -= 1"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. And else covers the other case. Else, keep playing.",
+      "scene": 2,
+      "point": "else: keep playing"
+    },
+    {
+      "who": "gokul",
+      "text": "So my phone uses if-then too?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "All the time. If the battery is below twenty percent, then show a warning.",
+      "scene": 3,
+      "point": "if battery < 20: warn"
+    },
+    {
+      "who": "gobika",
+      "text": "Try writing three if-then rules for your morning routine. Follow for more coding!",
+      "scene": 4
+    }
+  ]
+}

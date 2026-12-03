@@ -1,0 +1,72 @@
+{
+  "id": "t_magnet_domains",
+  "series": "Science Explained",
+  "band": "teen",
+  "queue": 4,
+  "theme": "lab",
+  "title_on_screen": "Why Are Some Things Magnetic?",
+  "youtube_title": "Why Does a Magnet Pick Up Iron but Not Copper? #shorts | GoGo Smart Kids",
+  "playlists": [
+    "GoGo Smart Kids Shorts",
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "Class 4 to 10",
+    "ages 9-15",
+    "science explained",
+    "shorts",
+    "magnets",
+    "physics",
+    "science"
+  ],
+  "description": "Inside iron, tiny magnetic regions called domains can line up. Copper and plastic do not do this.",
+  "safety": "Try experiments only with an adult nearby.",
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "A magnet grabs a paper clip, but not a coin or a plastic spoon. Why?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "Every atom acts like a tiny magnet because of its spinning electrons.",
+      "scene": 1,
+      "point": "Atoms act like tiny magnets"
+    },
+    {
+      "who": "gokul",
+      "text": "Then why is not everything magnetic?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "In most materials those tiny magnets point in random directions and cancel out.",
+      "scene": 2,
+      "point": "Random directions cancel out"
+    },
+    {
+      "who": "leela",
+      "text": "In iron, nickel and cobalt, groups called domains can line up together.",
+      "scene": 3,
+      "point": "Iron domains line up"
+    },
+    {
+      "who": "gobika",
+      "text": "So a magnet nearby makes the domains in the clip line up too!",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Exactly. That is why the clip becomes a weak magnet for a while.",
+      "scene": 4,
+      "point": "The clip becomes a magnet"
+    },
+    {
+      "who": "gokul",
+      "text": "Next time I will test which spoons in the kitchen stick. Follow for more science!",
+      "scene": 4
+    }
+  ]
+}
