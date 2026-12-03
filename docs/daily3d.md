@@ -12,13 +12,12 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
    Gemini / Google AI key exists on disk or in `GEMINI_API_KEY` /
    `GOOGLE_API_KEY` (never printed), a future topic can be drafted via
    the text API. Otherwise the bank is the source of truth.
-3. Motion: if a Flow clip is already on disk for the topic, it is used
-   (muted, watermark left visible). Otherwise the job renders the
-   **cinematic stage**: locked Gobika, Gokul Raam and Ms. Leela cutouts on
-   a depth-lit classroom, with the line read aloud by edge-tts
-   `WordBoundary` timings. The spoken word turns yellow as it is said.
-   If that render fails, Ken Burns over stills still posts. Browser
-   generation stays best-effort and is not required.
+3. Every Short uses the **3D lip-sync** cast: Gobika, Gokul Raam and Ms. Leela
+   stand in the classroom, and the speaking mouth follows the audio
+   (Rhubarb phonemes when the tool is installed, otherwise the word timings).
+   The body stays still. Only that mouth changes. The spoken word turns yellow.
+   If the 3D render fails, the cinematic stage is used, then Ken Burns stills.
+   Browser generation stays best-effort and is not required.
 4. ffmpeg assembly matches the handmade Shorts: 1080×1920, under 60s,
    edge-tts en-IN **+8%**, 1–2s pauses, Poppins captions (white, dark
    outline, key words yellow) in the lower-third left/centre, clear of

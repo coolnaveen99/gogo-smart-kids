@@ -257,7 +257,7 @@ def _to_wav(src: Path, dest: Path) -> None:
     _run(["ffmpeg", "-y", "-i", str(src), "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", str(dest)])
 
 
-def build_read(ep: dict, work: Path, *, speak: bool) -> tuple[list[dict], Path, float]:
+def build_read(ep: dict, work: Path, *, speak: bool, fit: bool = True) -> tuple[list[dict], Path, float]:
     """Return cues, mixed voice wav, duration. Each cue has start, end, text, who, scene, words."""
     work.mkdir(parents=True, exist_ok=True)
     lines = list(ep.get("lines") or [])
@@ -327,7 +327,8 @@ def build_read(ep: dict, work: Path, *, speak: bool) -> tuple[list[dict], Path, 
     _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(voice)])
     trimmed = work / "voice_trim.wav"
     _run(["ffmpeg", "-y", "-i", str(voice), "-t", f"{cursor:.3f}", "-c", "copy", str(trimmed)])
-    trimmed, cursor = _fit_short(trimmed, cues, cursor, work)
+    if fit:
+        trimmed, cursor = _fit_short(trimmed, cues, cursor, work)
     return cues, trimmed, cursor
 
 

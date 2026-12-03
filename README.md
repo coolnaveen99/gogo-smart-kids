@@ -68,13 +68,13 @@ You can still tick skip upload on a manual dispatch to render only.
 
 ## Cinematic stage and script reading
 
-The 02:00 IST Short (`python -m pipeline.daily3d`) still prefers a finished
-local file, then any Flow motion clip already on disk. When neither exists
-it now renders `pipeline/stage3d.py`: the locked character cutouts on a
-soft-lit classroom with depth, and `pipeline/scriptread.py` speaks each
-line with edge-tts word timings so the caption lights the word being said.
+The 02:00 IST Short (`python -m pipeline.daily3d`) and the 5:00 PM Actions
+job both render `pipeline/talk3d.py`: the 3D classroom cast, with the
+speaker's mouth locked to the audio (Rhubarb when it is installed, otherwise
+the word timings). `pipeline/scriptread.py` speaks each line with edge-tts.
 Upload uses resumable retries and will not send the same title twice inside
-36 hours. `--renderer kenburns` keeps the previous stills path.
+36 hours. `--renderer stage` is the flat cutout fallback. `--renderer kenburns`
+keeps the previous stills path.
 
 This is original channel art. It is not a film-studio character pack, and
 this repo stays public so GitHub Actions minutes stay free.

@@ -38,8 +38,14 @@ jobs:
       - name: Install ffmpeg and Python packages
         run: |
           sudo apt-get update -o Acquire::Retries=3
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core unzip
           pip install -r requirements.txt
+          curl -fsSL -o /tmp/rhubarb.zip "$RHUBARB_URL"
+          rm -rf /opt/rhubarb
+          unzip -q /tmp/rhubarb.zip -d /opt/rhubarb-src
+          mv /opt/rhubarb-src/Rhubarb-Lip-Sync-* /opt/rhubarb
+        env:
+          RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
 
       - name: Render long video and Short
         id: run
@@ -47,6 +53,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          RHUBARB_BINARY: /opt/rhubarb/rhubarb
         run: |
           set -euo pipefail
           ARGS=()

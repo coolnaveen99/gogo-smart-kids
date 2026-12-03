@@ -1,6 +1,7 @@
 """Turn a script + narration into a long 16:9 video and a vertical Short."""
 from __future__ import annotations
 
+import json
 import subprocess
 from pathlib import Path
 
@@ -84,51 +85,34 @@ def _write_concat(timed: list[dict], frames: list[Path], dest: Path, min_dur: fl
 
 
 def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
-    lines = list(script["lines"])
-    audio, timed, dur = synthesize(lines, work / "tts", ep.get("band") or "big")
-    frames_dir = work / "frames"
-    frames_dir.mkdir(parents=True, exist_ok=True)
-    frames: list[Path] = []
-    last = None
-    key_prev = None
-    for i, item in enumerate(timed):
-        scene = item.get("scene") or "classroom"
-        who = item.get("who") or "leela"
-        text = item.get("text") or ""
-        extra = item.get("question") or ""
-        key = (scene, who, text, extra)
-        path = frames_dir / f"{i:03d}.png"
-        if key == key_prev and last is not None:
-            path = last
-        else:
-            scene_frame(ep, scene, who, text, extra).convert("RGB").save(path, quality=90)
-        frames.append(path)
-        last, key_prev = path, key
-    listing = work / "long.txt"
-    _write_concat(timed, frames, listing, min_dur=_probe(audio))
+    from pipeline.talk3d import assemble_talk
+    lines = []
+    for item in script["lines"]:
+        text = (item.get("text") or "").strip()
+        if text:
+            lines.append({"who": item.get("who") or "leela", "text": text, "scene": 1})
     out = OUT / f"{ep['id']}_long.mp4"
-    _mux(listing, audio, out, "1920:1080")
-    srt = write_srt(timed, OUT / f"{ep['id']}_en.srt")
+    assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("title") or ""}, out, work / "talk_long", speak=True, wide=True)
+    dur = _probe(out)
+    srt = write_srt(
+        [{"who": line["who"], "text": line["text"], "start": 0, "end": 0} for line in lines],
+        OUT / f"{ep['id']}_en.srt",
+    )
+    # Prefer the timed captions written beside the render.
+    cues_path = work / "talk_long" / "cues.json"
+    if cues_path.is_file():
+        data = json.loads(cues_path.read_text(encoding="utf-8"))
+        srt = write_srt(data.get("cues") or [], OUT / f"{ep['id']}_en.srt")
     return out, srt, dur
 
 
 def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
-    lines = list(script.get("short_lines") or script["lines"][:6])
-    audio, timed, dur = synthesize(lines, work / "short_tts", ep.get("band") or "big")
-    # If too long, the first lines still play because mux uses -shortest; prefer 45-60s scripts.
-    frames_dir = work / "short_frames"
-    frames_dir.mkdir(parents=True, exist_ok=True)
-    frames: list[Path] = []
-    for i, item in enumerate(timed):
-        path = frames_dir / f"{i:03d}.png"
-        short_frame(ep, item.get("scene") or "hook", item.get("who") or "gobika", item.get("text") or "").convert("RGB").save(path, quality=90)
-        frames.append(path)
-    audio, timed, frames, dur = _pad_short(audio, timed, frames, work, SHORT_MIN_S)
-    listing = work / "short.txt"
-    _write_concat(timed, frames, listing, min_dur=_probe(audio))
+    from pipeline.talk3d import assemble_talk
+    raw = list(script.get("short_lines") or script["lines"][:8])
+    lines = [{"who": item.get("who") or "leela", "text": item.get("text") or "", "scene": 1} for item in raw if (item.get("text") or "").strip()]
     out = OUT / f"{ep['id']}_short.mp4"
-    _mux(listing, audio, out, "1080:1920")
-    return out, dur
+    assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("short_title") or ep.get("title") or ""}, out, work / "talk_short", speak=True)
+    return out, _probe(out)
 
 
 def duration_ok(kind: str, seconds: float, band: str = "big") -> bool:

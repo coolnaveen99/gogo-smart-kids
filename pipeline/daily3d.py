@@ -484,10 +484,19 @@ def has_motion_clips(ep: dict) -> bool:
 
 
 def assemble_for(ep: dict, video: Path, work: Path, renderer: str) -> str:
-    """Pick stage (script-read 3D set) or Ken Burns. Stage failure falls back."""
+    """3D lip-synced cast. Stage, then Ken Burns, only if that render fails."""
     if renderer == "auto":
-        renderer = "kenburns" if has_motion_clips(ep) else "stage"
+        renderer = "talk3d"
     log(f"renderer={renderer}")
+    if renderer == "talk3d":
+        try:
+            from pipeline.talk3d import assemble_talk
+            assemble_talk(ep, video, work, speak=True)
+            return "talk3d"
+        except Exception as exc:
+            log(f"talk3d failed {type(exc).__name__}: {str(exc)[:180]}")
+            log("falling back to the cinematic stage")
+            renderer = "stage"
     if renderer == "stage":
         try:
             from pipeline.stage3d import assemble_stage
@@ -675,9 +684,9 @@ def main() -> int:
     parser.add_argument("--episode", help="Build this episode id instead of picking next")
     parser.add_argument(
         "--renderer",
-        choices=["auto", "stage", "kenburns"],
+        choices=["auto", "talk3d", "stage", "kenburns"],
         default="auto",
-        help="auto uses motion clips when they exist, otherwise the cinematic stage",
+        help="auto renders the 3D cast with mouths locked to the spoken audio",
     )
     args = parser.parse_args()
 
