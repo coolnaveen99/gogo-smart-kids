@@ -157,7 +157,15 @@ def _attach_captions(youtube, video_id: str, srt: Path) -> None:
     print(f"Attached English captions from {srt.name}")
 
 
-def upload_video(path: Path, title: str, description: str, tags: list[str], is_short: bool = False, srt: Path | None = None) -> str:
+def upload_video(
+    path: Path,
+    title: str,
+    description: str,
+    tags: list[str],
+    is_short: bool = False,
+    srt: Path | None = None,
+    privacy: str | None = None,
+) -> str:
     try:
         assert_media_ok(path, max_seconds=90 if is_short else 20 * 60)
     except MediaQcError as exc:
@@ -184,7 +192,7 @@ def upload_video(path: Path, title: str, description: str, tags: list[str], is_s
             "defaultAudioLanguage": DEFAULT_AUDIO,
         },
         "status": {
-            "privacyStatus": PRIVACY_STATUS,
+            "privacyStatus": privacy or PRIVACY_STATUS,
             "selfDeclaredMadeForKids": True,
             "embeddable": True,
         },
