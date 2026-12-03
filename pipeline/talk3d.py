@@ -18,7 +18,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from pipeline.config import FONT_BOLD, ROOT
-from pipeline.lessonscript import lesson_photo, precise_lines, prop_label
+from pipeline.bench import action_panel
+from pipeline.lessonscript import lesson_photo, objects_of, precise_lines, prop_label
 from pipeline.scriptread import Word
 from pipeline.stage3d import H as TALL_H
 from pipeline.stage3d import W as TALL_W
@@ -305,12 +306,15 @@ def _mouth_on_rest(rest: np.ndarray, shaped: np.ndarray) -> np.ndarray:
 
 
 def _lips_only(rest: np.ndarray, shaped: np.ndarray) -> np.ndarray:
-    """A transparent layer with only the lower-face mouth. Eyes stay on rest."""
+    """Replace the whole mouth, not a second mouth painted over the smile.
+
+    Eyes stay on the rest drawing. The box is wide enough to hide the closed
+    lips, otherwise both mouths show at once.
+    """
     if rest.shape != shaped.shape:
         shaped = np.asarray(
             Image.fromarray(shaped).resize((rest.shape[1], rest.shape[0]), Image.Resampling.LANCZOS)
         )
-    opaque = (rest[:, :, 3] > 32) & (shaped[:, :, 3] > 32)
     ys, xs = np.where(rest[:, :, 3] > 32)
     out = np.zeros_like(rest)
     if len(ys) == 0:
@@ -318,26 +322,23 @@ def _lips_only(rest: np.ndarray, shaped: np.ndarray) -> np.ndarray:
     y0, y1 = int(ys.min()), int(ys.max())
     x0, x1 = int(xs.min()), int(xs.max())
     body = max(1, y1 - y0)
-    # Measured on the keyed cast: eyes sit above ~13% of the body, the mouth
-    # is the band below that, and the globe is lower still.
-    top = y0 + int(body * 0.135)
-    bot = y0 + int(body * 0.225)
-    pad = int((x1 - x0) * 0.32)
-    diff = np.abs(rest[:, :, :3].astype(np.int16) - shaped[:, :, :3].astype(np.int16)).max(axis=2)
-    mouth = np.zeros(diff.shape, dtype=bool)
+    top = y0 + int(body * 0.125)
+    bot = y0 + int(body * 0.32)
+    pad = int((x1 - x0) * 0.24)
+    mouth = np.zeros(rest.shape[:2], dtype=bool)
     mouth[top:bot, x0 + pad:x1 - pad + 1] = True
-    mouth &= opaque & (diff > 32)
+    mouth &= (rest[:, :, 3] > 16) & (shaped[:, :, 3] > 16)
+    alpha = mouth.astype(np.float32)
     for _ in range(3):
-        grown = mouth.copy()
-        grown[1:] |= mouth[:-1]
-        grown[:-1] |= mouth[1:]
-        grown[:, 1:] |= mouth[:, :-1]
-        grown[:, :-1] |= mouth[:, 1:]
-        band = np.zeros(diff.shape, dtype=bool)
-        band[top:bot, x0 + pad:x1 - pad + 1] = True
-        mouth = grown & band & opaque
+        blur = alpha.copy()
+        blur[1:] += alpha[:-1]
+        blur[:-1] += alpha[1:]
+        blur[:, 1:] += alpha[:, :-1]
+        blur[:, :-1] += alpha[:, 1:]
+        alpha = blur / 5.0
+    alpha[: y0 + int(body * 0.12)] = 0
     out[:, :, :3] = shaped[:, :, :3]
-    out[:, :, 3] = np.where(mouth, 255, 0).astype(np.uint8)
+    out[:, :, 3] = np.clip(alpha * 255.0, 0, 255).astype(np.uint8)
     return out
 
 
@@ -387,6 +388,14 @@ def _lip_sprite(name: str, shape: str, height: int) -> np.ndarray:
     arr = _resize_sprite(layer, width, height)
     _LIPS[key] = arr
     return arr
+
+
+def _cover_mouth(base: np.ndarray, lip: np.ndarray) -> np.ndarray:
+    """Put one mouth on the face. A half-transparent mouth leaves the smile showing underneath."""
+    out = base.copy()
+    alpha = lip[:, :, 3:4].astype(np.float32) / 255.0
+    out[:, :, :3] = np.clip(lip[:, :, :3].astype(np.float32) * alpha + base[:, :, :3].astype(np.float32) * (1.0 - alpha), 0, 255).astype(np.uint8)
+    return out
 
 
 def _paste(frame: np.ndarray, sprite: np.ndarray, x: int, y: int) -> None:
@@ -482,6 +491,33 @@ def _paint_prop(frame: np.ndarray, prop: Path, label: str, wide: bool) -> np.nda
     return np.array(im)
 
 
+def _paint_action(frame: np.ndarray, episode_id: str, objects: list[str], step: int, progress: float, wide: bool) -> np.ndarray:
+    """The experiment fills the top of a Short, or the left of a wide lesson."""
+    im = Image.fromarray(frame, "RGB")
+    height, width = frame.shape[:2]
+    if wide:
+        box = (0, 0, int(width * 0.46), height)
+    else:
+        box = (0, 0, width, int(height * 0.40))
+    panel = action_panel(episode_id, objects, step, progress, (box[2] - box[0], box[3] - box[1]))
+    im.paste(panel, (box[0], box[1]))
+    return np.array(im)
+
+
+def _hand_tool(frame: np.ndarray, x: int, y: int, step: int, colour_mix: bool) -> None:
+    """A bottle in the child's hand, so the pour belongs to them."""
+    if step <= 0:
+        return
+    colour = (36, 104, 230) if colour_mix and step <= 2 else (245, 196, 24) if colour_mix else (36, 104, 230)
+    tool = Image.new("RGBA", (frame.shape[1], frame.shape[0]), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(tool)
+    pen.rounded_rectangle((x - 22, y - 70, x + 22, y + 8), 8, fill=colour + (255,))
+    pen.rectangle((x - 8, y - 92, x + 8, y - 64), fill=(240, 240, 236, 255))
+    if step in (2, 4):
+        pen.polygon([(x + 10, y - 40), (x + 70, y + 30), (x + 18, y - 20)], fill=colour + (230,))
+    frame[:] = np.array(Image.alpha_composite(Image.fromarray(frame, "RGB").convert("RGBA"), tool).convert("RGB"))
+
+
 def render_frame(
     now: float,
     speaker: str,
@@ -492,20 +528,29 @@ def render_frame(
     open_amount: float | None = None,
     prop: Path | None = None,
     prop_label: str = "",
+    act: int = 0,
+    act_t: float = 0.0,
+    episode_id: str = "",
+    objects: list[str] | None = None,
 ) -> np.ndarray:
     frame = _background(wide).copy()
-    if prop is not None and prop.is_file():
+    objects = list(objects or [])
+    show_action = bool(objects)
+    if show_action:
+        frame = _paint_action(frame, episode_id, objects, act, act_t, wide)
+    elif prop is not None and prop.is_file():
         frame = _paint_prop(frame, prop, prop_label, wide)
     height = frame.shape[0]
     width = frame.shape[1]
-    if prop is not None and prop.is_file() and not wide:
+    lowered = show_action or (prop is not None and prop.is_file())
+    if lowered and not wide:
         slots = {
             "gobika": (0.24, int(height * 0.46)),
             "leela": (0.50, int(height * 0.52)),
             "gokul": (0.76, int(height * 0.44)),
         }
         feet = int(height * 0.90)
-    elif prop is not None and prop.is_file() and wide:
+    elif lowered and wide:
         slots = {
             "gobika": (0.62, int(height * 0.62)),
             "leela": (0.78, int(height * 0.78)),
@@ -521,19 +566,21 @@ def render_frame(
         feet = int(height * (0.92 if wide else 0.80))
     if speaker not in slots:
         speaker = "leela"
-    # None means a still preview: open part way, never the full shocked face.
     amount = 0.0 if shape == "rest" else (0.62 if open_amount is None else max(0.0, min(0.75, open_amount)))
     order = ("gobika", "gokul", "leela")
+    hand = None
     for name in order:
         cx, body = slots[name]
         sprite = _sprite(name, "rest", body)
+        if name == speaker and amount > 0.04 and shape != "rest":
+            sprite = _cover_mouth(sprite, _lip_sprite(name, shape, body))
         x = int(width * cx - sprite.shape[1] / 2)
         y = feet - sprite.shape[0]
         _paste(frame, sprite, x, y)
-        if name == speaker and amount > 0.04 and shape != "rest":
-            lip = _lip_sprite(name, shape, body).copy()
-            lip[:, :, 3] = np.clip(lip[:, :, 3].astype(np.float32) * amount, 0, 255).astype(np.uint8)
-            _paste(frame, lip, x, y)
+        if name == speaker:
+            hand = (int(width * cx), int(y + sprite.shape[0] * 0.55))
+    if hand and show_action and act > 0:
+        _hand_tool(frame, hand[0], hand[1], act, "paint" in " ".join(objects).lower())
     return _caption(frame, words if words else [], now, title if not wide else "")
 
 
@@ -556,6 +603,7 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     nframes = max(1, int(math.ceil(duration * FPS)))
     levels = loudness_track(voice, nframes)
     photo = lesson_photo(str(ep.get("id") or ""))
+    objects = objects_of(ep)
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         "ffmpeg", "-y",
@@ -586,8 +634,15 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
             if cue and now >= cue["start"] - 0.02:
                 words = [Word(w["text"], w["start"], w["end"], w.get("viseme") or "rest") for w in cue["words"]]
             scene = int((cue or {}).get("scene") or 1)
+            act = int((cue or {}).get("act") or 0)
+            span = max(0.2, float((cue or {}).get("end") or 1) - float((cue or {}).get("start") or 0))
+            act_t = 0.0 if cue is None else max(0.0, min(1.0, (now - float(cue["start"])) / span))
             label = prop_label(ep, scene) if photo else ""
-            frame = render_frame(now, speaker, shape, words, title, wide, open_amount=amount, prop=photo, prop_label=label)
+            frame = render_frame(
+                now, speaker, shape, words, title, wide,
+                open_amount=amount, prop=photo, prop_label=label,
+                act=act, act_t=act_t, episode_id=str(ep.get("id") or ""), objects=objects,
+            )
             proc.stdin.write(np.ascontiguousarray(frame).tobytes())
     finally:
         proc.stdin.close()

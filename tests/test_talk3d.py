@@ -101,6 +101,10 @@ class LessonScriptTests(unittest.TestCase):
         self.assertTrue(lines[0]["text"].startswith("Watch."))
         self.assertIn("Mix Colours", lines[0]["text"])
         self.assertIn("Step 1", lines[2]["text"])
+        self.assertIn("blue bottle", text)
+        self.assertIn("pour the blue", text)
+        self.assertIn("pour the yellow", text)
+        self.assertNotIn("We set out", text)
         self.assertIn("Say it with me", text)
         self.assertNotIn("yes, or no", text.lower())
 
@@ -124,6 +128,19 @@ class LessonScriptTests(unittest.TestCase):
         self.assertGreater(len(ys), 20)
         above = frame[1400 + int(ys.min()) - 8, int(xs[len(xs) // 2])]
         self.assertLess(int(above.sum()), 90)
+
+    def test_the_pour_changes_the_plate(self):
+        from pipeline.talk3d import render_frame
+
+        objs = ["yellow and blue paint", "mixing plate", "paper"]
+        blue = render_frame(0.5, "gobika", "rest", [], "", False, act=2, act_t=0.9, episode_id="science_mix_colours", objects=objs)
+        green = render_frame(0.5, "leela", "rest", [], "", False, act=4, act_t=1.0, episode_id="science_mix_colours", objects=objs)
+        top_b = blue[:700]
+        top_g = green[:700]
+        blue_px = ((top_b[:, :, 2] > 160) & (top_b[:, :, 0] < 90)).sum()
+        green_px = ((top_g[:, :, 1] > 120) & (top_g[:, :, 0] < 90) & (top_g[:, :, 2] < 120)).sum()
+        self.assertGreater(int(blue_px), 400)
+        self.assertGreater(int(green_px), 400)
 
     def test_a_real_choice_keeps_its_answer(self):
         import json

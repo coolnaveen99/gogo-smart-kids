@@ -121,6 +121,34 @@ def _real_check(ep: dict) -> list[dict]:
     return found
 
 
+def _colour_steps() -> list[dict]:
+    """The children pour. They do not only name the paint."""
+    return [
+        {"who": "gobika", "text": "Step 1. I take the blue bottle.", "scene": 2, "act": 1},
+        {"who": "gobika", "text": "I pour the blue into the plate.", "scene": 3, "act": 2},
+        {"who": "leela", "text": "Step 2. I take the yellow paint.", "scene": 4, "act": 3},
+        {"who": "leela", "text": "I pour the yellow onto the blue.", "scene": 5, "act": 4},
+    ]
+
+
+def _doing_lines(objs: list[str]) -> list[dict]:
+    speakers = ("gobika", "leela", "gokul", "gobika")
+    lines = []
+    for index, obj in enumerate(objs[:4]):
+        lines.append({
+            "who": speakers[index],
+            "text": f"Step {index + 1}. I pick up the {_bare(obj)} and use it.",
+            "scene": min(index + 2, 6),
+            "act": index + 1,
+        })
+    return lines
+
+
+def _is_colour_mix(ep: dict, objs: list[str]) -> bool:
+    blob = " ".join(objs).lower() + " " + str(ep.get("id") or "")
+    return "paint" in blob and ("plate" in blob or "mix" in blob or "colour" in blob or "color" in blob)
+
+
 def precise_lines(ep: dict) -> list[dict]:
     """Use the episode's own lines unless it is a topic with scene objects."""
     if not ep.get("scenes"):
@@ -132,20 +160,11 @@ def precise_lines(ep: dict) -> list[dict]:
     nxt = (ep.get("next_spoken") or "").strip()
     lines = [{"who": "leela", "text": _open_line(ep, title, idea), "scene": 1}]
     if objs:
-        lines.append({"who": "gobika", "text": f"Look closely. We have {_join(objs)}.", "scene": 1})
-    speakers = ("gokul", "leela", "gobika", "gokul")
-    actions = (
-        "We set out the {obj}.",
-        "We use the {obj}.",
-        "We add the {obj}.",
-        "We finish with the {obj}.",
-    )
-    for index, obj in enumerate(objs[:4]):
-        lines.append({
-            "who": speakers[index],
-            "text": f"Step {index + 1}. {actions[index].format(obj=_bare(obj))}",
-            "scene": min(index + 2, 6),
-        })
+        lines.append({"who": "gobika", "text": f"Look closely. We have {_join(objs)}.", "scene": 1, "act": 0})
+    if _is_colour_mix(ep, objs):
+        lines.extend(_colour_steps())
+    else:
+        lines.extend(_doing_lines(objs))
     pieces = _pieces(idea)
     for index, piece in enumerate(pieces):
         lines.append({"who": ("leela", "gobika", "gokul")[index % 3], "text": f"{piece}.", "scene": 6})
