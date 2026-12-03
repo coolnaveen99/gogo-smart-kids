@@ -139,10 +139,12 @@ class LessonScriptTests(unittest.TestCase):
         low = prompt.lower()
         self.assertIn("clock", low)
         self.assertIn("close-up", low)
-        self.assertIn("pixar-style", low)
+        self.assertIn("natural window light", low)
+        self.assertIn("real prop", low)
         self.assertIn("in their hands", low)
         self.assertIn("no diagram", low)
         self.assertIn("no second mouth", low)
+        self.assertIn("no cartoon", low)
         self.assertIn("gokul", low)
 
     def test_pixar_generator_is_used_when_present(self):

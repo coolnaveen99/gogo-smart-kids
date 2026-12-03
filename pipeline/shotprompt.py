@@ -1,8 +1,8 @@
-"""One Pixar-style shot per spoken line.
+"""One filmed classroom shot per spoken line.
 
-The polished 3D Shorts are one rendered scene, not a photo with a chart on top.
-The speaker fills the frame, the mouth belongs to the face, and the object
-is in their hands under the same light as the room.
+The picture should feel like a parent filmed the lesson, not like a generated
+cartoon. The same three people, the same clothes, and the same table stay
+in every shot. The object is really in their hands.
 """
 from __future__ import annotations
 
@@ -19,20 +19,13 @@ def shot_prompt(ep: dict, line: dict) -> str:
     place = (ep.get("title_on_screen") or "the lesson").strip()
     person = CAST.get(who, CAST["leela"])
     return (
-        "Pixar-style 3D animated vertical 9:16 shot, five seconds. "
-        "Feature-film render: soft skin, big expressive eyes, rounded forms, "
-        "global illumination, shallow depth of field, a close-up on the speaker. "
-        f"{person}. The other two children stay in the classroom behind them, smaller in frame. "
-        f"The lesson is {place}. The speaker does exactly this: {text} "
-        "The object is a real 3D prop in their hands, lit by the same window light as their face. "
-        "The mouth is part of the face and moves with the words. "
-        "No cutout, no collage, no diagram, no labels, no extra arms, no second mouth."
+        "Photographed vertical 9:16 classroom, five seconds, one continuous camera. "
+        "Natural window light, real skin, real cloth, real paint, shallow depth of field, "
+        "a close-up on the speaker as if a parent is filming the table. "
+        f"{person}. The other two stay at the same table, smaller in frame, not copies. "
+        f"The lesson is {place}. The speaker does exactly this and only this: {text} "
+        "The object is a real prop in their hands, with the same light as their face. "
+        "The mouth is part of the face and moves only with the words. "
+        "No cartoon, no plastic skin, no cutout, no collage, no diagram, no labels, "
+        "no extra arms, no second mouth, no morphing."
     )
-
-
-def shot_list(ep: dict, lines: list[dict]) -> list[dict]:
-    return [
-        {"who": line.get("who") or "leela", "text": line.get("text") or "", "prompt": shot_prompt(ep, line)}
-        for line in lines
-        if (line.get("text") or "").strip()
-    ]

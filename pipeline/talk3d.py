@@ -418,12 +418,12 @@ def _cover_mouth(base: np.ndarray, lip: np.ndarray) -> np.ndarray:
 
 
 def _pose(now: float, name: str, speaker: str) -> tuple[int, int, float]:
-    """A breath and a weight shift. The same moment always gives the same pose."""
+    """A slow breath. A fast bounce is what makes a cutout look generated."""
     phase = {"gobika": 0.2, "leela": 1.7, "gokul": 2.8}.get(name, 0.0)
-    energy = 1.0 if name == speaker else 0.45
-    dy = int(math.sin(now * 2.05 + phase) * 8 * energy)
-    dx = int(math.sin(now * 0.72 + phase) * 6)
-    scale = 1.0 + 0.018 * math.sin(now * 2.05 + phase) * energy
+    energy = 1.0 if name == speaker else 0.35
+    dy = int(math.sin(now * 1.15 + phase) * 3 * energy)
+    dx = int(math.sin(now * 0.37 + phase) * 2)
+    scale = 1.0 + 0.008 * math.sin(now * 1.15 + phase) * energy
     return dx, dy, scale
 
 
@@ -761,5 +761,24 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
         code = proc.wait()
     if code != 0 or not out.is_file():
         raise RuntimeError(f"3d encode failed ({code})")
+    _grade_like_a_camera(out)
     (work / "cues.json").write_text(json.dumps({"cues": cues, "mouth": track, "mouth_source": source}, indent=2), encoding="utf-8")
     return cues
+
+
+def _grade_like_a_camera(path: Path) -> None:
+    """Warm window light and a soft edge. Audio is copied so the mouth stays in time."""
+    graded = path.with_name(path.stem + "_graded.mp4")
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(path),
+            "-vf", "eq=saturation=0.90:gamma=1.04:contrast=1.03,vignette=angle=PI/6",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-c:a", "copy", "-movflags", "+faststart", str(graded),
+        ],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    if proc.returncode == 0 and graded.is_file() and graded.stat().st_size > 1000:
+        graded.replace(path)
+    elif graded.is_file():
+        graded.unlink()
