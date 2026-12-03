@@ -27,14 +27,14 @@ def main() -> None:
     ep = json.loads((ROOT / "data" / "episodes" / f"{EPISODE}.json").read_text(encoding="utf-8"))
     work = Path("/tmp/gogo-full-upload")
     video = work / "lesson.mp4"
-    begin(EPISODE, "revise")
+    begin(EPISODE, "match")
     try:
         cues = assemble_talk(ep, video, work, speak=True, wide=True)
         srt = write_srt(cues, work / "lesson.srt")
         photo = lesson_photo(EPISODE)
         title_on = ep.get("title_on_screen") or "How Does a Rocket Fly?"
         thumb = write_lesson_thumb(photo, title_on, work / "thumb.jpg") if photo else None
-        title = f"{title_on} | GoGo Smart Kids | Ages 2-10"
+        title = "How Does a Rocket Fly? Rocket Science for Kids | GoGo Smart Kids | Ages 2-10"
         description = (ep.get("description") or title_on) + "\n\n" + (ep.get("safety") or "")
         video_id, privacy = upload_video(
             video,
@@ -47,10 +47,10 @@ def main() -> None:
             thumbnail=thumb,
         )
     except SystemExit:
-        fail(EPISODE, "revise", "upload refused")
+        fail(EPISODE, "match", "upload refused")
         raise
-    finish(EPISODE, "revise", video_id, privacy, str(video), url=f"https://youtu.be/{video_id}")
-    append_posted(EPISODE, video_id, video, privacy, kind="revise")
+    finish(EPISODE, "match", video_id, privacy, str(video), url=f"https://youtu.be/{video_id}")
+    append_posted(EPISODE, video_id, video, privacy, kind="match")
     print(f"PUBLIC https://youtu.be/{video_id} ({privacy})")
 
 
