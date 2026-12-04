@@ -870,7 +870,7 @@ def main() -> int:
     except Exception as e:
         msg = str(e)
         if "uploadLimitExceeded" in msg or "exceeded the number of videos" in msg:
-            log("UPLOAD_FAILED: YouTube daily upload limit (uploadLimitExceeded). Video kept locally.")
+            log(f"UPLOAD_FAILED: YouTube daily upload limit. {msg[:240]}")
             return 4
         log(f"UPLOAD_FAILED: {type(e).__name__}")
         return 5

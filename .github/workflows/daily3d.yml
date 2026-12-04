@@ -46,6 +46,14 @@ jobs:
           RHUBARB_BINARY: /opt/rhubarb/rhubarb
         run: python -m pipeline.daily3d --skip-browser
 
+      - name: Keep the rendered Short if YouTube refused it
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-short
+          path: out/daily/**/*.mp4
+          if-no-files-found: ignore
+
       - name: Commit posted.csv if it changed
         if: always()
         run: |
