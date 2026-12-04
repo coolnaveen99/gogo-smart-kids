@@ -550,6 +550,19 @@ def write_srt(path: Path, cues: list[tuple[float, float, str]]) -> None:
     path.write_text("\n".join(blocks), encoding="utf-8")
 
 
+def daily_video_path(episode_id: str) -> Path:
+    """The box keeps finished Shorts under /workspace. GitHub runners cannot."""
+    name = f"{episode_id}_1080x1920.mp4"
+    preferred = Path("/workspace/kids-channel/daily") / episode_id / name
+    try:
+        preferred.parent.mkdir(parents=True, exist_ok=True)
+        return preferred
+    except OSError:
+        fallback = ROOT / "out" / "daily" / episode_id / name
+        fallback.parent.mkdir(parents=True, exist_ok=True)
+        return fallback
+
+
 def load_yt_secrets() -> None:
     """Use secrets already in the environment. Fall back to the box files.
 
@@ -804,7 +817,7 @@ def main() -> int:
         log("dry-run complete (no generate, no upload)")
         return 0
 
-    video = Path(f"/workspace/kids-channel/daily/{ep['id']}/{ep['id']}_1080x1920.mp4")
+    video = daily_video_path(ep["id"])
     work = WORK_ROOT / ep["id"]
     if not args.skip_browser and args.renderer == "auto":
         br = dry_run_browser()
