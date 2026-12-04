@@ -1,0 +1,62 @@
+name: GoGo 02:00 IST Short
+
+on:
+  # 02:00 Asia/Kolkata. The box watchdog is not always running, so this
+  # schedule is the run that actually happens.
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: gogo-daily3d
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg, fonts and Rhubarb
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core unzip
+          pip install -r requirements.txt
+          curl -fsSL -o /tmp/rhubarb.zip "$RHUBARB_URL"
+          rm -rf /opt/rhubarb
+          unzip -q /tmp/rhubarb.zip -d /opt/rhubarb-src
+          mv /opt/rhubarb-src/Rhubarb-Lip-Sync-* /opt/rhubarb
+        env:
+          RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+
+      - name: Render and upload the next Short
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          RHUBARB_BINARY: /opt/rhubarb/rhubarb
+        run: python -m pipeline.daily3d --skip-browser
+
+      - name: Commit posted.csv if it changed
+        if: always()
+        run: |
+          set -euo pipefail
+          git add data/posted.csv data/jobs.json data/playlists.json || true
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+            exit 0
+          fi
+          git config user.name "Naveen"
+          git config user.email "coolnaveen99@outlook.com"
+          git commit -m "Record the daily 3D Short as posted."
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push

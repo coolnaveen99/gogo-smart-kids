@@ -551,6 +551,13 @@ def write_srt(path: Path, cues: list[tuple[float, float, str]]) -> None:
 
 
 def load_yt_secrets() -> None:
+    """Use secrets already in the environment. Fall back to the box files.
+
+    GitHub Actions has YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN.
+    The 02:00 box keeps the same values in files. Either one is enough.
+    """
+    if all(os.environ.get(k) for k in ("YT_REFRESH_TOKEN", "YT_CLIENT_ID", "YT_CLIENT_SECRET")):
+        return
     token = (ROOT / ".secrets" / "yt_refresh_token").read_text(encoding="utf-8").strip()
     data = json.loads(Path("/workspace/naveen-daily-shorts/.secrets/client_secret.json").read_text())
     inst = data.get("installed") or data.get("web") or {}
