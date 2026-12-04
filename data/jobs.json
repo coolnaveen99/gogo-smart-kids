@@ -50,5 +50,12 @@
     "qc": "",
     "attempt": 1,
     "started": 1796318128.7985647
+  },
+  "count_more_less:short": {
+    "status": "FAILED",
+    "episode": "count_more_less",
+    "kind": "short",
+    "started": 1796345316.9952464,
+    "error": "upload refused"
   }
 }
