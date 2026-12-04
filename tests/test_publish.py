@@ -84,11 +84,22 @@ class PublishTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 _safe_members(zf)
 
+
+    def test_auto_publish_stays_private_without_a_passing_report(self) -> None:
+        from pipeline.upload import auto_publish
+
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = Path(tmp) / "none.qc.json"
+            self.assertEqual(auto_publish("abc12345678", missing), "private")
+            failed = Path(tmp) / "bad.qc.json"
+            failed.write_text(json.dumps({"ok": False, "error": "loud"}), encoding="utf-8")
+            self.assertEqual(auto_publish("abc12345678", failed), "private")
+
     def test_storyboard_shows_each_step(self) -> None:
         import json as js
         from pipeline.talk3d import write_storyboard
 
-        ep = js.loads((ROOT / "data" / "episodes" / "science_mix_colours.json").read_text(encoding="utf-8"))
+        ep = js.loads((ROOT / "data" / "episodes_retired" / "science_mix_colours.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "storyboard.jpg"
             write_storyboard(ep, dest)

@@ -291,5 +291,51 @@
       "text": "Next time, we will find out how rockets escape Earth's gravity. Subscribe so you don't miss it. Bye!",
       "scene": 6
     }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "Why don't the planets fall into the Sun?",
+      "scene": 1
+    },
+    {
+      "who": "leela",
+      "text": "The Sun's gravity pulls every planet, all the time.",
+      "scene": 1,
+      "point": "Gravity pulls every planet"
+    },
+    {
+      "who": "gokul",
+      "text": "Then why hasn't Earth crashed into it already?",
+      "scene": 2
+    },
+    {
+      "who": "leela",
+      "text": "Because Earth is also moving sideways, very fast.",
+      "scene": 2,
+      "point": "Sideways speed keeps us up"
+    },
+    {
+      "who": "gobika",
+      "text": "Like a ball thrown hard enough to keep missing the ground?",
+      "scene": 3
+    },
+    {
+      "who": "leela",
+      "text": "Yes. That falling and missing is an orbit.",
+      "scene": 3,
+      "point": "An orbit is falling and missing"
+    },
+    {
+      "who": "gokul",
+      "text": "And the Moon and the space station do the same thing.",
+      "scene": 4
+    },
+    {
+      "who": "leela",
+      "text": "Gravity plus sideways speed. That is why they stay up.",
+      "scene": 4,
+      "point": "Gravity + sideways speed"
+    }
   ]
 }

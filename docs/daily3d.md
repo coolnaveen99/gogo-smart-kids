@@ -1,11 +1,13 @@
 # Daily 3D tutorial Short pipeline
 
-A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
-`python -m pipeline.daily3d`. No agent tokens are required.
+The daily Short is run at **02:00 IST** by `.github/workflows/daily3d.yml`
+(`cron: "30 20 * * *"`, 20:30 UTC). The box watchdog is stopped so it
+does not double-run with GitHub. `python -m pipeline.daily3d`. No agent
+tokens are required.
 
 ## What it does
 
-1. Picks the next topic from `data/episodes/*.json` (the 16-series plan)
+1. Picks the next topic from `data/episodes/*.json` (the ages 9-15 bank, `band: teen`)
    that is not already in `data/posted.csv`. It never consumes backlog
    long-form ids such as `ep05`.
 2. Builds a precise spoken script from that topic: the objects in the scene
@@ -23,7 +25,7 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
    outline, key words yellow) in the lower-third left/centre, clear of
    the lower-right Google watermark (left visible, no logo badge). Clip
    audio is muted. No age on screen or in narration.
-5. Upload is private unless `YOUTUBE_PUBLISH_APPROVED=1`, Made for Kids, category 27, English captions, and
+5. Upload starts private, then goes public automatically when the saved quality report passes (`GOGO_AUTO_PUBLISH=0` turns this off). Made for Kids, category 27, English captions, and
    the series playlists. Then `data/posted.csv` is updated and committed
    as **Naveen &lt;coolnaveen99@outlook.com&gt;**.
 
@@ -37,7 +39,7 @@ A box timer at **02:00 IST** runs `tools/run_daily3d.sh`, which calls
 .venv/bin/python -m pipeline.daily3d --dry-run
 
 # Assemble a local preview that is not the 3D cast. These are not uploaded.
-.venv/bin/python -m pipeline.daily3d --renderer stage --skip-browser --skip-upload --episode count_more_less
+.venv/bin/python -m pipeline.daily3d --renderer stage --skip-browser --skip-upload --episode t_sun_scale
 .venv/bin/python -m pipeline.daily3d --renderer kenburns --skip-browser --skip-upload
 
 # One-frame self test of the stage (silence, no YouTube)

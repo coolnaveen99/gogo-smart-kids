@@ -8,6 +8,7 @@ from pathlib import Path
 from pipeline.art import scene_frame, short_frame
 from pipeline.config import (
     BIG_LONG_MAX_S, BIG_LONG_MIN_S, LITTLE_LONG_MAX_S, LITTLE_LONG_MIN_S,
+    TEEN_LONG_MAX_S, TEEN_LONG_MIN_S,
     OUT,
 )
 from pipeline.tts import synthesize, write_srt
@@ -90,7 +91,9 @@ def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
     for item in script["lines"]:
         text = (item.get("text") or "").strip()
         if text:
-            lines.append({"who": item.get("who") or "leela", "text": text, "scene": 1})
+            lines.append({"who": item.get("who") or "leela", "text": text,
+                          "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
+                          "point": item.get("point") or ""})
     out = OUT / f"{ep['id']}_long.mp4"
     assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("title") or ""}, out, work / "talk_long", speak=True, wide=True)
     dur = _probe(out)
@@ -109,7 +112,9 @@ def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
 def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
     from pipeline.talk3d import assemble_talk
     raw = list(script.get("short_lines") or script["lines"][:8])
-    lines = [{"who": item.get("who") or "leela", "text": item.get("text") or "", "scene": 1} for item in raw if (item.get("text") or "").strip()]
+    lines = [{"who": item.get("who") or "leela", "text": item.get("text") or "",
+              "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
+              "point": item.get("point") or ""} for item in raw if (item.get("text") or "").strip()]
     out = OUT / f"{ep['id']}_short.mp4"
     assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("short_title") or ep.get("title") or ""}, out, work / "talk_short", speak=True)
     return out, _probe(out)
@@ -118,6 +123,8 @@ def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
 def duration_ok(kind: str, seconds: float, band: str = "big") -> bool:
     if kind == "short":
         return 20 <= seconds <= 60
+    if band == "teen":
+        return TEEN_LONG_MIN_S - 15 <= seconds <= TEEN_LONG_MAX_S + 15
     if band == "little":
         return LITTLE_LONG_MIN_S - 15 <= seconds <= LITTLE_LONG_MAX_S + 15
     return BIG_LONG_MIN_S - 15 <= seconds <= BIG_LONG_MAX_S + 15

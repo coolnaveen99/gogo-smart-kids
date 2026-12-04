@@ -25,8 +25,28 @@ of that channel. Do not upload kids videos to Naveen Daily.
   Hindi caption files can be added later under `data/captions/` — full
   lesson translations are not auto-invented here.
 
-The first seven episode scripts are pre-written in `data/scripts/`.
-The thirty-episode backlog is in `data/episodes.json`.
+The first long ages 9-15 script is `data/scripts/t_long_orbits.json`.
+The long-form backlog is in `data/episodes.json`. Kindergarten scripts
+and Shorts live in `data/scripts_retired/` and `data/episodes_retired/`.
+
+## Ages 9-15 (from 3 Dec 2026)
+
+The channel now teaches Class 4 to 10. Kindergarten topics (ABC, colours,
+counting, basic shapes) are retired, so neither the 2 AM Short nor the
+5 PM long video can pick them. New episodes use `"band": "teen"` and a
+`"theme"` (`space`, `lab`, `board`, `tech`, `body`, `nature`, `quiz`, `code`).
+
+The teen look (`pipeline/look.py`) is used only when `band` is `teen`.
+It draws a topic background in code, moves the camera (slow push-in and
+drift), frames the cast as a medium shot with the speaker biggest, adds
+idle and talking bob, and slides each line's `"point"` onto a key-point
+board. Other lessons still use the classroom close-up renderer.
+Voice rates stay at the natural Indian-English settings (about -6% to -8%).
+
+A long script is checked with the long rules (no 22-word or repeat limit).
+**Auto-publish:** after upload, a video goes public only if its saved quality
+report (`*.qc.json`) passed; otherwise it stays private. Set
+`GOGO_AUTO_PUBLISH=0` to keep everything private.
 
 ## Run locally
 
@@ -35,8 +55,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 # also needs ffmpeg on your PATH
 
-python -m pipeline.run --episode ep01 --skip-upload
-# files land in out/ep01_long.mp4, out/ep01_short.mp4, out/ep01_en.srt
+python -m pipeline.run --episode t_long_orbits --skip-upload
+# files land in out/t_long_orbits_long.mp4, out/t_long_orbits_short.mp4, out/t_long_orbits_en.srt
 ```
 
 ## YouTube authorization (required before any upload)

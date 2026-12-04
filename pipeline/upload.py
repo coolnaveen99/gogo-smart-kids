@@ -293,3 +293,54 @@ def upload_video(
                 print(f"WARNING: captions failed: HTTP {code}")
     _set_thumbnail(youtube, video_id, thumbnail)
     return video_id, confirmed
+
+
+def auto_publish_enabled() -> bool:
+    """Naveen asked for fully automatic posting. GOGO_AUTO_PUBLISH=0 turns it off."""
+    return os.environ.get("GOGO_AUTO_PUBLISH", "1").strip().lower() not in ("0", "false", "no")
+
+
+def auto_publish(video_id: str, qc_path: Path) -> str:
+    """Make an upload public only when its saved quality report passed. Returns the privacy now set."""
+    import json as _json
+
+    try:
+        report = _json.loads(Path(qc_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        print(f"Auto-publish skipped: no readable quality report at {qc_path}")
+        return "private"
+    if not report.get("ok"):
+        print(f"Auto-publish skipped: quality report failed ({report.get('error')})")
+        return "private"
+    if not auto_publish_enabled():
+        print("Auto-publish is off (GOGO_AUTO_PUBLISH=0); left private")
+        return "private"
+    youtube = client()
+    assert_gogo_channel(youtube)
+    youtube.videos().update(
+        part="status",
+        body={"id": video_id, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": True, "embeddable": True}},
+    ).execute()
+    print(f"Quality report passed; https://youtu.be/{video_id} is now public")
+    return "public"
+
+
+def add_to_playlists(video_id: str, names: list[str]) -> None:
+    import json as _json
+    from pipeline.config import DATA
+
+    stored = _json.loads((DATA / "playlists.json").read_text(encoding="utf-8"))
+    youtube = client()
+    for name in names:
+        pid = stored.get(name)
+        if not pid:
+            print(f"playlist not found: {name}")
+            continue
+        try:
+            youtube.playlistItems().insert(
+                part="snippet",
+                body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+            ).execute()
+            print(f"added to {name}")
+        except HttpError as exc:
+            print(f"playlist add failed {name}: HTTP {getattr(getattr(exc, 'resp', None), 'status', None)}")

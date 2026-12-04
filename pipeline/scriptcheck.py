@@ -5,7 +5,7 @@ import re
 
 SPEAKERS = {"leela", "gobika", "gokul"}
 RISKY = ("pour", "chemical", "heat", "flame", "cut ")
-BANDS = {"little", "big", "both"}
+BANDS = {"little", "big", "both", "teen"}
 
 
 class ScriptError(RuntimeError):
@@ -24,7 +24,7 @@ def validate_episode(ep: dict) -> None:
         errors.append("missing lines or scenes")
     band = ep.get("band")
     if band and band not in BANDS:
-        errors.append("band must be little, big, or both")
+        errors.append("band must be little, big, both, or teen")
     if errors:
         raise ScriptError((episode or "episode") + ": " + "; ".join(errors))
 

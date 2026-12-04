@@ -673,17 +673,65 @@ def render_frame(
     return _caption(frame, words if words else [], now, title if not wide else "")
 
 
+def render_frame_teen(
+    now: float,
+    speaker: str,
+    shape: str,
+    words: list[Word],
+    title: str,
+    wide: bool,
+    open_amount: float | None,
+    theme: str,
+    scene: int,
+    points: list[tuple[str, float]],
+) -> np.ndarray:
+    """Ages 9-15 look: topic background with camera motion, big cast, key-point board."""
+    from pipeline import look
+
+    frame = look.camera(theme, wide, now, scene)
+    frame = look.board(frame, title, points, now, theme, wide)
+    height, width = frame.shape[:2]
+    if speaker not in ("gobika", "gokul", "leela"):
+        speaker = "leela"
+    amount = 0.0 if shape == "rest" else (0.62 if open_amount is None else max(0.0, min(0.75, open_amount)))
+    for i, (name, cx, top, body) in enumerate(look.slots(wide, height, width, speaker)):
+        sprite = _sprite(name, "rest", body)
+        talking = name == speaker
+        if talking and amount > 0.04 and shape != "rest":
+            sprite = _cover_mouth(sprite, _lip_sprite(name, shape, body))
+        # Idle breathing for everyone, a livelier bob and sway for the speaker.
+        bob = math.sin(now * 2.2 + i * 1.7) * (14 if talking else 6)
+        sway = math.sin(now * 1.3 + i) * (10 if talking else 4)
+        if talking:
+            bob -= abs(math.sin(now * 5.0)) * 10 * min(1.0, amount * 2)
+        x = int(cx - sprite.shape[1] / 2 + sway)
+        y = int(top + bob)
+        _paste(frame, sprite, x, y)
+    # Use the existing classroom caption style; do not change _caption.
+    return _caption(frame, words if words else [], now, title if not wide else "")
+
+
 def write_storyboard(ep: dict, dest: Path) -> Path:
     """One still for each step, so the lesson can be checked before the full render."""
     objs = objects_of(ep)
     title = ep.get("title_on_screen") or ep.get("title") or ""
     acts = (0, 1, 2, 4) if objs else (0,)
     tiles = []
+    teen = ep.get("band") == "teen"
+    theme = str(ep.get("theme") or "board")
+    spoken = [l for l in (ep.get("lines") or []) if (l.get("text") or "").strip()]
+    demo_pts = [(l.get("point") or "", 0.0) for l in spoken if l.get("point")]
     for act in acts:
-        frame = render_frame(
-            0.3, "gobika" if act else "leela", "rest", [], title, False,
-            act=act, act_t=0.85, episode_id=str(ep.get("id") or ""), objects=objs,
-        )
+        if teen:
+            frame = render_frame_teen(
+                0.3, "gobika" if act else "leela", "rest", [], title, False,
+                None, theme, 1, demo_pts[:3],
+            )
+        else:
+            frame = render_frame(
+                0.3, "gobika" if act else "leela", "rest", [], title, False,
+                act=act, act_t=0.85, episode_id=str(ep.get("id") or ""), objects=objs,
+            )
         tiles.append(Image.fromarray(frame).resize((270, 480), Image.Resampling.LANCZOS))
     sheet = Image.new("RGB", (270 * len(tiles), 480))
     for index, tile in enumerate(tiles):
@@ -700,7 +748,8 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     validate_episode(ep)
     if ep.get("scenes"):
         ep["lines"] = precise_lines(ep)
-    validate_script(ep, short=True)
+    # Short rules (22 words a line, no repeats) apply to Shorts only.
+    validate_script(ep, short=not wide)
     write_storyboard(ep, work / "storyboard.jpg")
     cues, voice, duration = build_read(ep, work, speak=speak, fit=not wide)
     transcript = " ".join(c["text"] for c in cues)
@@ -730,6 +779,14 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     assert proc.stdin is not None
     title = ep.get("title_on_screen") or ep.get("title") or ""
+    teen = ep.get("band") == "teen"
+    theme = str(ep.get("theme") or "board")
+    spoken = [l for l in ep.get("lines") or [] if (l.get("text") or "").strip()]
+    point_at: list[tuple[str, float, int]] = []
+    for idx, cue in enumerate(cues):
+        pt = (spoken[idx].get("point") if idx < len(spoken) else None) or ""
+        if pt:
+            point_at.append((pt, float(cue["start"]), int(cue.get("scene") or 1)))
     try:
         for i in range(nframes):
             now = i / FPS
@@ -749,6 +806,11 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
             act = int((cue or {}).get("act") or 0)
             span = max(0.2, float((cue or {}).get("end") or 1) - float((cue or {}).get("start") or 0))
             act_t = 0.0 if cue is None else max(0.0, min(1.0, (now - float(cue["start"])) / span))
+            if teen:
+                pts = [(p, t) for p, t, sc in point_at if sc == scene and t <= now + 0.01]
+                frame = render_frame_teen(now, speaker, shape, words, title, wide, amount, theme, scene, pts)
+                proc.stdin.write(np.ascontiguousarray(frame).tobytes())
+                continue
             label = prop_label(ep, scene) if photo else ""
             frame = render_frame(
                 now, speaker, shape, words, title, wide,

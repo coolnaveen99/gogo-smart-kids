@@ -108,7 +108,7 @@ class LessonScriptTests(unittest.TestCase):
         import json
         from pipeline.lessonscript import precise_lines
 
-        ep = json.loads((ROOT / "data" / "episodes" / "science_mix_colours.json").read_text(encoding="utf-8"))
+        ep = json.loads((ROOT / "data" / "episodes_retired" / "science_mix_colours.json").read_text(encoding="utf-8"))
         lines = precise_lines(ep)
         text = " ".join(line["text"] for line in lines)
         self.assertIn("yellow and blue paint", text)
@@ -229,7 +229,7 @@ class LessonScriptTests(unittest.TestCase):
         import json
         from pipeline.witness import steps_look_different
 
-        ep = json.loads((ROOT / "data" / "episodes" / "science_mix_colours.json").read_text(encoding="utf-8"))
+        ep = json.loads((ROOT / "data" / "episodes_retired" / "science_mix_colours.json").read_text(encoding="utf-8"))
         self.assertIsNone(steps_look_different(ep))
         self.assertIsNone(steps_look_different({"id": "talk", "lines": [{"who": "leela", "text": "Hello"}]}))
 
@@ -265,7 +265,7 @@ class LessonScriptTests(unittest.TestCase):
         from pipeline.lessonscript import precise_lines
         from pipeline.render import duration_ok
 
-        ep = json.loads((ROOT / "data" / "episodes" / "rocket_lab_01.json").read_text(encoding="utf-8"))
+        ep = json.loads((ROOT / "data" / "episodes_retired" / "rocket_lab_01.json").read_text(encoding="utf-8"))
         text = " ".join(line["text"] for line in precise_lines(ep))
         self.assertIn("Push its own gas", text)
         self.assertNotIn("yes, or no", text.lower())
@@ -276,7 +276,7 @@ class LessonScriptTests(unittest.TestCase):
         import json
         from pipeline.lessonscript import precise_lines
 
-        ep = json.loads((ROOT / "data" / "episodes" / "rocket_lab_01.json").read_text(encoding="utf-8"))
+        ep = json.loads((ROOT / "data" / "episodes_retired" / "rocket_lab_01.json").read_text(encoding="utf-8"))
         self.assertIn("rocket", precise_lines(ep)[0]["text"].lower())
 
     def test_the_rocket_picture_matches_the_words(self):
@@ -285,7 +285,7 @@ class LessonScriptTests(unittest.TestCase):
         from pipeline.bench import draw_rocket
         from pipeline.lessonscript import precise_lines
 
-        ep = json.loads((ROOT / "data" / "episodes" / "rocket_lab_01.json").read_text(encoding="utf-8"))
+        ep = json.loads((ROOT / "data" / "episodes_retired" / "rocket_lab_01.json").read_text(encoding="utf-8"))
         lines = precise_lines(ep)
         text = " ".join(line["text"] for line in lines)
         self.assertIn("Air goes out", text)
@@ -335,6 +335,40 @@ class LessonScriptTests(unittest.TestCase):
                 if len(line["text"].split()) > 22:
                     too_long.append(f"{ep['id']}: {line['text']}")
         self.assertEqual(too_long, [])
+
+
+    def test_teen_look_is_large_and_moves(self):
+        import json
+        from pipeline.talk3d import render_frame_teen, write_storyboard
+
+        ep = json.loads((ROOT / "data" / "episodes" / "t_sun_scale.json").read_text(encoding="utf-8"))
+        a = render_frame_teen(0.4, "leela", "rest", [], ep["title_on_screen"], False, None, "space", 1, [("1.3 million Earths", 0.0)])
+        b = render_frame_teen(1.8, "gokul", "Ah", [], ep["title_on_screen"], False, 0.5, "space", 1, [("1.3 million Earths", 0.0)])
+        self.assertEqual(a.shape[1], 1080)
+        self.assertEqual(a.shape[0], 1920)
+        # The speaker is a close medium shot, so a large share of the frame is not the background.
+        mid = a[int(a.shape[0] * 0.45):int(a.shape[0] * 0.90), :, :]
+        self.assertGreater(float(mid.std()), 18)
+        # Camera drift plus bob means two times are not the same picture.
+        self.assertGreater(float(abs(a.astype("int16") - b.astype("int16")).mean()), 2.0)
+        dest = Path("/tmp/gogo-teen-storyboard.jpg")
+        write_storyboard(ep, dest)
+        self.assertTrue(dest.is_file() and dest.stat().st_size > 1000)
+
+    def test_teen_long_script_skips_short_line_limits(self):
+        import json
+        from pipeline.scriptcheck import ScriptError, validate_episode, validate_script
+        from pipeline.render import duration_ok
+
+        script = json.loads((ROOT / "data" / "scripts" / "t_long_orbits.json").read_text(encoding="utf-8"))
+        validate_episode(script)
+        validate_script(script, short=False)
+        with self.assertRaises(ScriptError):
+            validate_script(script, short=True)
+        validate_script({"id": "t_long_orbits", "lines": script["short_lines"]}, short=True)
+        self.assertTrue(duration_ok("long", 7 * 60, "teen"))
+        self.assertFalse(duration_ok("long", 20 * 60, "teen"))
+
 
 
 if __name__ == "__main__":

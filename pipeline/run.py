@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     except ScriptError as exc:
         raise SystemExit(f"Refusing to render: {exc}") from exc
     # merge script title/safety onto episode metadata
-    for k in ("title", "youtube_title", "description", "safety", "teaser", "board", "short_title"):
+    for k in ("title", "youtube_title", "description", "safety", "teaser", "board", "short_title", "band", "theme", "playlists", "tags", "title_on_screen"):
         if script.get(k):
             ep[k] = script[k]
     print(f"Episode {ep['id']}: {ep['title']} ({word_count(script)} words)")
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Skipping upload: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN are not set.")
         do_upload = False
     if do_upload:
-        tags = ["GoGo Smart Kids", "for kids", "ages 2-10", "preschool", "kids learning", ep.get("band") or "kids", ep.get("subject") or "learning", "Ms. Leela", "Gobika", "Gokul Raam"]
+        tags = ep.get("tags") or ["GoGo Smart Kids", "for kids", "ages 2-10", "preschool", "kids learning", ep.get("band") or "kids", ep.get("subject") or "learning", "Ms. Leela", "Gobika", "Gokul Raam"]
         from pipeline.lessonscript import lesson_photo
         from pipeline.upload import write_lesson_thumb
         thumb = None
@@ -131,6 +131,8 @@ def main(argv: list[str] | None = None) -> int:
             except SystemExit:
                 fail(ep["id"], "long", "upload refused")
                 raise
+            privacy = up.auto_publish(vid, long_path.with_suffix(".qc.json"))
+            up.add_to_playlists(vid, ep.get("playlists") or ["All Episodes | GoGo Smart Kids"])
             finish(ep["id"], "long", vid, privacy, str(long_path.relative_to(ROOT)), url=f"https://youtu.be/{vid}", channel_id=CHANNEL_ID, qc=str(long_path.with_suffix(".qc.json")))
             record(ep["id"], "long", vid, privacy, str(long_path.relative_to(ROOT)))
         if short_path:
@@ -141,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
             except SystemExit:
                 fail(ep["id"], "short", "upload refused")
                 raise
+            privacy = up.auto_publish(vid, short_path.with_suffix(".qc.json"))
             finish(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)), url=f"https://youtu.be/{vid}", channel_id=CHANNEL_ID, qc=str(short_path.with_suffix(".qc.json")))
             record(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)))
     else:

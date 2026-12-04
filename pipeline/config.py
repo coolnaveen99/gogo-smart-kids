@@ -44,6 +44,7 @@ GAP_MINUTES = 25
 # Long-form length depends on the age band (see duration_ok).
 LITTLE_LONG_MIN_S, LITTLE_LONG_MAX_S = 5 * 60, 8 * 60
 BIG_LONG_MIN_S, BIG_LONG_MAX_S = 8 * 60, 12 * 60
+TEEN_LONG_MIN_S, TEEN_LONG_MAX_S = 4 * 60, 10 * 60
 LONG_MIN_S, LONG_MAX_S = BIG_LONG_MIN_S, BIG_LONG_MAX_S
 SHORT_MIN_S, SHORT_MAX_S = 30, 40
 
@@ -76,8 +77,8 @@ FONT_REG = FONTS / "Poppins-Regular.ttf"
 FONT_BOLD = FONTS / "Poppins-Bold.ttf"
 
 DESCRIPTION_FOOTER = (
-    "\n\nGoGo Smart Kids — for kids, ages 2 to 10 (pre-school to Class 5). "
-    "Gobika, Gokul Raam and Ms. Leela teach little learners and bigger kids, one idea at a time.\n"
+    "\n\nGoGo Smart Kids — science, maths and how things work for ages 9 to 15 (Class 4 to 10). "
+    "Gobika, Gokul Raam and Ms. Leela explain one big idea at a time.\n"
     "Try science projects only with an adult. Characters and scenes are illustrated; "
     "narration is text-to-speech.\n"
     "https://www.youtube.com/@gogosmartkids"
