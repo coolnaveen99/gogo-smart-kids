@@ -240,12 +240,16 @@ class LessonScriptTests(unittest.TestCase):
 
         words = [Word("circle", 0.2, 0.8, "ee")]
         frame = render_frame(0.4, "leela", "rest", words, "", False)
-        gold = (frame[:, :, 0] > 230) & (frame[:, :, 1] > 180) & (frame[:, :, 1] < 240) & (frame[:, :, 2] < 90)
+        band = frame[int(frame.shape[0] * 0.62): int(frame.shape[0] * 0.80)]
+        gold = (band[:, :, 0] > 230) & (band[:, :, 1] > 180) & (band[:, :, 1] < 240) & (band[:, :, 2] < 90)
         self.assertGreater(int(gold.sum()), 20)
-        # The word sits on the classroom, not on a black box.
+        # The spoken word sits on a dark rounded plate so it stays readable on the floor.
         ys, xs = gold.nonzero()
-        above = frame[max(0, int(ys.min()) - 30), int(xs[len(xs) // 2])]
-        self.assertGreater(int(above.sum()), 40)
+        row = int(frame.shape[0] * 0.62) + int(ys.min())
+        cx = int(xs.mean())
+        plate = frame[row - 16: row - 4, max(0, cx - 30): cx + 30]
+        self.assertGreater(int(plate.size), 0)
+        self.assertLess(float(plate.mean()), 80)
 
     def test_the_pour_changes_the_plate(self):
         from pipeline.talk3d import render_frame
@@ -337,7 +341,36 @@ class LessonScriptTests(unittest.TestCase):
         self.assertEqual(too_long, [])
 
 
+    def test_wide_frame_shows_the_classroom_not_just_the_floor(self):
+        from pipeline.talk3d import render_frame
+
+        frame = render_frame(0.5, "leela", "rest", [], "", True)
+        top = frame[:360]
+        # The chalkboard is a mid green. A floor-only crop has almost none of it.
+        board = (
+            (top[:, :, 1] > top[:, :, 0] + 15)
+            & (top[:, :, 1] > top[:, :, 2] + 10)
+            & (top[:, :, 1] > 55)
+            & (top[:, :, 1] < 160)
+        )
+        self.assertGreater(int(board.sum()), 4000)
+
+    def test_contact_shadow_is_soft_not_a_black_oval(self):
+        import numpy as np
+        from pipeline.talk3d import _shadow
+
+        canvas = np.full((200, 400, 3), 200, dtype=np.uint8)
+        _shadow(canvas, 200, 100, 50)
+        dark = canvas.mean(axis=2)
+        # The umbra is darker than the floor, but a blur means many mid-grey pixels.
+        self.assertLess(float(dark.min()), 160)
+        mid = ((dark > 80) & (dark < 170)).sum()
+        solid = (dark < 40).sum()
+        self.assertGreater(int(mid), 200)
+        self.assertLess(int(solid), 80)
+
     def test_teen_episodes_use_the_classroom_renderer(self):
+
         import json
         from pipeline.talk3d import render_frame, write_storyboard
 

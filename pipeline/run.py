@@ -67,6 +67,62 @@ def word_count(script: dict) -> int:
     return sum(len((l.get("text") or "").split()) for l in script.get("lines") or [])
 
 
+def _publish_language(ep: dict, script: dict, work: Path, do_upload: bool, kind: str, lang_arg: str) -> None:
+    from pipeline.i18n import apply_translation, language_by_code, language_for
+    from pipeline.render import duration_ok, render_long, render_short
+    from pipeline import upload as up
+    from pipeline.config import CHANNEL_ID
+    from pipeline.state import begin, fail, finish
+
+    lang = language_for() if lang_arg in (None, "", "auto") else language_by_code(lang_arg)
+    loc = apply_translation(ep, script, lang, kind=kind)
+    print(f"Language {kind} {lang['name']} ({lang['code']}): {loc.get('short_title') or loc.get('title')}")
+    sub = work / lang["code"] / kind
+    sub.mkdir(parents=True, exist_ok=True)
+    if kind == "long":
+        path, srt, dur = render_long(loc, loc, sub)
+        print(f"Language long {path} {dur:.1f}s  ok={duration_ok('long', dur, loc.get('band') or 'big')}")
+    else:
+        path, dur = render_short(loc, loc, sub)
+        srt = path.with_name(path.stem.replace("_short", "_en") + ".srt")
+        cues_path = sub / f"talk_short_{lang['code']}" / "cues.json"
+        from pipeline.tts import write_srt
+        if cues_path.is_file():
+            data = json.loads(cues_path.read_text(encoding="utf-8"))
+            write_srt(data.get("cues") or [], srt)
+        else:
+            srt = None
+        print(f"Language short {path} {dur:.1f}s  ok={duration_ok('short', dur, loc.get('band') or 'big')}")
+    if not do_upload:
+        return
+    if not up.has_secrets():
+        print("Skipping language upload: YouTube secrets are not set.")
+        return
+    tags = loc.get("tags") or ep.get("tags") or ["GoGo Smart Kids"]
+    thumb = None
+    posted_kind = f"{kind}_{lang['code']}"
+    begin(ep["id"], posted_kind)
+    try:
+        vid, privacy = up.upload_video(
+            path,
+            (loc.get("youtube_title") if kind == "long" else loc.get("short_title") or loc.get("youtube_title") or loc.get("title"))[:100],
+            loc.get("description") or loc.get("title") or "",
+            tags,
+            srt=srt,
+            is_short=(kind == "short"),
+            thumbnail=thumb,
+        )
+    except SystemExit:
+        fail(ep["id"], posted_kind, "upload refused")
+        raise
+    privacy = up.auto_publish(vid, path.with_suffix(".qc.json"))
+    if kind == "long":
+        up.add_to_playlists(vid, loc.get("playlists") or ["All Episodes | GoGo Smart Kids"])
+    finish(ep["id"], posted_kind, vid, privacy, str(path.relative_to(ROOT)), url=f"https://youtu.be/{vid}", channel_id=CHANNEL_ID, qc=str(path.with_suffix(".qc.json")))
+    record(ep["id"], posted_kind, vid, privacy, str(path.relative_to(ROOT)))
+    print(f"Uploaded language {kind} https://youtu.be/{vid} ({privacy})")
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--episode", help="Episode id such as ep01")
@@ -74,6 +130,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--upload", action="store_true", help="Upload if secrets exist (still private)")
     p.add_argument("--short-only", action="store_true")
     p.add_argument("--long-only", action="store_true")
+    p.add_argument("--with-language", action="store_true", help="Also render today's Indian-language version")
+    p.add_argument("--language", default="auto", help="Language code, or auto for the daily rotation")
     args = p.parse_args(argv)
 
     ep = next_episode(args.episode)
@@ -148,6 +206,14 @@ def main(argv: list[str] | None = None) -> int:
             record(ep["id"], "short", vid, privacy, str(short_path.relative_to(ROOT)))
     else:
         print("Render only. No upload.")
+
+    if args.with_language:
+        # Counterpart only: long-only jobs add a language long; short-only jobs
+        # add a language Short. That keeps the two daily workflows at 4 uploads.
+        if not args.short_only:
+            _publish_language(ep, script, work, do_upload, "long", args.language)
+        if not args.long_only:
+            _publish_language(ep, script, work, do_upload, "short", args.language)
     return 0
 
 

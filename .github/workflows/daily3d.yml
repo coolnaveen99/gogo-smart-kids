@@ -17,7 +17,7 @@ permissions:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
 
@@ -38,13 +38,13 @@ jobs:
         env:
           RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
 
-      - name: Render and upload the next Short
+      - name: Render and upload the next English Short and today's language Short
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           RHUBARB_BINARY: /opt/rhubarb/rhubarb
-        run: python -m pipeline.daily3d --skip-browser
+        run: python -m pipeline.daily3d --skip-browser --with-language
 
       - name: Keep the rendered Short if YouTube refused it
         if: always()

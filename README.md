@@ -112,3 +112,20 @@ this repo stays public so GitHub Actions minutes stay free.
 Poppins fonts are under the SIL Open Font License (see `assets/fonts/OFL.txt`).
 Character and logo art in `assets/` is for this channel. Do not put
 OAuth tokens or client secrets in git.
+
+## Daily Indian-language version
+
+Each day the channel also publishes one Short and one long video in a rotating
+Indian language, voiced with free `edge-tts` Indian Neural voices. The
+languages cycle Tamil, Hindi, Telugu, Kannada, Malayalam, Bengali, Marathi,
+Gujarati and Urdu, starting 6 December 2026 with Tamil.
+
+The spoken script, title and description are translated (files under
+`data/i18n/`). On-screen captions and the YouTube subtitle track stay English.
+No translated subtitle track is uploaded.
+
+To stay inside YouTube's four-upload daily quota, the 2:00 AM IST job posts
+the English Short plus that day's language Short, and the 5:00 PM IST job
+posts the English long plus that day's language long. The afternoon job no
+longer uploads an English Short of the long episode (the morning job already
+posts the day's English Short).

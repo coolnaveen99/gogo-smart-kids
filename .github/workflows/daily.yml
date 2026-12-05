@@ -47,7 +47,7 @@ jobs:
         env:
           RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
 
-      - name: Render long video and Short
+      - name: Render English long and today's language long
         id: run
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -65,6 +65,10 @@ jobs:
           else
             ARGS+=(--upload)
           fi
+          # English long only (the 2 AM job already posts the English Short).
+          # --with-language adds the language long of the same episode.
+          # Together with the morning English+language Shorts that is 4 uploads.
+          ARGS+=(--long-only --with-language)
           python -m pipeline.run "${ARGS[@]+"${ARGS[@]}"}"
 
       - name: Commit posted.csv if it changed
