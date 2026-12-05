@@ -75,14 +75,14 @@
     "status": "UPLOADED",
     "episode": "t_long_orbits",
     "kind": "long",
-    "video_id": "cpVnp1SnkDo",
+    "video_id": "oqMD7walYYI",
     "privacy": "public",
-    "url": "https://youtu.be/cpVnp1SnkDo",
+    "url": "https://youtu.be/oqMD7walYYI",
     "channel_id": "UCPuF9N6npxcGVcYZUfb4e4w",
     "path": "out/t_long_orbits_long.mp4",
-    "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/t_long_orbits_long.qc.json",
-    "attempt": 1,
-    "started": 1796474722.6027474
+    "qc": "",
+    "replaced": "cpVnp1SnkDo",
+    "attempt": 2
   },
   "t_long_orbits:short": {
     "status": "UPLOADED",

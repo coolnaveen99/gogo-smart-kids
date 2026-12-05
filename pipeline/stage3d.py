@@ -261,25 +261,31 @@ def build_read(ep: dict, work: Path, *, speak: bool, fit: bool = True) -> tuple[
     """Return cues, mixed voice wav, duration. Each cue has start, end, text, who, scene, words."""
     work.mkdir(parents=True, exist_ok=True)
     lines = list(ep.get("lines") or [])
+    voices = ep.get("voices") if isinstance(ep.get("voices"), dict) else VOICES
     pieces: list[dict] = []
     for i, line in enumerate(lines):
-        text = (line.get("text") or "").strip()
-        if not text:
+        spoken = (line.get("text") or "").strip()
+        if not spoken:
             continue
+        caption = (line.get("caption") or spoken).strip()
         who = line.get("who") or "leela"
         if speak:
             mp3 = work / f"line_{i:02d}.mp3"
-            rel, dur = read_line(text, VOICES.get(who) or VOICES["leela"], mp3)
+            rel, dur = read_line(spoken, voices.get(who) or voices.get("leela") or VOICES["leela"], mp3)
             wav = work / f"line_{i:02d}.wav"
             _to_wav(mp3, wav)
         else:
-            dur = max(0.9, 0.36 * len(text.split()))
-            rel = even_words(text, dur)
+            dur = max(0.9, 0.36 * len(spoken.split()))
+            rel = even_words(spoken, dur)
             wav = work / f"line_{i:02d}.wav"
             _silence(wav, dur)
+        # On-screen words and the SRT stay English even when the voice is not.
+        if caption != spoken:
+            rel = even_words(caption, dur)
         pieces.append({
             "who": who,
-            "text": text,
+            "text": caption,
+            "spoken": spoken,
             "scene": int(line.get("scene") or min(i + 1, 8)),
             "act": int(line.get("act") or 0),
             "dur": dur,
@@ -300,11 +306,14 @@ def build_read(ep: dict, work: Path, *, speak: bool, fit: bool = True) -> tuple[
         _silence(sil, lead)
         parts.append(sil)
     for i, piece in enumerate(pieces):
-        rel = with_script_tokens(piece["text"], piece["rel"])
+        rel = piece["rel"]
+        if not (piece.get("spoken") and piece["spoken"] != piece["text"]):
+            rel = with_script_tokens(piece["text"], rel)
         words = shift_words(rel, cursor)
         cues.append({
             "who": piece["who"],
             "text": piece["text"],
+            "spoken": piece.get("spoken") or piece["text"],
             "scene": piece["scene"],
             "act": int(piece.get("act") or 0),
             "start": cursor,

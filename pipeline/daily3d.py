@@ -614,7 +614,7 @@ def _lesson_thumb(ep: dict) -> Path | None:
         return None
 
 
-def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
+def upload_episode(ep: dict, video: Path, srt: Path | None, *, kind: str = "short") -> str:
     load_yt_secrets()
     sys.path.insert(0, str(ROOT))
     from pipeline.config import CHANNEL_ID
@@ -625,15 +625,15 @@ def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
     title = (ep.get("youtube_title") or ep.get("title_on_screen") or ep["id"])[:140]
     desc = (ep.get("description") or "") + "\n\n" + (ep.get("safety") or "") + "\n\n#shorts\n"
     tags = (ep.get("tags") or ["GoGo Smart Kids", "Ages 2-10", "shorts", "kids"])[:20]
-    begin(ep["id"], "short")
+    begin(ep["id"], kind)
     try:
         video_id, privacy = upload_video(video, title, desc, tags, is_short=True, srt=srt, thumbnail=_lesson_thumb(ep))
     except (SystemExit, Exception):
-        fail(ep["id"], "short", "upload refused")
+        fail(ep["id"], kind, "upload refused")
         raise
     from pipeline.upload import auto_publish
     privacy = auto_publish(video_id, video.with_suffix(".qc.json"))
-    finish(ep["id"], "short", video_id, privacy, str(video), url=f"https://youtu.be/{video_id}", channel_id=CHANNEL_ID, qc=str(video.with_suffix(".qc.json")))
+    finish(ep["id"], kind, video_id, privacy, str(video), url=f"https://youtu.be/{video_id}", channel_id=CHANNEL_ID, qc=str(video.with_suffix(".qc.json")))
     log(f"uploaded https://youtu.be/{video_id} ({privacy})")
     wanted_names = ep.get("playlists") or ["GoGo Smart Kids Shorts", "All Episodes | GoGo Smart Kids"]
     stored = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}
@@ -663,7 +663,7 @@ def upload_episode(ep: dict, video: Path, srt: Path | None) -> str:
             log(f"added to {name} ({pid})")
         except Exception as e:
             log(f"playlist add failed {name}: {type(e).__name__}")
-    append_posted(ep["id"], video_id, video, privacy)
+    append_posted(ep["id"], video_id, video, privacy, kind=kind)
     return video_id
 
 
@@ -778,13 +778,38 @@ def load_spoken_cues(path: Path) -> list[tuple[float, float, str]]:
         return []
 
 
+def render_language_short(ep: dict, lang_arg: str = "auto") -> tuple:
+    """Render today's Indian-language Short of the same episode. English SRT only."""
+    from pipeline.i18n import language_by_code, language_for, apply_translation
+    from pipeline.render import render_short
+    from pipeline.tts import write_srt as write_timed_srt
+
+    lang = language_for() if lang_arg in (None, "", "auto") else language_by_code(lang_arg)
+    loc = apply_translation(ep, ep, lang, kind="short")
+    work = WORK_ROOT / ep["id"] / lang["code"]
+    work.mkdir(parents=True, exist_ok=True)
+    video, dur = render_short(loc, loc, work)
+    log(f"language short {lang['name']} {video} {dur:.1f}s")
+    srt = work / f"{ep['id']}_en_{lang['code']}.srt"
+    cues_path = work / f"talk_short_{lang['code']}" / "cues.json"
+    cues = load_spoken_cues(cues_path) if cues_path.is_file() else []
+    if cues:
+        write_srt(srt, cues)
+    else:
+        write_timed_srt([], srt)
+    return video, srt, loc, lang, dur
+
+
 def main() -> int:
+
     parser = argparse.ArgumentParser(description="GoGo Smart Kids daily 3D Short pipeline")
     parser.add_argument("--test", action="store_true", help="Run non-browser tests and a Ken Burns assemble")
     parser.add_argument("--dry-run", action="store_true", help="Pick topic, probe browser, do not generate or upload")
     parser.add_argument("--skip-browser", action="store_true", help="Skip Flow/Gemini browser generation")
     parser.add_argument("--skip-upload", action="store_true", help="Assemble only, do not upload")
     parser.add_argument("--episode", help="Build this episode id instead of picking next")
+    parser.add_argument("--with-language", action="store_true", help="Also render today's Indian-language Short")
+    parser.add_argument("--language", default="auto", help="Language code, or auto for the daily rotation")
     parser.add_argument(
         "--renderer",
         choices=["auto", "talk3d", "stage", "kenburns"],
@@ -831,9 +856,25 @@ def main() -> int:
         log("not uploading; only the 3D cast is allowed")
         return 2
 
+    lang_video = lang_srt = loc_ep = lang = None
+    lang_error = None
+    if args.with_language:
+        from pipeline.i18n import language_rotation_enabled
+        if not language_rotation_enabled():
+            log("Language rotation is off (set GOGO_LANGUAGE_ROTATION=1 to enable). Skipping.")
+        else:
+            try:
+                lang_video, lang_srt, loc_ep, lang, lang_dur = render_language_short(ep, args.language)
+                log(f"language short ready ({lang['name']}) {lang_dur:.1f}s at {lang_video}")
+            except Exception as exc:
+                lang_error = exc
+                log(f"language short failed: {type(exc).__name__}: {str(exc)[:240]}")
+
     if args.skip_upload:
         log(f"skip upload; video at {video} renderer={used}")
-        return 0
+        if lang_video:
+            log(f"skip upload; language video at {lang_video}")
+        return 0 if lang_error is None else 2
     if not upload_allowed(used):
         log(f"REFUSING upload: {used} is not the 3D cast")
         return 2
@@ -876,6 +917,32 @@ def main() -> int:
             return 4
         log(f"UPLOAD_FAILED: {type(e).__name__}")
         return 5
+    if lang_error is not None:
+        log("English Short uploaded, but the language Short failed")
+        try:
+            git_commit_posted()
+        except Exception as e:
+            log(f"git commit/push failed: {type(e).__name__}")
+        return 7
+    if lang_video is not None and loc_ep is not None and lang is not None:
+        try:
+            lvid = upload_episode(loc_ep, lang_video, lang_srt, kind=f"short_{lang['code']}")
+            log(f"DONE language https://youtu.be/{lvid}")
+        except Exception as e:
+            msg = str(e)
+            if "uploadLimitExceeded" in msg or "exceeded the number of videos" in msg:
+                log(f"UPLOAD_FAILED language: YouTube daily upload limit. {msg[:240]}")
+                try:
+                    git_commit_posted()
+                except Exception:
+                    pass
+                return 4
+            log(f"UPLOAD_FAILED language: {type(e).__name__}")
+            try:
+                git_commit_posted()
+            except Exception:
+                pass
+            return 5
     try:
         git_commit_posted()
     except Exception as e:

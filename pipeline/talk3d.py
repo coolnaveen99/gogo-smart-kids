@@ -17,12 +17,16 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from pipeline.config import FONT_BOLD, ROOT
 from pipeline.bench import action_panel
 from pipeline.scriptcheck import validate_episode, validate_script
 from pipeline.lessonscript import lesson_photo, objects_of, precise_lines, prop_label
+from pipeline.topicart import (
+    collected_credits, credits_paragraph, keyword_for_line, label_for, paint_topic,
+    pop_alpha, prefetch_for_lines, reset_credits,
+)
 from pipeline.scriptread import Word
 from pipeline.stage3d import H as TALL_H
 from pipeline.stage3d import W as TALL_W
@@ -388,7 +392,7 @@ def _sprite(name: str, shape: str, height: int) -> np.ndarray:
     if shape != "rest":
         rgba = _mouth_on_rest(rgba, _keyed(name, shape))
     width = max(1, int(rgba.shape[1] * height / rgba.shape[0]))
-    arr = _resize_sprite(rgba, width, height)
+    arr = _grade_sprite(_resize_sprite(rgba, width, height))
     _SPRITE[key] = arr
     return arr
 
@@ -404,12 +408,26 @@ def _lip_sprite(name: str, shape: str, height: int) -> np.ndarray:
         return cached
     layer = _lips_only(_keyed(name, "rest"), _keyed(name, shape))
     width = max(1, int(layer.shape[1] * height / max(1, layer.shape[0])))
-    arr = _resize_sprite(layer, width, height)
+    arr = _grade_sprite(_resize_sprite(layer, width, height))
     _LIPS[key] = arr
     return arr
 
 
+def _grade_sprite(arr: np.ndarray) -> np.ndarray:
+    """Warm the cutout toward the classroom light and soften the edge."""
+    rgb = arr[:, :, :3].astype(np.float32)
+    rgb[:, :, 0] = np.clip(rgb[:, :, 0] * 1.03 + 3, 0, 255)
+    rgb[:, :, 1] = np.clip(rgb[:, :, 1] * 1.01 + 1, 0, 255)
+    rgb[:, :, 2] = np.clip(rgb[:, :, 2] * 0.96, 0, 255)
+    alpha = Image.fromarray(arr[:, :, 3]).filter(ImageFilter.GaussianBlur(radius=0.7))
+    out = np.empty_like(arr)
+    out[:, :, :3] = rgb.astype(np.uint8)
+    out[:, :, 3] = np.asarray(alpha)
+    return out
+
+
 def _cover_mouth(base: np.ndarray, lip: np.ndarray) -> np.ndarray:
+
     """Put one mouth on the face. A half-transparent mouth leaves the smile showing underneath."""
     out = base.copy()
     alpha = lip[:, :, 3:4].astype(np.float32) / 255.0
@@ -438,11 +456,24 @@ def _posed(sprite: np.ndarray, scale: float) -> np.ndarray:
 
 
 def _shadow(frame: np.ndarray, x: int, y: int, wide: int) -> None:
-    """A soft contact shadow so the feet sit on the floor."""
-    shade = Image.fromarray(frame, "RGB").convert("RGBA")
-    pen = ImageDraw.Draw(shade)
-    pen.ellipse((x - wide, y - 14, x + wide, y + 16), fill=(20, 16, 12, 70))
-    frame[:] = np.array(shade.convert("RGB"))
+    """A soft, blurred contact shadow painted on a small patch only."""
+    rx = max(18, int(wide))
+    ry = max(8, int(rx * 0.30))
+    pad = 18
+    w, h = rx * 2 + pad * 2, ry * 2 + pad * 2
+    shade = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(shade).ellipse((pad, pad, w - pad, h - pad), fill=(42, 28, 16, 88))
+    shade = shade.filter(ImageFilter.GaussianBlur(radius=7))
+    fx, fy = x - w // 2, y - h // 2
+    fh, fw = frame.shape[:2]
+    x0, y0 = max(0, fx), max(0, fy)
+    x1, y1 = min(fw, fx + w), min(fh, fy + h)
+    if x1 <= x0 or y1 <= y0:
+        return
+    cut = np.asarray(shade)[y0 - fy:y1 - fy, x0 - fx:x1 - fx]
+    alpha = cut[:, :, 3:4].astype(np.float32) / 255.0
+    bg = frame[y0:y1, x0:x1].astype(np.float32)
+    frame[y0:y1, x0:x1] = np.clip(cut[:, :, :3] * alpha + bg * (1.0 - alpha), 0, 255).astype(np.uint8)
 
 
 def _paste(frame: np.ndarray, sprite: np.ndarray, x: int, y: int) -> None:
@@ -458,42 +489,95 @@ def _paste(frame: np.ndarray, sprite: np.ndarray, x: int, y: int) -> None:
     frame[y0:y1, x0:x1] = np.clip(cut[:, :, :3] * alpha + bg * (1 - alpha), 0, 255).astype(np.uint8)
 
 
+def _portrait_classroom_slice(im: Image.Image) -> tuple[int, int]:
+    """The same vertical window the Short uses: almost the whole room."""
+    scale = max(TALL_W / im.width, TALL_H / im.height) * 1.28
+    slack = max(0.0, im.height * scale - TALL_H)
+    y0 = int(round((slack * 0.18) / scale))
+    y1 = min(im.height, y0 + int(round(TALL_H / scale)))
+    return max(0, y0), max(y0 + 1, y1)
+
+
+def _extend_to_wide(sharp: Image.Image, width: int, x0: int) -> Image.Image:
+    """Fill 16:9 by stretching the left and right edges, then keep the room sharp.
+
+    The floor band is stretched with only a light blur so feet have wood to stand on.
+    """
+    height = sharp.height
+    canvas = Image.new("RGB", (width, height))
+    strip = 80
+    left = sharp.crop((0, 0, strip, height)).resize((x0 + strip, height), Image.Resampling.LANCZOS)
+    canvas.paste(left.filter(ImageFilter.GaussianBlur(radius=10)), (0, 0))
+    right_gap = width - (x0 + sharp.width)
+    right = sharp.crop((sharp.width - strip, 0, sharp.width, height)).resize(
+        (right_gap + strip, height), Image.Resampling.LANCZOS
+    )
+    canvas.paste(right.filter(ImageFilter.GaussianBlur(radius=10)), (x0 + sharp.width - strip, 0))
+    floor_y = int(height * 0.68)
+    floor_h = height - floor_y
+    floor_strip = min(180, sharp.width // 2)
+    left_floor = sharp.crop((0, floor_y, floor_strip, height)).resize(
+        (x0 + floor_strip, floor_h), Image.Resampling.LANCZOS
+    )
+    canvas.paste(left_floor.filter(ImageFilter.GaussianBlur(radius=2)), (0, floor_y))
+    right_floor = sharp.crop((sharp.width - floor_strip, floor_y, sharp.width, height)).resize(
+        (right_gap + floor_strip, floor_h), Image.Resampling.LANCZOS
+    )
+    canvas.paste(right_floor.filter(ImageFilter.GaussianBlur(radius=2)), (x0 + sharp.width - floor_strip, floor_y))
+    canvas.paste(sharp, (x0, 0))
+    return canvas
+
+
+def _wide_classroom(im: Image.Image, now: float) -> Image.Image:
+    """Show the full classroom in 16:9. A cover crop of this tall photo is only floor."""
+    size_w, size_h = 1920, 1080
+    y0, y1 = _portrait_classroom_slice(im)
+    sharp = im.crop((0, y0, im.width, y1)).resize(
+        (max(1, int(im.width * size_h / max(1, y1 - y0))), size_h),
+        Image.Resampling.LANCZOS,
+    )
+    x0 = (size_w - sharp.width) // 2
+    drift = int(math.sin(now * 0.22) * 12)
+    x0 = max(0, min(size_w - sharp.width, x0 + drift))
+    return _extend_to_wide(sharp, size_w, x0)
+
+
 def _background(wide: bool, now: float = 0.0) -> np.ndarray:
     size = (1920, 1080) if wide else (TALL_W, TALL_H)
     im = Image.open(ASSET / "classroom.jpg").convert("RGB")
-    # Cover the frame, keep the board and floor.
-    scale = max(size[0] / im.width, size[1] / im.height)
-    resized = im.resize((int(im.width * scale), int(im.height * scale)), Image.Resampling.LANCZOS)
-    left = max(0, (resized.width - size[0]) // 2)
-    # Wide lessons keep the floor under their feet. Portrait already fills the room.
     if wide:
-        top = max(0, resized.height - size[1])
+        resized = _wide_classroom(im, now)
+        frame = np.asarray(resized).astype(np.float32)
     else:
-        top = max(0, (resized.height - size[1]) // 5)
-    drift = int(math.sin(now * 0.32) * 16)
-    left = max(0, min(resized.width - size[0], left + drift))
-    frame = np.asarray(resized.crop((left, top, left + size[0], top + size[1]))).astype(np.float32)
+        # Portrait is scaled in so the children sit in the room, not in empty foreground floor.
+        scale = max(size[0] / im.width, size[1] / im.height) * 1.28
+        resized = im.resize((int(im.width * scale), int(im.height * scale)), Image.Resampling.LANCZOS)
+        left = max(0, (resized.width - size[0]) // 2)
+        slack = max(0, resized.height - size[1])
+        # 0.18 trims a little ceiling and a lot of near-camera floor.
+        top = max(0, int(slack * 0.18))
+        drift = int(math.sin(now * 0.22) * 12)
+        left = max(0, min(resized.width - size[0], left + drift))
+        frame = np.asarray(resized.crop((left, top, left + size[0], top + size[1]))).astype(np.float32)
     height, width = frame.shape[:2]
-    yy = np.linspace(0.92, 1.0, height, dtype=np.float32)[:, None]
-    xx = np.linspace(1.04, 0.94, width, dtype=np.float32)[None, :]
+    yy = np.linspace(0.94, 1.0, height, dtype=np.float32)[:, None]
+    xx = np.linspace(1.03, 0.96, width, dtype=np.float32)[None, :]
     frame *= (yy * xx)[:, :, None]
     return np.clip(frame, 0, 255).astype(np.uint8)
 
 
 def _caption(frame: np.ndarray, words: list[Word], now: float, title: str) -> np.ndarray:
-    """Three words, centred in the safe band. The spoken word is yellow.
+    """Three words on a dark rounded plate in the safe band. The spoken word is yellow.
 
     YouTube Shorts covers the top 15% and the bottom 25%. A full sentence
     down there is hidden, and a title card hides the experiment. The title
     stays on the YouTube page, not on the picture.
     """
     del title
-    im = Image.fromarray(frame, "RGB")
     if not words:
-        return np.asarray(im)
-    draw = ImageDraw.Draw(im)
+        return frame
     wide = frame.shape[1] > frame.shape[0]
-    size = 48 if wide else 64
+    size = 48 if wide else 62
     font = ImageFont.truetype(str(FONT_BOLD), size) if FONT_BOLD.is_file() else ImageFont.load_default()
     active_i = 0
     for index, word in enumerate(words):
@@ -504,19 +588,25 @@ def _caption(frame: np.ndarray, words: list[Word], now: float, title: str) -> np
         active_i = 0 if now < words[0].start else len(words) - 1
     start = max(0, min(active_i - 1, len(words) - 3))
     chunk = words[start:start + 3]
-    y = int(frame.shape[0] * (0.78 if wide else 0.70))
-    widths = [draw.textlength(word.text, font=font) for word in chunk]
-    space = draw.textlength(" ", font=font)
-    total = sum(widths) + space * (len(chunk) - 1)
-    x = (frame.shape[1] - total) / 2
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    widths = [probe.textlength(word.text, font=font) for word in chunk]
+    space = probe.textlength(" ", font=font)
+    total = sum(widths) + space * max(0, len(chunk) - 1)
+    pad_x, pad_y = 28, 14
+    y = int(frame.shape[0] * (0.82 if wide else 0.69))
+    x0 = int((frame.shape[1] - total) / 2)
+    plate = Image.new("RGBA", (frame.shape[1], frame.shape[0]), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(plate)
+    box = (x0 - pad_x, y - pad_y, int(x0 + total + pad_x), y + size + pad_y)
+    draw.rounded_rectangle(box, radius=18, fill=(10, 12, 18, 210))
+    x = float(x0)
     for word, width in zip(chunk, widths):
         active = (word.start - 0.05) <= now <= (word.end + 0.06)
-        for ox, oy in ((-3, 0), (3, 0), (0, -3), (0, 3), (-2, -2), (2, -2), (-2, 2), (2, 2)):
-            draw.text((int(x) + ox, y + oy), word.text, font=font, fill=(0, 0, 0))
         fill = (255, 214, 64) if active else (255, 255, 255)
         draw.text((int(x), y), word.text, font=font, fill=fill)
         x += width + space
-    return np.asarray(im)
+    base = Image.fromarray(frame, "RGB").convert("RGBA")
+    return np.asarray(Image.alpha_composite(base, plate).convert("RGB"))
 
 
 def _cover(im: Image.Image, size: tuple[int, int]) -> Image.Image:
@@ -598,6 +688,61 @@ def _hand_tool(frame: np.ndarray, x: int, y: int, step: int, colour_mix: bool) -
     frame[:] = np.array(Image.alpha_composite(Image.fromarray(frame, "RGB").convert("RGBA"), tool).convert("RGB"))
 
 
+def _visible_frac(name: str) -> float:
+    """How much of the sprite canvas is actually the character, not padding."""
+    arr = _keyed(name, "rest")
+    ys = np.where(arr[:, :, 3] > 16)[0]
+    if len(ys) == 0:
+        return 1.0
+    return (int(ys.max()) - int(ys.min()) + 1) / arr.shape[0]
+
+
+def _body_for_visible(name: str, visible: int) -> int:
+    return max(1, int(round(visible / max(_visible_frac(name), 0.2))))
+
+
+def _cast_layout(speaker: str, wide: bool, height: int) -> tuple[dict, dict]:
+    """Close-up on the speaker. The other two stay further back on the floor."""
+    others = [name for name in ("gokul", "gobika", "leela") if name != speaker]
+    if wide:
+        # Visible height, not canvas height: the cutouts have transparent padding.
+        slots = {
+            speaker: (0.50, _body_for_visible(speaker, int(height * 0.70))),
+            others[0]: (0.16, _body_for_visible(others[0], int(height * 0.55))),
+            others[1]: (0.85, _body_for_visible(others[1], int(height * 0.55))),
+        }
+        feet = {
+            speaker: int(height * 0.965),
+            others[0]: int(height * 0.95),
+            others[1]: int(height * 0.95),
+        }
+    else:
+        slots = {
+            speaker: (0.50, int(height * 0.88)),
+            others[0]: (0.14, int(height * 0.38)),
+            others[1]: (0.86, int(height * 0.36)),
+        }
+        feet = {
+            speaker: int(height * 0.97),
+            others[0]: int(height * 0.66),
+            others[1]: int(height * 0.64),
+        }
+    return slots, feet
+
+
+def _mix_layout(a: dict, b: dict, t: float) -> dict:
+    out = {}
+    for name in b:
+        ax, ay = a[name]
+        bx, by = b[name]
+        out[name] = (ax + (bx - ax) * t, int(ay + (by - ay) * t))
+    return out
+
+
+def _mix_feet(a: dict, b: dict, t: float) -> dict:
+    return {name: int(a[name] + (b[name] - a[name]) * t) for name in b}
+
+
 def render_frame(
     now: float,
     speaker: str,
@@ -612,6 +757,12 @@ def render_frame(
     act_t: float = 0.0,
     episode_id: str = "",
     objects: list[str] | None = None,
+    from_speaker: str | None = None,
+    switch_t: float = 1.0,
+    topic_image: Path | None = None,
+    topic_label: str = "",
+    topic_alpha: float = 1.0,
+    topic_scale: float = 1.0,
 ) -> np.ndarray:
     frame = _background(wide, now).copy()
     objects = list(objects or [])
@@ -621,44 +772,32 @@ def render_frame(
     # The other two stay in the room, smaller and further back.
     if speaker not in ("gobika", "gokul", "leela"):
         speaker = "leela"
-    others = [name for name in ("gokul", "gobika", "leela") if name != speaker]
-    if wide:
-        slots = {
-            speaker: (0.58, int(height * 0.78)),
-            others[0]: (0.18, int(height * 0.42)),
-            others[1]: (0.88, int(height * 0.40)),
-        }
-        feet = {
-            speaker: int(height * 0.98),
-            others[0]: int(height * 0.78),
-            others[1]: int(height * 0.76),
-        }
+    prev = from_speaker if from_speaker in ("gobika", "gokul", "leela") else speaker
+    t = max(0.0, min(1.0, switch_t))
+    t = t * t * (3.0 - 2.0 * t)
+    slots_to, feet_to = _cast_layout(speaker, wide, height)
+    if prev != speaker and t < 0.999:
+        slots_from, feet_from = _cast_layout(prev, wide, height)
+        slots = _mix_layout(slots_from, slots_to, t)
+        feet = _mix_feet(feet_from, feet_to, t)
     else:
-        slots = {
-            speaker: (0.50, int(height * 0.86)),
-            others[0]: (0.16, int(height * 0.34)),
-            others[1]: (0.84, int(height * 0.32)),
-        }
-        feet = {
-            speaker: int(height * 0.98),
-            others[0]: int(height * 0.62),
-            others[1]: int(height * 0.60),
-        }
+        slots, feet = slots_to, feet_to
+    others = [name for name in ("gokul", "gobika", "leela") if name != speaker]
     amount = 0.0 if shape == "rest" else (0.62 if open_amount is None else max(0.0, min(0.75, open_amount)))
     order = others + [speaker]
     hand = None
     for name in order:
         cx, body = slots[name]
         dx, dy, scale = _pose(now, name, speaker)
-        sprite = _posed(_sprite(name, "rest", body), scale)
+        sprite = _posed(_sprite(name, "rest", int(body)), scale)
         if name == speaker and amount > 0.04 and shape != "rest":
-            lip = _posed(_lip_sprite(name, shape, body), scale)
+            lip = _posed(_lip_sprite(name, shape, int(body)), scale)
             if lip.shape[:2] != sprite.shape[:2]:
                 lip = np.asarray(Image.fromarray(lip, "RGBA").resize((sprite.shape[1], sprite.shape[0]), Image.Resampling.BILINEAR))
             sprite = _cover_mouth(sprite, lip)
         x = int(width * cx - sprite.shape[1] / 2) + dx
         y = feet[name] - sprite.shape[0] + dy
-        _shadow(frame, int(width * cx) + dx, min(height - 12, feet[name] - 8 + dy // 2), int(sprite.shape[1] * 0.22))
+        _shadow(frame, int(width * cx) + dx, min(height - 12, feet[name] - 8 + dy // 2), int(sprite.shape[1] * 0.24))
         _paste(frame, sprite, x, y)
         if name == speaker:
             hand = (int(width * cx) + dx, int(y + sprite.shape[0] * 0.55))
@@ -670,6 +809,11 @@ def render_frame(
             _hand_balloon(frame, hand[0], hand[1])
         elif "paint" in blob:
             _hand_tool(frame, hand[0], hand[1], act, True)
+    if topic_image is not None and topic_alpha > 0.02:
+        frame = paint_topic(
+            frame, topic_image, wide=wide, label=topic_label,
+            alpha=topic_alpha, scale=topic_scale,
+        )
     return _caption(frame, words if words else [], now, title if not wide else "")
 
 
@@ -738,12 +882,17 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     validate_episode(ep)
     if ep.get("scenes"):
         ep["lines"] = precise_lines(ep)
-    # Short rules (22 words a line, no repeats) apply to Shorts only.
-    validate_script(ep, short=not wide)
+    # Short rules apply to English Shorts only. Language versions were already
+    # checked in English, then translated.
+    if not ep.get("lang"):
+        validate_script(ep, short=not wide)
     write_storyboard(ep, work / "storyboard.jpg")
     cues, voice, duration = build_read(ep, work, speak=speak, fit=not wide)
-    transcript = " ".join(c["text"] for c in cues)
-    local = mouth_track(voice, transcript)
+    # Rhubarb's viseme model is English. Language audio uses word timings + loudness.
+    local = []
+    if not ep.get("lang"):
+        transcript = " ".join(c.get("spoken") or c["text"] for c in cues)
+        local = mouth_track(voice, transcript)
     source = "rhubarb" if local else "words"
     if local:
         track = [{"start": c["start"], "end": c["end"], "shape": c["shape"], "who": None} for c in local]
@@ -755,6 +904,12 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     levels = loudness_track(voice, nframes)
     photo = lesson_photo(str(ep.get("id") or ""))
     objects = objects_of(ep)
+    reset_credits()
+    topic_paths = prefetch_for_lines(
+        list(ep.get("lines") or []),
+        theme=str(ep.get("theme") or ""),
+        title=str(ep.get("title") or ep.get("title_on_screen") or ""),
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         "ffmpeg", "-y",
@@ -769,6 +924,11 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     assert proc.stdin is not None
     title = ep.get("title_on_screen") or ep.get("title") or ""
+    from_speaker = None
+    to_speaker = None
+    switch_at = 0.0
+    topic_slug = None
+    topic_started = 0.0
     try:
         for i in range(nframes):
             now = i / FPS
@@ -777,6 +937,14 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
                 if item["start"] - 0.05 <= now <= item["end"] + 0.08:
                     cue = item
             speaker = (cue or {}).get("who") or "leela"
+            if to_speaker is None:
+                to_speaker = speaker
+                from_speaker = speaker
+            elif speaker != to_speaker:
+                from_speaker = to_speaker
+                to_speaker = speaker
+                switch_at = now
+            switch_t = min(1.0, (now - switch_at) / 0.40)
             if cue:
                 shape, amount = blend_open(track, now, levels[i] if i < len(levels) else 0.5)
             else:
@@ -789,10 +957,25 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
             span = max(0.2, float((cue or {}).get("end") or 1) - float((cue or {}).get("start") or 0))
             act_t = 0.0 if cue is None else max(0.0, min(1.0, (now - float(cue["start"])) / span))
             label = prop_label(ep, scene) if photo else ""
+            slug = keyword_for_line(
+                cue or {}, previous=topic_slug,
+                theme=str(ep.get("theme") or ""),
+                title=title,
+            )
+            if slug and slug != topic_slug:
+                topic_slug = slug
+                topic_started = now if i else -1.0  # first frame already visible
+            t_alpha, t_scale = pop_alpha(now, topic_started) if topic_slug else (0.0, 1.0)
+            if i == 0 and topic_slug:
+                t_alpha, t_scale = 1.0, 1.0
+            topic_path = topic_paths.get(topic_slug or "")
             frame = render_frame(
                 now, speaker, shape, words, title, wide,
                 open_amount=amount, prop=photo, prop_label=label,
                 act=act, act_t=act_t, episode_id=str(ep.get("id") or ""), objects=objects,
+                from_speaker=from_speaker, switch_t=switch_t,
+                topic_image=topic_path, topic_label=label_for(topic_slug or ""),
+                topic_alpha=t_alpha, topic_scale=t_scale,
             )
             proc.stdin.write(np.ascontiguousarray(frame).tobytes())
     finally:
@@ -802,6 +985,13 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
         raise RuntimeError(f"3d encode failed ({code})")
     _grade_like_a_camera(out)
     (work / "cues.json").write_text(json.dumps({"cues": cues, "mouth": track, "mouth_source": source}, indent=2), encoding="utf-8")
+    paragraph = credits_paragraph()
+    (work / "image_credits.json").write_text(
+        json.dumps({"paragraph": paragraph, "items": collected_credits()}, indent=2),
+        encoding="utf-8",
+    )
+    if paragraph:
+        print(paragraph, flush=True)
     return cues
 
 

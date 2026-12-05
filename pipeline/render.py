@@ -89,34 +89,51 @@ def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
     from pipeline.talk3d import assemble_talk
     lines = []
     for item in script["lines"]:
-        text = (item.get("text") or "").strip()
-        if text:
-            lines.append({"who": item.get("who") or "leela", "text": text,
-                          "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
-                          "point": item.get("point") or ""})
-    out = OUT / f"{ep['id']}_long.mp4"
-    assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("title") or ""}, out, work / "talk_long", speak=True, wide=True)
+        spoken = (item.get("text") or "").strip()
+        if spoken:
+            lines.append({
+                "who": item.get("who") or "leela",
+                "text": spoken,
+                "caption": (item.get("caption") or spoken).strip(),
+                "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
+                "act": int(item.get("act") or 0),
+                "point": item.get("point") or "",
+                "visual": item.get("visual") or item.get("keyword") or "",
+            })
+    lang = ep.get("lang") or "en"
+    suffix = "" if lang == "en" else f"_{lang}"
+    out = OUT / f"{ep['id']}_long{suffix}.mp4"
+    assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("title") or ""}, out, work / f"talk_long{suffix}", speak=True, wide=True)
     dur = _probe(out)
+    srt_path = OUT / f"{ep['id']}_en{suffix}.srt"
     srt = write_srt(
-        [{"who": line["who"], "text": line["text"], "start": 0, "end": 0} for line in lines],
-        OUT / f"{ep['id']}_en.srt",
+        [{"who": line["who"], "text": line.get("caption") or line["text"], "start": 0, "end": 0} for line in lines],
+        srt_path,
     )
-    # Prefer the timed captions written beside the render.
-    cues_path = work / "talk_long" / "cues.json"
+    # Prefer the timed captions written beside the render. Those cues are English.
+    cues_path = work / f"talk_long{suffix}" / "cues.json"
     if cues_path.is_file():
         data = json.loads(cues_path.read_text(encoding="utf-8"))
-        srt = write_srt(data.get("cues") or [], OUT / f"{ep['id']}_en.srt")
+        srt = write_srt(data.get("cues") or [], srt_path)
     return out, srt, dur
 
 
 def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
     from pipeline.talk3d import assemble_talk
-    raw = list(script.get("short_lines") or script["lines"][:8])
-    lines = [{"who": item.get("who") or "leela", "text": item.get("text") or "",
-              "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
-              "point": item.get("point") or ""} for item in raw if (item.get("text") or "").strip()]
-    out = OUT / f"{ep['id']}_short.mp4"
-    assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("short_title") or ep.get("title") or ""}, out, work / "talk_short", speak=True)
+    raw = list(script.get("short_lines") or script.get("lines") or [])
+    lines = [{
+        "who": item.get("who") or "leela",
+        "text": item.get("text") or "",
+        "caption": (item.get("caption") or item.get("text") or "").strip(),
+        "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
+        "act": int(item.get("act") or 0),
+        "point": item.get("point") or "",
+        "visual": item.get("visual") or item.get("keyword") or "",
+    } for item in raw if (item.get("text") or "").strip()]
+    lang = ep.get("lang") or "en"
+    suffix = "" if lang == "en" else f"_{lang}"
+    out = OUT / f"{ep['id']}_short{suffix}.mp4"
+    assemble_talk({**ep, "lines": lines, "title_on_screen": ep.get("short_title") or ep.get("title") or ""}, out, work / f"talk_short{suffix}", speak=True)
     return out, _probe(out)
 
 

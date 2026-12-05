@@ -240,12 +240,16 @@ class LessonScriptTests(unittest.TestCase):
 
         words = [Word("circle", 0.2, 0.8, "ee")]
         frame = render_frame(0.4, "leela", "rest", words, "", False)
-        gold = (frame[:, :, 0] > 230) & (frame[:, :, 1] > 180) & (frame[:, :, 1] < 240) & (frame[:, :, 2] < 90)
+        band = frame[int(frame.shape[0] * 0.62): int(frame.shape[0] * 0.80)]
+        gold = (band[:, :, 0] > 230) & (band[:, :, 1] > 180) & (band[:, :, 1] < 240) & (band[:, :, 2] < 90)
         self.assertGreater(int(gold.sum()), 20)
-        # The word sits on the classroom, not on a black box.
+        # The spoken word sits on a dark rounded plate so it stays readable on the floor.
         ys, xs = gold.nonzero()
-        above = frame[max(0, int(ys.min()) - 30), int(xs[len(xs) // 2])]
-        self.assertGreater(int(above.sum()), 40)
+        row = int(frame.shape[0] * 0.62) + int(ys.min())
+        cx = int(xs.mean())
+        plate = frame[row - 16: row - 4, max(0, cx - 30): cx + 30]
+        self.assertGreater(int(plate.size), 0)
+        self.assertLess(float(plate.mean()), 80)
 
     def test_the_pour_changes_the_plate(self):
         from pipeline.talk3d import render_frame
@@ -337,7 +341,64 @@ class LessonScriptTests(unittest.TestCase):
         self.assertEqual(too_long, [])
 
 
+    def test_wide_frame_shows_the_classroom_not_just_the_floor(self):
+        from pipeline.talk3d import render_frame
+
+        frame = render_frame(0.5, "leela", "rest", [], "", True)
+        # The full room is extended to 16:9, so the board sits in the upper half,
+        # not only in the top 360px. A floor-only crop has almost none of it.
+        upper = frame[:540]
+        board = (
+            (upper[:, :, 1] > upper[:, :, 0] + 15)
+            & (upper[:, :, 1] > upper[:, :, 2] + 10)
+            & (upper[:, :, 1] > 55)
+            & (upper[:, :, 1] < 160)
+        )
+        self.assertGreater(int(board.sum()), 4000)
+        # The top of the frame is ceiling or wall, not floorboards.
+        top = frame[:80]
+        wood = (top[:, :, 0] > 140) & (top[:, :, 1] > 100) & (top[:, :, 1] < 160) & (top[:, :, 2] < 90)
+        self.assertLess(int(wood.sum()), 5000)
+
+    def test_wide_cast_fills_the_frame_and_stands_on_the_floor(self):
+        import numpy as np
+        from pipeline.talk3d import _cast_layout, _sprite
+
+        height = 1080
+        slots, feet = _cast_layout("leela", True, height)
+        speaker_vis = None
+        for name, (cx, body) in slots.items():
+            sprite = _sprite(name, "rest", int(body))
+            ys = np.where(sprite[:, :, 3] > 16)[0]
+            visible = int(ys.max() - ys.min() + 1)
+            frac = visible / height
+            if name == "leela":
+                self.assertGreaterEqual(frac, 0.65)
+                self.assertLessEqual(frac, 0.75)
+                self.assertGreaterEqual(feet[name], int(height * 0.93))
+                speaker_vis = frac
+            else:
+                self.assertGreaterEqual(frac, 0.50)
+                self.assertLessEqual(frac, 0.60)
+                self.assertGreaterEqual(feet[name], int(height * 0.90))
+        self.assertIsNotNone(speaker_vis)
+
+    def test_contact_shadow_is_soft_not_a_black_oval(self):
+        import numpy as np
+        from pipeline.talk3d import _shadow
+
+        canvas = np.full((200, 400, 3), 200, dtype=np.uint8)
+        _shadow(canvas, 200, 100, 50)
+        dark = canvas.mean(axis=2)
+        # The umbra is darker than the floor, but a blur means many mid-grey pixels.
+        self.assertLess(float(dark.min()), 160)
+        mid = ((dark > 80) & (dark < 170)).sum()
+        solid = (dark < 40).sum()
+        self.assertGreater(int(mid), 200)
+        self.assertLess(int(solid), 80)
+
     def test_teen_episodes_use_the_classroom_renderer(self):
+
         import json
         from pipeline.talk3d import render_frame, write_storyboard
 

@@ -112,3 +112,14 @@ this repo stays public so GitHub Actions minutes stay free.
 Poppins fonts are under the SIL Open Font License (see `assets/fonts/OFL.txt`).
 Character and logo art in `assets/` is for this channel. Do not put
 OAuth tokens or client secrets in git.
+
+## Daily Indian-language version (off by default)
+
+Translations and voices live under `data/i18n/`, but the daily jobs stay
+English-only. Set `GOGO_LANGUAGE_ROTATION=1` and pass `--with-language` to
+turn the rotation on. Until then, no extra uploads are made.
+
+When enabled, a rotating Indian-language Short and long video are voiced with
+free `edge-tts` Indian Neural voices (Tamil, Hindi, Telugu, Kannada,
+Malayalam, Bengali, Marathi, Gujarati, Urdu). On-screen captions and the
+YouTube subtitle track stay English. No translated subtitle track is uploaded.
