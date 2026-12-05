@@ -1,0 +1,458 @@
+{
+  "id": "t_long_seasons",
+  "band": "teen",
+  "theme": "space",
+  "title": "Why We Have Seasons",
+  "title_on_screen": "Why We Have Seasons",
+  "youtube_title": "Why We Have Seasons: Earth's 23.5 Degree Tilt Explained | GoGo Smart Kids",
+  "short_title": "Why We Have Seasons (It's Not Distance!)",
+  "description": "Many people think summer happens because Earth is closer to the Sun, but Earth is actually closest to the Sun in January! Ms. Leela, Gobika, and Gokul Raam explore Earth's 23.5-degree axial tilt, direct versus slanted sunlight, solstices, and why India has summer while Australia has winter. For Class 4 to 10 (ages 9-15).\n\nChapters: the distance myth, Earth's axial tilt, the torchlight experiment, solstices and equinoxes, opposite hemispheres, recap and quick quiz.",
+  "safety": "Have an adult nearby. Keep the torch pointed at the paper or globe, never directly into anyone's eyes.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "seasons",
+    "Earth tilt",
+    "solstice",
+    "equinox",
+    "astronomy for kids",
+    "space science",
+    "Class 6 geography",
+    "ages 9-15",
+    "science explained"
+  ],
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! Today we are solving a puzzle that even many adults get wrong.",
+      "scene": 1,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "Why do we have hot summers and cool winters every year?",
+      "scene": 1,
+      "visual": "season"
+    },
+    {
+      "who": "gobika",
+      "text": "Easy, right? In summer, Earth moves closer to the Sun, and in winter, it moves farther away.",
+      "scene": 1,
+      "visual": "orbit"
+    },
+    {
+      "who": "leela",
+      "text": "That is the most common guess in the world, Gobika. And it is completely backwards.",
+      "scene": 1,
+      "visual": "sun",
+      "point": "Distance does not cause seasons"
+    },
+    {
+      "who": "gokul",
+      "text": "Wait, really? Earth is not closer to the Sun in June?",
+      "scene": 1,
+      "visual": "ellipse"
+    },
+    {
+      "who": "leela",
+      "text": "No. Earth's orbit is nearly a circle, and we actually reach our closest point to the Sun in early January.",
+      "scene": 1,
+      "visual": "orbit"
+    },
+    {
+      "who": "gobika",
+      "text": "January is winter here in India! How can we be closest to the Sun during winter?",
+      "scene": 1,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "In January, Earth is about 147 million kilometres from the Sun. In July, it is about 152 million kilometres away.",
+      "scene": 1,
+      "visual": "sun",
+      "point": "Closest in Jan: 147M km"
+    },
+    {
+      "who": "gokul",
+      "text": "That 5 million kilometre difference sounds huge, but compared to 150 million, it is barely three percent.",
+      "scene": 1,
+      "visual": "solar-system"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly right, Gokul. So if distance is not the reason, what really causes the seasons?",
+      "scene": 2,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "The true secret is Earth's tilt. Imagine a skewer pushed straight through the North Pole and South Pole.",
+      "scene": 2,
+      "visual": "earth",
+      "point": "Earth tilts at 23.5 degrees"
+    },
+    {
+      "who": "gobika",
+      "text": "Does Earth spin straight up and down like a spinning top on a flat table?",
+      "scene": 2,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "No, it leans over by 23.5 degrees. Scientists call this imaginary line Earth's axis.",
+      "scene": 2,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "Does the tilt wobble back and forth every few months?",
+      "scene": 2,
+      "visual": "orbit"
+    },
+    {
+      "who": "leela",
+      "text": "Great question. No, Earth's axis stays pointed in the same direction in space, toward the North Star, Polaris, all year long.",
+      "scene": 2,
+      "visual": "star",
+      "point": "Axis always points to Polaris"
+    },
+    {
+      "who": "gobika",
+      "text": "So as Earth travels around the Sun, sometimes the Northern Hemisphere leans toward the Sun, and six months later it leans away.",
+      "scene": 2,
+      "visual": "orbit"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! And that tilt changes two big things: the angle of sunlight and the length of the day.",
+      "scene": 2,
+      "visual": "sun"
+    },
+    {
+      "who": "gokul",
+      "text": "How does a small tilt make the Sun feel so much hotter in May than in December?",
+      "scene": 3,
+      "visual": "sun"
+    },
+    {
+      "who": "leela",
+      "text": "Let us test it right here on our desk with a simple torch and a sheet of graph paper.",
+      "scene": 3,
+      "visual": "flashlight"
+    },
+    {
+      "who": "gobika",
+      "text": "I have the torch! Remember everyone, never shine a bright torch into anyone's eyes.",
+      "scene": 3,
+      "visual": "flashlight"
+    },
+    {
+      "who": "leela",
+      "text": "Hold the torch straight above the paper, pointing directly down at a 90-degree angle.",
+      "scene": 3,
+      "visual": "flashlight",
+      "point": "Direct light = concentrated heat"
+    },
+    {
+      "who": "gokul",
+      "text": "The beam makes a small, super bright circle. It covers about ten squares on the graph paper.",
+      "scene": 3,
+      "visual": "flashlight"
+    },
+    {
+      "who": "leela",
+      "text": "Now tilt the paper, just like Earth's tilted surface, while keeping the torch at the same distance.",
+      "scene": 3,
+      "visual": "flashlight"
+    },
+    {
+      "who": "gobika",
+      "text": "Whoa! The circle stretched into a long oval. Now the same light is spread across twenty squares, and it looks dimmer.",
+      "scene": 3,
+      "visual": "flashlight",
+      "point": "Slanted light = spread out heat"
+    },
+    {
+      "who": "leela",
+      "text": "That is exactly what happens to sunlight. In summer, your hemisphere tilts toward the Sun, so sunlight hits nearly straight on.",
+      "scene": 3,
+      "visual": "sun"
+    },
+    {
+      "who": "gokul",
+      "text": "All that solar energy packs into a smaller patch of ground, heating the land and air much faster.",
+      "scene": 3,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "In winter, your hemisphere tilts away. Sunlight arrives at a low, slanted angle and spreads its energy over a wider area.",
+      "scene": 3,
+      "visual": "season"
+    },
+    {
+      "who": "gobika",
+      "text": "Plus, in summer, the Sun stays up in the sky for more hours, right?",
+      "scene": 3,
+      "visual": "sun"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Longer days mean more hours of heating and fewer hours of cooling at night.",
+      "scene": 3,
+      "visual": "clock"
+    },
+    {
+      "who": "gokul",
+      "text": "Are there special days in the year when the tilt reaches its maximum?",
+      "scene": 4,
+      "visual": "calendar"
+    },
+    {
+      "who": "leela",
+      "text": "Yes, they are called solstices. Around June 21, the Northern Hemisphere tilts most directly toward the Sun.",
+      "scene": 4,
+      "visual": "sun",
+      "point": "June 21: Northern Summer Solstice"
+    },
+    {
+      "who": "gobika",
+      "text": "That is the longest day of the year in India and Europe!",
+      "scene": 4,
+      "visual": "season"
+    },
+    {
+      "who": "leela",
+      "text": "Correct. Six months later, around December 21, the Northern Hemisphere tilts farthest away, giving us our shortest day.",
+      "scene": 4,
+      "visual": "earth",
+      "point": "Dec 21: Northern Winter Solstice"
+    },
+    {
+      "who": "gokul",
+      "text": "What about the two days halfway between them, in March and September?",
+      "scene": 4,
+      "visual": "orbit"
+    },
+    {
+      "who": "leela",
+      "text": "Those are the equinoxes, around March 20 and September 22. Neither pole tilts toward the Sun.",
+      "scene": 4,
+      "visual": "earth",
+      "point": "Equinox = equal day and night"
+    },
+    {
+      "who": "gobika",
+      "text": "Equinox sounds like equal! Does it mean day and night are both twelve hours long?",
+      "scene": 4,
+      "visual": "clock"
+    },
+    {
+      "who": "leela",
+      "text": "Almost exactly twelve hours of daylight and twelve hours of night everywhere on Earth.",
+      "scene": 4,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "Wait a second. If the Northern Hemisphere tilts toward the Sun in June, the Southern Hemisphere must tilt away.",
+      "scene": 5,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "You got it! That is why the seasons are completely opposite in the two hemispheres.",
+      "scene": 5,
+      "visual": "season",
+      "point": "Hemispheres have opposite seasons"
+    },
+    {
+      "who": "gobika",
+      "text": "So when we are sweating in June in Chennai or Delhi, kids in Australia and Argentina are wearing winter jackets?",
+      "scene": 5,
+      "visual": "season"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! And in December, Australians celebrate summer holidays at the beach while the Northern Hemisphere has winter.",
+      "scene": 5,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "What about places right near the Equator, like Singapore or Kenya?",
+      "scene": 5,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "Near the Equator, sunlight arrives at a high angle all year round, so temperatures stay warm with wet and dry seasons instead of snowy winters.",
+      "scene": 5,
+      "visual": "sun"
+    },
+    {
+      "who": "gobika",
+      "text": "And what about the North and South Poles?",
+      "scene": 5,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "At the poles, the tilt is so extreme that the Sun stays above the horizon for six months straight, then sets for six months of polar night.",
+      "scene": 5,
+      "visual": "sun",
+      "point": "Poles: 6 months day, 6 months night"
+    },
+    {
+      "who": "gokul",
+      "text": "What if Earth had zero tilt at all?",
+      "scene": 5,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "If Earth stood straight up at zero degrees, there would be no seasons at all. Every day of the year would have the same sunlight pattern.",
+      "scene": 5,
+      "visual": "orbit"
+    },
+    {
+      "who": "gobika",
+      "text": "Let us do a quick recap before our quiz! First, seasons are NOT caused by how close Earth is to the Sun.",
+      "scene": 6,
+      "visual": "orbit"
+    },
+    {
+      "who": "gokul",
+      "text": "Second, Earth's axis tilts at 23.5 degrees and always points in the same direction as we orbit.",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "Third, direct sunlight in summer concentrates heat, while slanted sunlight in winter spreads it out. Ready for a three-question quiz?",
+      "scene": 6,
+      "visual": "sun"
+    },
+    {
+      "who": "gobika",
+      "text": "Ready! Hit us with question one.",
+      "scene": 6,
+      "visual": "season"
+    },
+    {
+      "who": "leela",
+      "text": "Question one: In which month is Earth actually closest to the Sun?",
+      "scene": 6,
+      "visual": "orbit"
+    },
+    {
+      "who": "gokul",
+      "text": "January! Around 147 million kilometres away.",
+      "scene": 6,
+      "visual": "sun"
+    },
+    {
+      "who": "leela",
+      "text": "Correct! Question two: What is the exact angle of Earth's axial tilt?",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gobika",
+      "text": "23.5 degrees!",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Last question: When it is summer in India in June, what season is it in Australia?",
+      "scene": 6,
+      "visual": "season"
+    },
+    {
+      "who": "gokul",
+      "text": "Winter, because Australia is in the Southern Hemisphere and tilts away from the Sun in June.",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "Three out of three! Try the torchlight experiment at home and see the angle of light for yourself.",
+      "scene": 6,
+      "visual": "flashlight"
+    },
+    {
+      "who": "gobika",
+      "text": "Thanks for watching GoGo Smart Kids! If you learned something new today, hit like and subscribe.",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "Tell us in the comments what your favourite season is. See you in the next episode!",
+      "scene": 6,
+      "visual": "season"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "Is summer hotter because Earth gets closer to the Sun?",
+      "scene": 1,
+      "visual": "sun"
+    },
+    {
+      "who": "leela",
+      "text": "Actually, Earth is closest to the Sun in January—during northern winter!",
+      "scene": 1,
+      "visual": "orbit",
+      "point": "Closest in January!"
+    },
+    {
+      "who": "gokul",
+      "text": "Then why do we have seasons at all?",
+      "scene": 2,
+      "visual": "season"
+    },
+    {
+      "who": "leela",
+      "text": "Because Earth leans at a 23.5-degree tilt as it orbits the Sun.",
+      "scene": 2,
+      "visual": "earth",
+      "point": "23.5-degree tilt"
+    },
+    {
+      "who": "gobika",
+      "text": "When our half tilts toward the Sun, sunlight hits straight on.",
+      "scene": 3,
+      "visual": "flashlight"
+    },
+    {
+      "who": "leela",
+      "text": "Direct sunlight packs heat into a small area, making summer warm.",
+      "scene": 3,
+      "visual": "sun"
+    },
+    {
+      "who": "gokul",
+      "text": "When we tilt away, slanted sunlight spreads out and cools us down.",
+      "scene": 3,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "That is also why Australia has winter while India has summer!",
+      "scene": 4,
+      "visual": "season"
+    },
+    {
+      "who": "gobika",
+      "text": "Subscribe to GoGo Smart Kids for more science in sixty seconds!",
+      "scene": 4,
+      "visual": "earth"
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "id": "t_long_flight",
+  "band": "teen",
+  "theme": "lab",
+  "title": "How Do Aeroplanes Fly?",
+  "title_on_screen": "How Do Aeroplanes Fly?",
+  "youtube_title": "How Do Aeroplanes Fly? Lift, Thrust & Wings Explained | GoGo Smart Kids",
+  "short_title": "How Does a 400-Tonne Aeroplane Stay in the Air?",
+  "description": "A jumbo passenger jet can weigh over 400 tonnes, yet it lifts smoothly into the sky! Ms. Leela, Gobika, and Gokul Raam explain the four forces of flight—lift, weight, thrust, and drag—how curved airfoil wings deflect air downward, why planes fly at 10,000 metres, and a safe paper-strip home experiment. For Class 4 to 10 (ages 9-15).\n\nChapters: the four forces of flight, how wings create lift, the paper-strip experiment, jet engines and thrust, steering and high altitude, recap and quick quiz.",
+  "safety": "Have an adult help if you are cutting paper with scissors, and keep paper strips away from your eyes when blowing across the top.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "how aeroplanes fly",
+    "aerodynamics",
+    "lift and thrust",
+    "Bernoulli principle",
+    "Newton third law",
+    "physics for kids",
+    "Class 8 science",
+    "ages 9-15",
+    "science experiment"
+  ],
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! Imagine watching a huge jet take off from Bengaluru or Delhi airport.",
+      "scene": 1,
+      "visual": "airplane"
+    },
+    {
+      "who": "gobika",
+      "text": "A fully loaded jumbo jet can weigh over 400 tonnes—as heavy as eighty adult Indian elephants!",
+      "scene": 1,
+      "visual": "airplane"
+    },
+    {
+      "who": "gokul",
+      "text": "Ms. Leela, how does something as heavy as eighty elephants lift off the runway and stay in thin air?",
+      "scene": 1,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "It all comes down to a careful tug-of-war between four invisible forces: weight, lift, thrust, and drag.",
+      "scene": 1,
+      "visual": "airplane",
+      "point": "4 forces: weight, lift, thrust, drag"
+    },
+    {
+      "who": "gobika",
+      "text": "Let us break down each one! Weight is Earth's gravity pulling the plane straight downward, right?",
+      "scene": 1,
+      "visual": "gravity"
+    },
+    {
+      "who": "leela",
+      "text": "Correct. To climb into the sky, the plane needs an upward force stronger than its weight, called lift.",
+      "scene": 1,
+      "visual": "airplane",
+      "point": "Lift pushes up against weight"
+    },
+    {
+      "who": "gokul",
+      "text": "And what about thrust and drag?",
+      "scene": 1,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Thrust is the forward push from the engines. Drag is air resistance pulling backward to slow the plane down.",
+      "scene": 1,
+      "visual": "airplane",
+      "point": "Thrust forward; drag backward"
+    },
+    {
+      "who": "gobika",
+      "text": "Drag feels just like the wind pushing your palm when you stick your hand outside a moving car!",
+      "scene": 1,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly! For steady, level flight, lift must equal weight, and thrust must equal drag.",
+      "scene": 1,
+      "visual": "airplane"
+    },
+    {
+      "who": "gokul",
+      "text": "So engines make thrust, and wings make lift. Why aren't aeroplane wings flat like a wooden plank?",
+      "scene": 2,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Look at a wing from the side. It has a teardrop cross-section called an airfoil—curved on top, flatter underneath.",
+      "scene": 2,
+      "visual": "wing",
+      "point": "Wing shape = airfoil"
+    },
+    {
+      "who": "gobika",
+      "text": "And the front edge of the wing is tilted slightly upward into the oncoming wind!",
+      "scene": 2,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Yes, pilots call that tilt the angle of attack. On takeoff, the plane races down the runway at 250 to 290 kilometres per hour.",
+      "scene": 2,
+      "visual": "wing"
+    },
+    {
+      "who": "gokul",
+      "text": "As air rushes past, that tilted airfoil deflects tonnes of air downward!",
+      "scene": 2,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "And remember Newton's third law of motion: for every action, there is an equal and opposite reaction.",
+      "scene": 2,
+      "visual": "wing",
+      "point": "Push air down -> wing pushed up"
+    },
+    {
+      "who": "gobika",
+      "text": "So when the wing pushes air downward, the air pushes the wing upward with an equal lift force!",
+      "scene": 2,
+      "visual": "airplane"
+    },
+    {
+      "who": "gokul",
+      "text": "Does air pressure also help lift the wing?",
+      "scene": 2,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Air flowing over the curved top speeds up and drops in pressure, while slower air underneath keeps higher pressure.",
+      "scene": 2,
+      "visual": "wing",
+      "point": "Lower pressure on top = extra lift"
+    },
+    {
+      "who": "gobika",
+      "text": "That is Bernoulli's principle working right alongside Newton's third law!",
+      "scene": 2,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Let us see fast-moving air create lift right here with a simple home experiment.",
+      "scene": 3,
+      "visual": "paper"
+    },
+    {
+      "who": "gobika",
+      "text": "With an adult helping if you use scissors, cut a strip of notebook paper 4 centimetres wide and 15 centimetres long.",
+      "scene": 3,
+      "visual": "paper"
+    },
+    {
+      "who": "gokul",
+      "text": "Hold one short end just below your lower lip so the paper droops downward—keeping it away from your eyes.",
+      "scene": 3,
+      "visual": "paper"
+    },
+    {
+      "who": "leela",
+      "text": "Now blow a steady stream of air straight across the TOP of the paper, not underneath it.",
+      "scene": 3,
+      "visual": "paper"
+    },
+    {
+      "who": "gobika",
+      "text": "Whoa! The paper lifted straight up into the air, even though I blew on top of it!",
+      "scene": 3,
+      "visual": "paper",
+      "point": "Fast air on top lowers pressure"
+    },
+    {
+      "who": "leela",
+      "text": "Your fast breath lowered the pressure above the strip, so higher-pressure still air underneath pushed it up!",
+      "scene": 3,
+      "visual": "paper"
+    },
+    {
+      "who": "gokul",
+      "text": "That is also why big airports have runways 2 to 3 kilometres long—planes need speed before wings make enough lift!",
+      "scene": 3,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Now let us look at the jet engines that create that huge forward thrust.",
+      "scene": 4,
+      "visual": "airplane"
+    },
+    {
+      "who": "gobika",
+      "text": "How does a modern jet engine actually work?",
+      "scene": 4,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "At the front, a giant spinning fan sucks in massive amounts of air—over a tonne of air every second!",
+      "scene": 4,
+      "visual": "airplane",
+      "point": "Jet engines blast air backward"
+    },
+    {
+      "who": "gokul",
+      "text": "Inside, blades squeeze the air, mix it with fuel, burn it, and blast hot gas out the back.",
+      "scene": 4,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Newton's third law again! Blasting air backward at high speed pushes the aeroplane forward with enormous thrust.",
+      "scene": 4,
+      "visual": "airplane"
+    },
+    {
+      "who": "gobika",
+      "text": "Once the jet is cruising at 900 kilometres per hour, how do pilots steer left, right, up, or down?",
+      "scene": 5,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Pilots use movable hinged flaps on the wings and tail. On the wings, hinged surfaces called ailerons roll the plane left or right.",
+      "scene": 5,
+      "visual": "wing",
+      "point": "Ailerons roll left/right"
+    },
+    {
+      "who": "gokul",
+      "text": "What about the tail at the back?",
+      "scene": 5,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "The horizontal tail has elevators to pitch the nose up or down, and the vertical tail has a rudder to swing left or right.",
+      "scene": 5,
+      "visual": "airplane",
+      "point": "Elevators (pitch), rudder (yaw)"
+    },
+    {
+      "who": "gobika",
+      "text": "Why do passenger jets climb all the way up to 10 to 12 kilometres high—higher than Mount Everest?",
+      "scene": 5,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Two smart reasons! Up at 10,000 metres, the air is much thinner, which cuts drag so the plane burns less fuel.",
+      "scene": 5,
+      "visual": "airplane",
+      "point": "High altitude = less drag"
+    },
+    {
+      "who": "leela",
+      "text": "Plus, flying that high keeps the plane smoothly above most rainstorms and bumpy weather clouds.",
+      "scene": 5,
+      "visual": "sky"
+    },
+    {
+      "who": "gokul",
+      "text": "Outside the cabin window it is minus 50 degrees Celsius, so the cabin is heated and pressurized for passengers!",
+      "scene": 5,
+      "visual": "sky"
+    },
+    {
+      "who": "gobika",
+      "text": "And during landing, pilots extend large wing flaps to slow down while still keeping enough lift to touch down gently.",
+      "scene": 5,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Well noticed, Gobika! Let us do a quick recap before our quiz.",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "gokul",
+      "text": "First, four forces act on every plane: lift, weight, thrust, and drag.",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "gobika",
+      "text": "Second, curved airfoil wings create lift by deflecting air downward and lowering pressure on top.",
+      "scene": 6,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Third, jet engines create thrust, flaps steer the plane, and high altitude reduces drag. Ready for our three-question quiz?",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "gokul",
+      "text": "Ready! Question one, please.",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Question one: Which of the four forces opposes gravity and holds an aeroplane up in the sky?",
+      "scene": 6,
+      "visual": "gravity"
+    },
+    {
+      "who": "gobika",
+      "text": "Lift!",
+      "scene": 6,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Correct! Question two: What is the special teardrop cross-section shape of an aeroplane wing called?",
+      "scene": 6,
+      "visual": "wing"
+    },
+    {
+      "who": "gokul",
+      "text": "An airfoil!",
+      "scene": 6,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Question three: Why do passenger jets cruise at 10 to 12 kilometres high?",
+      "scene": 6,
+      "visual": "sky"
+    },
+    {
+      "who": "gobika",
+      "text": "Because the air is thinner up there, which reduces drag, saves fuel, and stays above most storms!",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Three out of three! Try the paper-strip experiment at home and watch lift happen right in front of you.",
+      "scene": 6,
+      "visual": "paper"
+    },
+    {
+      "who": "gokul",
+      "text": "Thanks for watching GoGo Smart Kids! Hit like and subscribe if you enjoyed this flight.",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "gobika",
+      "text": "Keep looking at the sky and asking questions. See you in our next episode!",
+      "scene": 6,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Bye everyone, safe travels!",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "gokul",
+      "text": "See you soon!",
+      "scene": 6,
+      "visual": "wing"
+    },
+    {
+      "who": "gobika",
+      "text": "Bye!",
+      "scene": 6,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Remember to share this video with a friend who loves aeroplanes!",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "gokul",
+      "text": "And tell us your favourite aircraft in the comments!",
+      "scene": 6,
+      "visual": "airplane"
+    },
+    {
+      "who": "gobika",
+      "text": "See you next time on GoGo Smart Kids!",
+      "scene": 6,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Stay curious!",
+      "scene": 6,
+      "visual": "airplane"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gokul",
+      "text": "How does a 400-tonne aeroplane lift into thin air?",
+      "scene": 1,
+      "visual": "airplane"
+    },
+    {
+      "who": "leela",
+      "text": "Four forces: thrust pushes forward, drag pulls back, weight pulls down, lift pushes up.",
+      "scene": 1,
+      "visual": "airplane",
+      "point": "4 forces of flight"
+    },
+    {
+      "who": "gobika",
+      "text": "Curved, tilted wings called airfoils deflect rushing air downward.",
+      "scene": 2,
+      "visual": "wing"
+    },
+    {
+      "who": "leela",
+      "text": "Pushing air down pushes the wing up—Newton's third law!",
+      "scene": 2,
+      "visual": "wing",
+      "point": "Air down = wing up"
+    },
+    {
+      "who": "gokul",
+      "text": "Faster air over the curved top also lowers pressure for extra lift.",
+      "scene": 3,
+      "visual": "paper"
+    },
+    {
+      "who": "leela",
+      "text": "Jet engines blast air backward to create huge forward thrust.",
+      "scene": 3,
+      "visual": "airplane"
+    },
+    {
+      "who": "gobika",
+      "text": "Try blowing over a strip of paper—watch it rise!",
+      "scene": 4,
+      "visual": "paper"
+    },
+    {
+      "who": "gokul",
+      "text": "Subscribe to GoGo Smart Kids for more awesome science!",
+      "scene": 4,
+      "visual": "airplane"
+    }
+  ]
+}

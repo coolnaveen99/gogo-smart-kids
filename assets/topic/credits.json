@@ -112,5 +112,73 @@
     "source": "GoGo Smart Kids",
     "license": "original",
     "title": "The Heart"
+  },
+  "ruler": {
+    "kind": "photo",
+    "source": "Wikimedia Commons",
+    "license": "CC0",
+    "author": "User:Goele",
+    "title": "Ruler image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Ruler_image.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruler_image.jpg"
+  },
+  "mars": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Mars",
+    "nasa_id": "PIA04591",
+    "url": "http://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg",
+    "page": "https://images.nasa.gov/details/PIA04591"
+  },
+  "airplane": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "F11F Airplane",
+    "nasa_id": "LRC-1957-B701_P-02254",
+    "url": "http://images-assets.nasa.gov/image/LRC-1957-B701_P-02254/LRC-1957-B701_P-02254~medium.jpg",
+    "page": "https://images.nasa.gov/details/LRC-1957-B701_P-02254"
+  },
+  "volcano": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Calbuco Volcano Erupts in Southern Chile",
+    "nasa_id": "calbuco-volcano-erupts-in-southern-chile_17069947000_o",
+    "url": "http://images-assets.nasa.gov/image/calbuco-volcano-erupts-in-southern-chile_17069947000_o/calbuco-volcano-erupts-in-southern-chile_17069947000_o~small.jpg",
+    "page": "https://images.nasa.gov/details/calbuco-volcano-erupts-in-southern-chile_17069947000_o"
+  },
+  "cloud": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Cloud vortices",
+    "nasa_id": "cloud-vortices_22531636120_o",
+    "url": "http://images-assets.nasa.gov/image/cloud-vortices_22531636120_o/cloud-vortices_22531636120_o~medium.jpg",
+    "page": "https://images.nasa.gov/details/cloud-vortices_22531636120_o"
+  },
+  "earthquake": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Earthquake in Hindu Kush Region, Afghanistan",
+    "nasa_id": "PIA20035",
+    "url": "http://images-assets.nasa.gov/image/PIA20035/PIA20035~small.jpg",
+    "page": "https://images.nasa.gov/details/PIA20035"
+  },
+  "prism": {
+    "kind": "photo",
+    "source": "Wikimedia Commons",
+    "license": "CC0",
+    "author": "Jan Helebrant",
+    "title": "Glass optical prism 001 (52277188163)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Glass_optical_prism_001_%2852277188163%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Glass_optical_prism_001_(52277188163).jpg"
   }
 }

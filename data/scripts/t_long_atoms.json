@@ -1,0 +1,466 @@
+{
+  "id": "t_long_atoms",
+  "band": "teen",
+  "theme": "lab",
+  "title": "What's Inside an Atom?",
+  "title_on_screen": "What's Inside an Atom?",
+  "youtube_title": "What's Inside an Atom? Protons, Neutrons & Electrons | GoGo Smart Kids",
+  "short_title": "What's Inside an Atom? (Mostly Empty Space!)",
+  "description": "Everything you can touch—your desk, a five-rupee coin, even your own body—is built from tiny atoms. Ms. Leela, Gobika, and Gokul Raam zoom inside an atom to meet protons, neutrons, and electrons, explore atomic numbers, test static electricity with a plastic comb, and see why solid matter is mostly empty space. For Class 4 to 10 (ages 9-15).\n\nChapters: how tiny is an atom, the three subatomic particles, the cricket stadium scale, static comb experiment, atomic numbers and elements, recap and quick quiz.",
+  "safety": "This lesson uses safe everyday items like a clean plastic comb, tiny bits of paper, and a coin; no chemicals, heat, or sharp tools are needed.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "atoms",
+    "protons neutrons electrons",
+    "atomic structure",
+    "chemistry for kids",
+    "periodic table",
+    "Class 9 science",
+    "ages 9-15",
+    "science explained"
+  ],
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! Look at this wooden pencil and this five-rupee coin.",
+      "scene": 1,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "If you kept splitting that pencil tip smaller and smaller, would you ever hit a piece you couldn't split?",
+      "scene": 1,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Ancient thinkers asked that exact question over 2,400 years ago! In India, Sage Kanada called the smallest unit 'paramanu.'",
+      "scene": 1,
+      "visual": "atom",
+      "point": "Atom = tiny building block"
+    },
+    {
+      "who": "leela",
+      "text": "And in ancient Greece, thinkers called it 'atomos,' which literally means uncuttable.",
+      "scene": 1,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "How small is a single atom, Ms. Leela?",
+      "scene": 1,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Unimaginably tiny. About one million atoms lined up side by side would match the width of one strand of hair!",
+      "scene": 1,
+      "visual": "atom",
+      "point": "1 million atoms = 1 hair width"
+    },
+    {
+      "who": "gokul",
+      "text": "Whoa! Then how many atoms are packed inside this one five-rupee coin?",
+      "scene": 1,
+      "visual": "coin"
+    },
+    {
+      "who": "leela",
+      "text": "Roughly fifty thousand billion billion atoms—a five followed by twenty-two zeros!",
+      "scene": 1,
+      "visual": "coin",
+      "point": "1 coin = ~5 x 10^22 atoms"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait—if 'atomos' means uncuttable, does that mean nothing is inside an atom?",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Over the last 130 years, scientists proved that atoms ARE made of even smaller subatomic particles.",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "How many kinds of particles live inside an atom?",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Three main ones: protons, neutrons, and electrons. Right at the centre sits a dense core called the nucleus.",
+      "scene": 2,
+      "visual": "atom",
+      "point": "Core = nucleus (protons + neutrons)"
+    },
+    {
+      "who": "gobika",
+      "text": "Which particles are packed inside the nucleus?",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Protons and neutrons! Protons have a positive electric charge, like the plus end of a battery.",
+      "scene": 2,
+      "visual": "atom",
+      "point": "Proton (+), Neutron (0)"
+    },
+    {
+      "who": "leela",
+      "text": "Neutrons have zero electric charge—they are completely neutral, helping hold the nucleus together.",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "And where do the electrons live?",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Electrons carry a negative electric charge. They whiz around the nucleus in a fuzzy region called the electron cloud.",
+      "scene": 2,
+      "visual": "atom",
+      "point": "Electron (-) in outer cloud"
+    },
+    {
+      "who": "gobika",
+      "text": "Are protons, neutrons, and electrons all the same weight?",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Not even close! Protons and neutrons have nearly the same mass, while an electron is 1,836 times lighter than a proton.",
+      "scene": 2,
+      "visual": "atom",
+      "point": "Electron is ~1,836x lighter"
+    },
+    {
+      "who": "gokul",
+      "text": "So over 99.9 percent of an atom's mass is packed inside that tiny nucleus!",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly! Now let us picture how tiny the nucleus is compared to the whole atom.",
+      "scene": 3,
+      "visual": "stadium"
+    },
+    {
+      "who": "gobika",
+      "text": "Give us a comparison we can really see!",
+      "scene": 3,
+      "visual": "stadium"
+    },
+    {
+      "who": "leela",
+      "text": "Picture a huge cricket stadium like Chepauk in Chennai or Eden Gardens in Kolkata. Place one tiny marble on the pitch.",
+      "scene": 3,
+      "visual": "stadium",
+      "point": "Nucleus = marble in a stadium"
+    },
+    {
+      "who": "gokul",
+      "text": "The marble is the nucleus, and the outer stands are where the electrons zip around?",
+      "scene": 3,
+      "visual": "stadium"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! That means every atom is more than 99.9999 percent empty space!",
+      "scene": 3,
+      "visual": "atom",
+      "point": "Atoms are >99.99% empty space"
+    },
+    {
+      "who": "gobika",
+      "text": "Hold on! If my hand and this desk are mostly empty space, why doesn't my hand pass right through?",
+      "scene": 3,
+      "visual": "desk"
+    },
+    {
+      "who": "leela",
+      "text": "Press your palm down on the desk. You feel solid resistance because of invisible electric forces!",
+      "scene": 3,
+      "visual": "magnet"
+    },
+    {
+      "who": "gokul",
+      "text": "Like pushing two north poles of magnets together and feeling them push apart?",
+      "scene": 3,
+      "visual": "magnet"
+    },
+    {
+      "who": "leela",
+      "text": "Very similar! The negative electrons on your hand's atoms strongly repel the negative electrons on the desk's atoms.",
+      "scene": 3,
+      "visual": "atom",
+      "point": "Electrons repel each other"
+    },
+    {
+      "who": "gobika",
+      "text": "Can we prove those invisible electrons exist with a safe home experiment?",
+      "scene": 4,
+      "visual": "comb"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Tear a few tiny bits of dry paper on a table. Now run a dry plastic comb through dry hair ten times.",
+      "scene": 4,
+      "visual": "comb"
+    },
+    {
+      "who": "gokul",
+      "text": "Now I will hold the comb one centimetre above the paper bits—without touching them!",
+      "scene": 4,
+      "visual": "paper"
+    },
+    {
+      "who": "gobika",
+      "text": "WHOA! The paper bits jumped straight up and stuck to the comb like magic!",
+      "scene": 4,
+      "visual": "comb",
+      "point": "Rubbing transfers loose electrons"
+    },
+    {
+      "who": "leela",
+      "text": "Not magic—electrons! Rubbing transferred loose negative electrons from your hair onto the comb, creating static electricity.",
+      "scene": 4,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "That static charge pulls on the atoms inside the paper bits!",
+      "scene": 4,
+      "visual": "paper"
+    },
+    {
+      "who": "gobika",
+      "text": "Ms. Leela, if all atoms use protons, neutrons, and electrons, why is gold different from oxygen or carbon?",
+      "scene": 5,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "It all depends on the number of protons! That count is called the atomic number, and it decides the element.",
+      "scene": 5,
+      "visual": "atom",
+      "point": "Protons = atomic number"
+    },
+    {
+      "who": "gokul",
+      "text": "Let us hear a few real numbers from the periodic table!",
+      "scene": 5,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Hydrogen—the lightest element—has 1 proton. Carbon, in pencil lead and diamonds, has 6 protons.",
+      "scene": 5,
+      "visual": "atom",
+      "point": "H=1, C=6, O=8, Fe=26, Au=79"
+    },
+    {
+      "who": "leela",
+      "text": "Oxygen in the air we breathe has 8 protons, iron has 26, and gold has 79 protons.",
+      "scene": 5,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "In a neutral atom, does the number of electrons match the number of protons?",
+      "scene": 5,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Six positive protons and six negative electrons balance out to a total charge of zero.",
+      "scene": 5,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "What happens when atoms share or trade their outer electrons?",
+      "scene": 5,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "They bond together to build molecules! Two hydrogen atoms and one oxygen atom join to make H2O—water.",
+      "scene": 5,
+      "visual": "water",
+      "point": "Bonded atoms = molecules (H2O)"
+    },
+    {
+      "who": "gobika",
+      "text": "How many water molecules are in one single drop of water?",
+      "scene": 5,
+      "visual": "water"
+    },
+    {
+      "who": "leela",
+      "text": "Over a sextillion—a one followed by twenty-one zeros! And 118 known elements build everything in the universe.",
+      "scene": 5,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "Time for a quick recap! First, atoms are tiny building blocks—about one million fit across a hair.",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "Second, the nucleus holds positive protons and neutral neutrons, while lighter negative electrons orbit in empty space.",
+      "scene": 6,
+      "visual": "stadium"
+    },
+    {
+      "who": "leela",
+      "text": "Third, the proton count decides the element, and electron repulsion makes objects feel solid. Ready for our quiz?",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "Ready! Question one, please.",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Question one: Which two subatomic particles live inside an atom's nucleus?",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "Protons and neutrons!",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Correct! Question two: Which particle's count—the atomic number—decides whether an atom is carbon or gold?",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "The number of protons!",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Question three: If atoms are over 99.99 percent empty space, why doesn't your hand pass through a desk?",
+      "scene": 6,
+      "visual": "desk"
+    },
+    {
+      "who": "gokul",
+      "text": "Because the negatively charged electrons on the outside of the atoms repel each other!",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Three out of three! Try the plastic-comb and paper-bits experiment at home to see electrons in action.",
+      "scene": 6,
+      "visual": "comb"
+    },
+    {
+      "who": "gobika",
+      "text": "Thanks for watching GoGo Smart Kids! Hit like and subscribe if you enjoyed this atomic journey.",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "gokul",
+      "text": "Stay curious, and see you in the next science adventure!",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Bye everyone!",
+      "scene": 6,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "See you soon!",
+      "scene": 6,
+      "visual": "coin"
+    },
+    {
+      "who": "gokul",
+      "text": "Keep exploring!",
+      "scene": 6,
+      "visual": "atom"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "What is actually inside a single tiny atom?",
+      "scene": 1,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "A dense centre called the nucleus, made of positive protons and neutral neutrons.",
+      "scene": 1,
+      "visual": "atom",
+      "point": "Nucleus: protons + neutrons"
+    },
+    {
+      "who": "gokul",
+      "text": "And negative electrons zip around the outside in a cloud!",
+      "scene": 2,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "If an atom were a cricket stadium, the nucleus would be one marble.",
+      "scene": 2,
+      "visual": "stadium",
+      "point": "99.99% empty space!"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait—then why doesn't my hand pass through a solid desk?",
+      "scene": 3,
+      "visual": "desk"
+    },
+    {
+      "who": "leela",
+      "text": "Because outer electrons repel each other like matching magnet poles.",
+      "scene": 3,
+      "visual": "magnet"
+    },
+    {
+      "who": "gokul",
+      "text": "And the number of protons decides whether it is carbon, oxygen, or gold!",
+      "scene": 4,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "Subscribe to GoGo Smart Kids for more cool science!",
+      "scene": 4,
+      "visual": "atom"
+    }
+  ]
+}

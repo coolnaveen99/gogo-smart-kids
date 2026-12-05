@@ -1,0 +1,468 @@
+{
+  "id": "t_long_sound",
+  "band": "teen",
+  "theme": "lab",
+  "title": "How Sound Travels",
+  "title_on_screen": "How Sound Travels",
+  "youtube_title": "How Sound Travels: Vibrations, Speed & Your Ears | GoGo Smart Kids",
+  "short_title": "How Does Sound Travel Through Air & Solids?",
+  "description": "Every clap, tabla beat, and whisper starts with a tiny vibration. Ms. Leela, Gobika, and Gokul Raam explain how sound waves travel through air, water, and solids, why outer space is silent, pitch versus loudness, and a safe spoon-on-a-string experiment. For Class 4 to 10 (ages 9-15).\n\nChapters: vibrations make sound, compression waves, solids vs liquids vs gases, the spoon-on-a-string experiment, space and echoes, pitch and loudness, recap and quick quiz.",
+  "safety": "Keep the string away from your neck and tap the spoon gently so it does not swing into your face or eyes.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "how sound travels",
+    "sound waves",
+    "vibrations",
+    "pitch and frequency",
+    "physics for kids",
+    "acoustics",
+    "Class 8 science",
+    "ages 9-15",
+    "science experiment"
+  ],
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! Put two fingers gently on the front of your throat and hum.",
+      "scene": 1,
+      "visual": "ear"
+    },
+    {
+      "who": "gobika",
+      "text": "Ooh! I can feel a fast little buzzing wiggle right under my fingertips!",
+      "scene": 1,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "That tiny wiggle is the secret behind every sound in the universe. All sound begins with a vibration.",
+      "scene": 1,
+      "visual": "wave",
+      "point": "All sound starts with vibration"
+    },
+    {
+      "who": "gokul",
+      "text": "Even a tabla, a school bell, or a cricket bat hitting a leather ball?",
+      "scene": 1,
+      "visual": "drum"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! When you strike a tabla, its stretched skin moves rapidly up and down, pushing the air right beside it.",
+      "scene": 1,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait—when I speak, does the air from my mouth fly all the way across the room to Gokul's ear?",
+      "scene": 2,
+      "visual": "ear"
+    },
+    {
+      "who": "leela",
+      "text": "Great question! No, the air molecules stay in roughly the same spot. They just bump their neighbours like dominoes.",
+      "scene": 2,
+      "visual": "wave",
+      "point": "Energy travels, not the air"
+    },
+    {
+      "who": "gokul",
+      "text": "So one air molecule shoves the next, squeezing them together, and then they bounce back apart.",
+      "scene": 2,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly! Scientists call this a longitudinal or compression wave. Squeezed regions are compressions; spread-out regions are rarefactions.",
+      "scene": 2,
+      "visual": "wave",
+      "point": "Sound = compression waves"
+    },
+    {
+      "who": "gobika",
+      "text": "Once those invisible waves reach my ear, how do I actually hear them?",
+      "scene": 2,
+      "visual": "ear"
+    },
+    {
+      "who": "leela",
+      "text": "The wave hits your eardrum—a thin stretched membrane—making it vibrate at the exact same speed.",
+      "scene": 2,
+      "visual": "ear"
+    },
+    {
+      "who": "gokul",
+      "text": "And then what happens inside the ear?",
+      "scene": 2,
+      "visual": "ear"
+    },
+    {
+      "who": "leela",
+      "text": "Three tiny bones pass that vibration to your inner ear, which turns it into electrical signals for your brain.",
+      "scene": 2,
+      "visual": "ear"
+    },
+    {
+      "who": "gokul",
+      "text": "How fast does sound travel through air?",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "At 20 degrees Celsius, sound travels through air at 343 metres per second—about 1,235 kilometres per hour!",
+      "scene": 3,
+      "visual": "wave",
+      "point": "Speed in air: ~343 m/s"
+    },
+    {
+      "who": "gobika",
+      "text": "That is fast, yet during a monsoon storm we always see lightning before we hear thunder!",
+      "scene": 3,
+      "visual": "lightning"
+    },
+    {
+      "who": "leela",
+      "text": "Because light zooms at 300,000 kilometres per second—nearly a million times faster than sound!",
+      "scene": 3,
+      "visual": "lightning"
+    },
+    {
+      "who": "gokul",
+      "text": "So counting three seconds between the flash and thunder means the lightning struck about one kilometre away.",
+      "scene": 3,
+      "visual": "lightning",
+      "point": "3 seconds delay = ~1 km away"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Now, does sound travel faster through air, water, or solid steel?",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "Air, right? Because air is light and empty, so waves shouldn't get blocked.",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Actually, it is the exact opposite! Sound travels slowest in gases, faster in liquids, and fastest in solids.",
+      "scene": 3,
+      "visual": "wave",
+      "point": "Fastest in solids, slowest in air"
+    },
+    {
+      "who": "gokul",
+      "text": "Why would a solid steel rail carry sound faster than open air?",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Picture our dominoes again. In air, molecules are far apart. In solids, atoms are packed tightly together!",
+      "scene": 3,
+      "visual": "atom"
+    },
+    {
+      "who": "gobika",
+      "text": "How much faster is sound in water and steel?",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "In water, sound moves at 1,480 metres per second—over four times faster than in air.",
+      "scene": 3,
+      "visual": "wave",
+      "point": "Water: 1,480 m/s"
+    },
+    {
+      "who": "leela",
+      "text": "In solid steel, it zooms at nearly 5,960 metres per second—more than seventeen times faster than in air!",
+      "scene": 3,
+      "visual": "wave",
+      "point": "Steel: ~5,960 m/s"
+    },
+    {
+      "who": "gokul",
+      "text": "That is why whales hear each other across oceans, and why railway platforms vibrate before a train arrives!",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Never stand near tracks, of course! Let us test sound in a solid safely right here at our desk.",
+      "scene": 4,
+      "visual": "spoon"
+    },
+    {
+      "who": "gobika",
+      "text": "Tie a stainless-steel spoon to the middle of a one-metre cotton string for our home experiment.",
+      "scene": 4,
+      "visual": "spoon"
+    },
+    {
+      "who": "gokul",
+      "text": "Safety first: keep the string away from your neck and tap gently so the spoon never swings toward your face.",
+      "scene": 4,
+      "visual": "spoon"
+    },
+    {
+      "who": "leela",
+      "text": "First, hold the string out and tap the spoon lightly against the wooden desk. What do you hear?",
+      "scene": 4,
+      "visual": "spoon"
+    },
+    {
+      "who": "gobika",
+      "text": "Just a soft, tinny clink travelling through the air.",
+      "scene": 4,
+      "visual": "ear"
+    },
+    {
+      "who": "leela",
+      "text": "Now wrap the string ends around your index fingers, press your fingertips gently over your ears, and tap again.",
+      "scene": 4,
+      "visual": "ear"
+    },
+    {
+      "who": "gokul",
+      "text": "WHOA! It sounds like a giant bronze temple bell! Why is it so deep and loud?",
+      "scene": 4,
+      "visual": "bell",
+      "point": "Solids carry vibrations better"
+    },
+    {
+      "who": "leela",
+      "text": "Because the vibrations travelled straight through the solid spoon and string into your ears, losing far less energy.",
+      "scene": 4,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait—if sound needs particles to bump into each other, what happens in outer space?",
+      "scene": 5,
+      "visual": "space-station"
+    },
+    {
+      "who": "leela",
+      "text": "Space is a near-perfect vacuum with almost no gas molecules. Sound cannot travel there at all—it is completely silent!",
+      "scene": 5,
+      "visual": "space-station",
+      "point": "No air in space = silence"
+    },
+    {
+      "who": "gokul",
+      "text": "So those loud spaceship explosions in movies are totally impossible!",
+      "scene": 5,
+      "visual": "rocket"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Astronauts outside the International Space Station talk using radio waves, which do not need air.",
+      "scene": 5,
+      "visual": "space-station"
+    },
+    {
+      "who": "gobika",
+      "text": "What about echoes, like shouting near a hillside in Ooty or inside an empty hall?",
+      "scene": 5,
+      "visual": "mountain"
+    },
+    {
+      "who": "leela",
+      "text": "An echo is a sound wave bouncing off a hard surface. To hear a clear echo, the wall must be at least 17 metres away!",
+      "scene": 5,
+      "visual": "wave",
+      "point": "Clear echo needs >= 17 m"
+    },
+    {
+      "who": "gokul",
+      "text": "Why does a flute sound high, while a bass drum sounds low?",
+      "scene": 6,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "That is pitch, controlled by frequency—how many vibrations happen per second, measured in Hertz.",
+      "scene": 6,
+      "visual": "wave",
+      "point": "Frequency (Hz) = pitch"
+    },
+    {
+      "who": "gobika",
+      "text": "Fast vibrations make a high pitch, and slow vibrations make a low pitch!",
+      "scene": 6,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Right! Humans hear from 20 Hertz to 20,000 Hertz. Bats use even higher ultrasound waves to hunt in the dark.",
+      "scene": 6,
+      "visual": "ear",
+      "point": "Human hearing: 20-20,000 Hz"
+    },
+    {
+      "who": "gokul",
+      "text": "And what makes a sound loud or soft?",
+      "scene": 6,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "That is amplitude—how big the vibrations are. Loudness is measured in decibels.",
+      "scene": 6,
+      "visual": "ear",
+      "point": "Loudness = decibels (dB)"
+    },
+    {
+      "who": "leela",
+      "text": "A quiet whisper is 30 decibels, normal speech is 60, and loud firecrackers can pass 120 decibels and harm ears.",
+      "scene": 6,
+      "visual": "ear"
+    },
+    {
+      "who": "gobika",
+      "text": "Time for a quick recap! First, all sound starts with vibrations travelling as compression waves.",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "gokul",
+      "text": "Second, sound travels fastest in solids, slower in liquids, slowest in gases, and not at all in space.",
+      "scene": 7,
+      "visual": "space-station"
+    },
+    {
+      "who": "leela",
+      "text": "Third, frequency sets pitch in Hertz, and amplitude sets loudness in decibels. Ready for our three-question quiz?",
+      "scene": 7,
+      "visual": "ear"
+    },
+    {
+      "who": "gobika",
+      "text": "Ready! Hit us with question one.",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Question one: Roughly how fast does sound travel through air at room temperature?",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "gokul",
+      "text": "About 343 metres per second!",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Correct! Question two: Through which material does sound travel fastest—air, water, or steel?",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "Steel, at nearly 5,960 metres per second, because its atoms are packed tightly!",
+      "scene": 7,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Question three: Why can't astronauts hear sounds outside their spacecraft in space?",
+      "scene": 7,
+      "visual": "space-station"
+    },
+    {
+      "who": "gokul",
+      "text": "Because space is a vacuum with no air molecules to carry sound vibrations!",
+      "scene": 7,
+      "visual": "space-station"
+    },
+    {
+      "who": "leela",
+      "text": "Three out of three! Try the spoon-on-a-string experiment at home and hear the temple-bell effect.",
+      "scene": 7,
+      "visual": "spoon"
+    },
+    {
+      "who": "gobika",
+      "text": "Thanks for watching GoGo Smart Kids! Hit like and subscribe for more fun science.",
+      "scene": 7,
+      "visual": "ear"
+    },
+    {
+      "who": "gokul",
+      "text": "Stay curious, and see you in the next episode!",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Bye everyone!",
+      "scene": 7,
+      "visual": "ear"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gokul",
+      "text": "How does a whisper cross a room to reach your ears?",
+      "scene": 1,
+      "visual": "ear"
+    },
+    {
+      "who": "leela",
+      "text": "Every sound starts with a vibration that bumps nearby air molecules.",
+      "scene": 1,
+      "visual": "wave",
+      "point": "Sound = vibrations"
+    },
+    {
+      "who": "gobika",
+      "text": "Those bumps travel like falling dominoes at 343 metres per second!",
+      "scene": 2,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Sound travels even faster in water and fastest of all in solids.",
+      "scene": 2,
+      "visual": "wave",
+      "point": "Fastest in solids"
+    },
+    {
+      "who": "gokul",
+      "text": "Because solid particles are packed tight and pass vibrations instantly.",
+      "scene": 3,
+      "visual": "atom"
+    },
+    {
+      "who": "leela",
+      "text": "In outer space, there is no air, so sound cannot travel at all!",
+      "scene": 3,
+      "visual": "space-station",
+      "point": "Space is silent"
+    },
+    {
+      "who": "gobika",
+      "text": "Fast vibrations make high pitch; slow vibrations make low pitch.",
+      "scene": 4,
+      "visual": "ear"
+    },
+    {
+      "who": "gokul",
+      "text": "Subscribe to GoGo Smart Kids for more awesome science!",
+      "scene": 4,
+      "visual": "wave"
+    }
+  ]
+}

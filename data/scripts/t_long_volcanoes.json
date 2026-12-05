@@ -1,0 +1,467 @@
+{
+  "id": "t_long_volcanoes",
+  "band": "teen",
+  "theme": "nature",
+  "title": "How Volcanoes Erupt",
+  "title_on_screen": "How Volcanoes Erupt",
+  "youtube_title": "How Volcanoes Erupt: Magma, Lava & Pressure Explained | GoGo Smart Kids",
+  "short_title": "How Do Volcanoes Erupt? (Like a Soda Bottle!)",
+  "description": "Deep beneath Earth's crust, rock gets so hot that it melts into glowing magma. Ms. Leela, Gobika, and Gokul Raam explain the difference between magma and lava, why trapped gases cause explosive eruptions, the Ring of Fire, India's only active volcano on Barren Island, the ancient Deccan Traps, and a safe baking-soda volcano experiment. For Class 4 to 10 (ages 9-15).\n\nChapters: magma vs lava, why volcanoes erupt, gentle vs explosive eruptions, safe baking-soda demo, Ring of Fire and India's volcanoes, recap and quick quiz.",
+  "safety": "Do the baking-soda and vinegar volcano outdoors or on a tray with an adult watching. Never touch your eyes after handling vinegar, and never mix unknown household chemicals.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "volcanoes",
+    "how volcanoes erupt",
+    "magma and lava",
+    "Ring of Fire",
+    "Barren Island",
+    "geology for kids",
+    "Class 7 geography",
+    "ages 9-15",
+    "science experiment"
+  ],
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! Today we are exploring one of nature's most dramatic forces—volcanoes!",
+      "scene": 1,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "A volcano looks like an ordinary mountain, until glowing orange liquid rock blasts out. Where does it come from?",
+      "scene": 1,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Deep beneath Earth's crust, in the upper mantle, intense heat and pressure melt solid rock into thick liquid magma.",
+      "scene": 1,
+      "visual": "volcano",
+      "point": "Magma = melted rock underground"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait—so what is the exact difference between magma and lava?",
+      "scene": 1,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Easy to remember! Underground, melted rock is called magma. The moment it reaches Earth's surface, we call it lava.",
+      "scene": 1,
+      "visual": "volcano",
+      "point": "Lava = melted rock on surface"
+    },
+    {
+      "who": "gokul",
+      "text": "How hot is fresh lava when it pours out?",
+      "scene": 1,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Between 700 and 1,200 degrees Celsius—many times hotter than a kitchen oven!",
+      "scene": 1,
+      "visual": "volcano",
+      "point": "Lava: 700-1,200 degrees C"
+    },
+    {
+      "who": "gobika",
+      "text": "If magma is heavy liquid rock, why does it rise UP toward the surface instead of staying down?",
+      "scene": 2,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Hot magma is slightly less dense than the solid rock around it, so it slowly floats upward into a magma chamber.",
+      "scene": 2,
+      "visual": "volcano",
+      "point": "Hot magma rises into a chamber"
+    },
+    {
+      "who": "gokul",
+      "text": "And what turns a quiet underground magma chamber into a roaring eruption?",
+      "scene": 2,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Trapped gases! Magma holds dissolved gases—mostly water vapour, carbon dioxide, and sulphur dioxide.",
+      "scene": 2,
+      "visual": "volcano",
+      "point": "Trapped gas builds pressure"
+    },
+    {
+      "who": "gobika",
+      "text": "Just like the fizzy carbon dioxide gas trapped inside a sealed bottle of goli soda or cola!",
+      "scene": 2,
+      "visual": "bottle"
+    },
+    {
+      "who": "leela",
+      "text": "Perfect comparison, Gobika! Shake a sealed soda bottle and pressure builds. Open the cap, and expanding bubbles blast liquid out.",
+      "scene": 2,
+      "visual": "bottle"
+    },
+    {
+      "who": "leela",
+      "text": "Inside a volcano, as magma rises, pressure drops, gas bubbles expand rapidly, and they blast magma out through a vent!",
+      "scene": 2,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "Why do some volcanoes ooze lava slowly like honey, while others explode with massive ash clouds?",
+      "scene": 3,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "It depends on viscosity—how thick and sticky the magma is, which is controlled by a mineral called silica.",
+      "scene": 3,
+      "visual": "volcano",
+      "point": "Silica controls magma thickness"
+    },
+    {
+      "who": "gobika",
+      "text": "So runny magma with less silica lets gas bubbles escape easily?",
+      "scene": 3,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly! Runny magma creates gentle, glowing rivers of lava, like the shield volcanoes in Hawaii.",
+      "scene": 3,
+      "visual": "volcano",
+      "point": "Runny magma = gentle flows"
+    },
+    {
+      "who": "gokul",
+      "text": "And thick, sticky magma traps gas bubbles until the pressure gets enormous!",
+      "scene": 3,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Thick magma holds back gas until it blasts out explosively, shooting ash plumes 20 to 30 kilometres high!",
+      "scene": 3,
+      "visual": "volcano",
+      "point": "Thick magma = explosive eruption"
+    },
+    {
+      "who": "gobika",
+      "text": "Can we model how expanding gas pushes liquid out right here on our tray?",
+      "scene": 4,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Yes, with a safe chemical reaction! Always do this on a tray or outdoors with an adult watching when pouring vinegar.",
+      "scene": 4,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "We have a small cup on our tray with two spoons of baking soda, a drop of dish soap, and orange food colour.",
+      "scene": 4,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Now I will pour in a quarter cup of vinegar. Step back and watch closely!",
+      "scene": 4,
+      "visual": "volcano"
+    },
+    {
+      "who": "gobika",
+      "text": "WHOA! Bright orange foam is surging right over the rim! Is there any heat in that reaction?",
+      "scene": 4,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Zero heat—just cool chemistry! Baking soda and vinegar react to make carbon dioxide gas bubbles that push the foam upward.",
+      "scene": 4,
+      "visual": "volcano",
+      "point": "CO2 bubbles push foam upward"
+    },
+    {
+      "who": "gokul",
+      "text": "Where on Earth do most real volcanoes happen?",
+      "scene": 5,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "There are about 1,350 potentially active volcanoes on land, and roughly 75 percent sit along the Pacific Ring of Fire.",
+      "scene": 5,
+      "visual": "plate",
+      "point": "75% are in the Ring of Fire"
+    },
+    {
+      "who": "gobika",
+      "text": "What makes the Ring of Fire so active?",
+      "scene": 5,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "It is a giant horseshoe of tectonic plate boundaries around the Pacific Ocean where plates collide and dive underground.",
+      "scene": 5,
+      "visual": "plate"
+    },
+    {
+      "who": "gokul",
+      "text": "Does India have any active volcanoes?",
+      "scene": 5,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Barren Island in the Andaman and Nicobar Islands is India's only active volcano, sitting in the Andaman Sea.",
+      "scene": 5,
+      "visual": "volcano",
+      "point": "India's active volcano: Barren Island"
+    },
+    {
+      "who": "gobika",
+      "text": "What about the Indian mainland? Are there any ancient volcanic rocks?",
+      "scene": 5,
+      "visual": "mountain"
+    },
+    {
+      "who": "leela",
+      "text": "Huge ones! About 66 million years ago, massive lava flows formed the Deccan Traps across Maharashtra and the Western Ghats!",
+      "scene": 5,
+      "visual": "mountain",
+      "point": "Deccan Traps = ancient lava flows"
+    },
+    {
+      "who": "gokul",
+      "text": "Are volcanoes only destructive, or do they also help life on Earth?",
+      "scene": 5,
+      "visual": "leaf"
+    },
+    {
+      "who": "leela",
+      "text": "They build new land—entire islands like Hawaii were made by volcanoes! Plus, weathered volcanic ash creates super-fertile soil.",
+      "scene": 5,
+      "visual": "leaf",
+      "point": "Volcanic ash makes fertile soil"
+    },
+    {
+      "who": "gobika",
+      "text": "In fact, the rich black cotton soil of western India comes from weathered Deccan Trap volcanic rock!",
+      "scene": 5,
+      "visual": "leaf"
+    },
+    {
+      "who": "leela",
+      "text": "Great connection, Gobika! Let us do a quick recap before our quiz.",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "First, melted rock underground is magma, and on the surface it is lava at 700 to 1,200 degrees Celsius.",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gobika",
+      "text": "Second, expanding trapped gases drive eruptions—runny magma flows gently, while thick magma erupts explosively.",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Third, 75 percent of volcanoes line the Ring of Fire, and India's active volcano is Barren Island. Ready for our quiz?",
+      "scene": 6,
+      "visual": "plate"
+    },
+    {
+      "who": "gokul",
+      "text": "Ready! Question one, please.",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Question one: What do we call melted rock while it is still underground?",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gobika",
+      "text": "Magma! It only becomes lava once it reaches Earth's surface.",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Correct! Question two: Which kind of magma causes explosive eruptions—runny or thick and sticky?",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "Thick and sticky magma, because it traps gas bubbles until enormous pressure builds up!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Question three: What is the name of India's only active volcano?",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gobika",
+      "text": "Barren Island in the Andaman and Nicobar Islands!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Three out of three! Try the baking-soda and vinegar volcano on a tray with an adult watching at home.",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "Thanks for watching GoGo Smart Kids! Hit like and subscribe for more exciting science lessons.",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gobika",
+      "text": "Stay curious, and see you in the next episode!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Bye everyone!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "Tell us in the comments which volcano fascinates you most!",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gobika",
+      "text": "And don't forget to share this video with your classmates!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Remember: never touch your eyes after handling vinegar, and wash your hands after the experiment.",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "Science is always better when we stay safe!",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gobika",
+      "text": "See you next time on GoGo Smart Kids!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Keep exploring our amazing planet!",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "Bye!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gobika",
+      "text": "Bye everyone!",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "See you in the next class!",
+      "scene": 6,
+      "visual": "volcano"
+    },
+    {
+      "who": "gokul",
+      "text": "Stay smart!",
+      "scene": 6,
+      "visual": "earth"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "What makes a volcano suddenly erupt?",
+      "scene": 1,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "Deep underground, rock melts into magma at over 700 degrees Celsius.",
+      "scene": 1,
+      "visual": "volcano",
+      "point": "Underground = magma"
+    },
+    {
+      "who": "gokul",
+      "text": "Hot magma rises and traps gases, just like a shaken soda bottle!",
+      "scene": 2,
+      "visual": "bottle"
+    },
+    {
+      "who": "leela",
+      "text": "When pressure drops, expanding gas bubbles blast magma out as lava.",
+      "scene": 2,
+      "visual": "volcano",
+      "point": "On surface = lava"
+    },
+    {
+      "who": "gobika",
+      "text": "Runny magma oozes gently, while thick magma explodes with ash.",
+      "scene": 3,
+      "visual": "volcano"
+    },
+    {
+      "who": "leela",
+      "text": "75% of active volcanoes sit along the Pacific Ring of Fire.",
+      "scene": 3,
+      "visual": "plate",
+      "point": "Pacific Ring of Fire"
+    },
+    {
+      "who": "gokul",
+      "text": "And India's only active volcano is on Barren Island!",
+      "scene": 4,
+      "visual": "volcano"
+    },
+    {
+      "who": "gobika",
+      "text": "Subscribe to GoGo Smart Kids for more awesome science!",
+      "scene": 4,
+      "visual": "earth"
+    }
+  ]
+}

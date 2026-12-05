@@ -129,6 +129,15 @@ class DrawAndPaintTests(unittest.TestCase):
         self.assertIn("public domain", text)
 
 
+    def test_false_match_slugs_are_draw_only(self):
+        from pipeline.topicart import DRAW_ONLY, resolve_image
+        # These keywords previously fetched the wrong NASA/Commons photo
+        # (Mars "Home Plate", Saturn "Daphnis Waves", Lunar Flashlight, etc.).
+        for slug in ("plate", "wave", "flashlight", "leaf", "magnet", "atom", "lightning", "eye"):
+            self.assertIn(slug, DRAW_ONLY)
+        image, credit = resolve_image("plate", allow_net=True)
+        self.assertEqual(credit.get("kind"), "drawn")
+
     def test_heart_is_drawn_not_fetched(self):
         from pipeline.topicart import DRAW_ONLY, resolve_image
         self.assertIn("heart", DRAW_ONLY)

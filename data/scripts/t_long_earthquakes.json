@@ -1,0 +1,448 @@
+{
+  "id": "t_long_earthquakes",
+  "band": "teen",
+  "theme": "nature",
+  "title": "Why the Ground Shakes",
+  "title_on_screen": "Why the Ground Shakes",
+  "youtube_title": "Why the Ground Shakes: Tectonic Plates & Earthquakes | GoGo Smart Kids",
+  "short_title": "Why Does the Ground Shake in an Earthquake?",
+  "description": "The ground feels solid under our feet, so why does it suddenly shake during an earthquake? Ms. Leela, Gobika, and Gokul Raam explore tectonic plates, fault lines, seismic waves, the Richter and moment magnitude scales, and earthquake safety. For Class 4 to 10 (ages 9-15).\n\nChapters: Earth's giant puzzle, moving tectonic plates, the ruler snap demo, seismic waves, measuring earthquakes, recap and quick quiz.",
+  "safety": "Use a flexible plastic ruler gently so it does not snap and fly toward anyone's face. During a real earthquake, practice Drop, Cover, and Hold On.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "earthquakes",
+    "tectonic plates",
+    "seismic waves",
+    "geology for kids",
+    "Himalayas",
+    "natural disasters",
+    "Class 7 geography",
+    "ages 9-15",
+    "science explained"
+  ],
+  "lines": [
+    {
+      "who": "gokul",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! The floor under our feet feels rock solid, right?",
+      "scene": 1,
+      "visual": "earth"
+    },
+    {
+      "who": "gobika",
+      "text": "Totally solid. Until an earthquake hits and suddenly the whole room starts shaking!",
+      "scene": 1,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gokul",
+      "text": "Ms. Leela, why does solid rock suddenly move like jelly?",
+      "scene": 1,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "Because Earth's outer shell is not one solid piece. It is cracked into giant slabs called tectonic plates.",
+      "scene": 1,
+      "visual": "plate",
+      "point": "Earth's crust = tectonic plates"
+    },
+    {
+      "who": "gobika",
+      "text": "Like a hard-boiled egg with cracks all over its shell?",
+      "scene": 1,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "That is a brilliant picture, Gobika. There are seven major plates and dozens of smaller ones fitting together like a jigsaw puzzle.",
+      "scene": 1,
+      "visual": "plate"
+    },
+    {
+      "who": "gokul",
+      "text": "How thick are these plates, and what are they sitting on?",
+      "scene": 1,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "Each plate is about 50 to 100 kilometres thick. They float slowly on top of hotter, softer rock deep in Earth's mantle.",
+      "scene": 1,
+      "visual": "earth",
+      "point": "Plates are 50-100 km thick"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait—if they are moving right now, why don't we feel our city sliding around?",
+      "scene": 2,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "Because they creep at about 2 to 10 centimetres per year—roughly the same speed your fingernails grow!",
+      "scene": 2,
+      "visual": "plate",
+      "point": "Speed: 2-10 cm per year"
+    },
+    {
+      "who": "gokul",
+      "text": "Fingernail speed sounds way too slow to knock down buildings.",
+      "scene": 2,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "Ah, the danger happens where two plates meet. Scientists call these cracks fault lines.",
+      "scene": 2,
+      "visual": "plate"
+    },
+    {
+      "who": "gobika",
+      "text": "Do the plates slide past each other smoothly?",
+      "scene": 2,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "Never smoothly. Their edges are jagged rock, so they snag and lock together while the rest of the plate keeps pushing.",
+      "scene": 2,
+      "visual": "plate",
+      "point": "Jagged edges lock and build stress"
+    },
+    {
+      "who": "gokul",
+      "text": "Like pushing two rough bricks against each other until they suddenly slip?",
+      "scene": 2,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly! In fact, India sits on the Indian Plate, which is slowly pushing northward into the Eurasian Plate.",
+      "scene": 2,
+      "visual": "mountain"
+    },
+    {
+      "who": "gobika",
+      "text": "Is that why the Himalayas are so tall?",
+      "scene": 2,
+      "visual": "mountain"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! That slow collision crumpled the land upward to build the Himalayas, and it still lifts them by a few millimetres every year.",
+      "scene": 2,
+      "visual": "mountain",
+      "point": "Collision built the Himalayas"
+    },
+    {
+      "who": "gokul",
+      "text": "So how does that slow push turn into a sudden earthquake?",
+      "scene": 3,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "Let us see it with a flexible plastic ruler. Gokul, hold one end firmly on the desk and gently bend the other end.",
+      "scene": 3,
+      "visual": "ruler"
+    },
+    {
+      "who": "gokul",
+      "text": "I can feel it pushing back against my fingers. It is storing up a lot of energy.",
+      "scene": 3,
+      "visual": "ruler"
+    },
+    {
+      "who": "leela",
+      "text": "Now gently let go of the bent end—keep it pointed away from faces.",
+      "scene": 3,
+      "visual": "ruler"
+    },
+    {
+      "who": "gobika",
+      "text": "Boing! It snapped back straight and vibrated like crazy!",
+      "scene": 3,
+      "visual": "wave",
+      "point": "Stored stress releases suddenly"
+    },
+    {
+      "who": "leela",
+      "text": "Real rock bends slightly too, storing enormous elastic energy for decades or centuries. When the locked fault finally breaks, the rock snaps.",
+      "scene": 3,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gokul",
+      "text": "All that stored energy shoots outward in a few seconds.",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! The exact spot underground where the rock breaks is called the focus, or hypocenter.",
+      "scene": 4,
+      "visual": "earthquake",
+      "point": "Focus = break point underground"
+    },
+    {
+      "who": "gobika",
+      "text": "And what is the epicenter? I always hear that word on the news.",
+      "scene": 4,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "The epicenter is the point on Earth's surface directly above the focus. Usually, the strongest shaking happens near the epicenter.",
+      "scene": 4,
+      "visual": "earthquake",
+      "point": "Epicenter = point on surface above"
+    },
+    {
+      "who": "gokul",
+      "text": "How does the shaking travel from the focus to towns hundreds of kilometres away?",
+      "scene": 4,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Through seismic waves—ripples of energy moving through rock, just like ripples when you drop a pebble into a pond.",
+      "scene": 4,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "Are all seismic waves the same?",
+      "scene": 4,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "There are two main body waves. First come P-waves, or primary waves. They push and pull rock forward and backward like a slinky.",
+      "scene": 4,
+      "visual": "wave",
+      "point": "P-waves: fastest, push and pull"
+    },
+    {
+      "who": "gokul",
+      "text": "How fast do P-waves travel?",
+      "scene": 4,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "About 6 kilometres per second through Earth's crust! Next come S-waves, or secondary waves, at about 3.5 kilometres per second.",
+      "scene": 4,
+      "visual": "wave",
+      "point": "S-waves: slower, side-to-side"
+    },
+    {
+      "who": "gobika",
+      "text": "How do S-waves move?",
+      "scene": 4,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "They shake the ground side-to-side or up-and-down, like snapping a jump rope. Finally, surface waves roll along the top and cause most building damage.",
+      "scene": 4,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gokul",
+      "text": "How do scientists measure how strong an earthquake is?",
+      "scene": 5,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "They use an instrument called a seismograph, which records ground vibrations as squiggly lines.",
+      "scene": 5,
+      "visual": "wave",
+      "point": "Seismograph records vibrations"
+    },
+    {
+      "who": "gobika",
+      "text": "And then they give it a number, like magnitude 5 or magnitude 7?",
+      "scene": 5,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "Yes, using the moment magnitude scale. Here is the surprising part: each whole number releases about 32 times more energy!",
+      "scene": 5,
+      "visual": "wave",
+      "point": "Each +1 magnitude = 32x energy"
+    },
+    {
+      "who": "gokul",
+      "text": "Whoa! So a magnitude 7 earthquake is not just a little bigger than a 6—it is 32 times stronger!",
+      "scene": 5,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "And a magnitude 8 releases about 1,000 times more energy than a magnitude 6.",
+      "scene": 5,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gobika",
+      "text": "Can scientists predict the exact day an earthquake will happen?",
+      "scene": 5,
+      "visual": "calendar"
+    },
+    {
+      "who": "leela",
+      "text": "Not yet. We know which fault zones are high risk, and early-warning sensors can detect fast P-waves a few seconds before stronger shaking arrives.",
+      "scene": 5,
+      "visual": "wave"
+    },
+    {
+      "who": "gokul",
+      "text": "What should we do if we ever feel an earthquake at home or school?",
+      "scene": 5,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "Remember three simple words: Drop, Cover, and Hold On. Drop to your hands and knees, take cover under a sturdy desk away from glass, and hold on.",
+      "scene": 5,
+      "visual": "earthquake",
+      "point": "Safety: Drop, Cover, Hold On"
+    },
+    {
+      "who": "gobika",
+      "text": "Time for a quick recap! Earth's crust is made of moving tectonic plates that creep at fingernail speed.",
+      "scene": 6,
+      "visual": "plate"
+    },
+    {
+      "who": "gokul",
+      "text": "When jagged edges lock at a fault line, stress builds up until the rock snaps and sends out seismic waves.",
+      "scene": 6,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "And seismographs measure the magnitude. Ready for our three-question quiz?",
+      "scene": 6,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gobika",
+      "text": "Bring it on!",
+      "scene": 6,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "Question one: About how fast do tectonic plates move each year?",
+      "scene": 6,
+      "visual": "plate"
+    },
+    {
+      "who": "gokul",
+      "text": "About 2 to 10 centimetres per year—as fast as fingernails grow!",
+      "scene": 6,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "Correct! Question two: Which seismic waves arrive first, P-waves or S-waves?",
+      "scene": 6,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "P-waves! Primary waves travel fastest.",
+      "scene": 6,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Right again! Question three: Roughly how much more energy does a magnitude 7 earthquake release compared to a magnitude 6?",
+      "scene": 6,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gokul",
+      "text": "About 32 times more energy!",
+      "scene": 6,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "Perfect score! Knowing how Earth works helps engineers build safer, stronger buildings.",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gobika",
+      "text": "Thanks for watching GoGo Smart Kids! If you enjoyed this lesson, give it a like and subscribe.",
+      "scene": 6,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "Stay curious, stay safe, and we will see you in the next video!",
+      "scene": 6,
+      "visual": "plate"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gokul",
+      "text": "Why does solid ground suddenly shake during an earthquake?",
+      "scene": 1,
+      "visual": "earthquake"
+    },
+    {
+      "who": "leela",
+      "text": "Earth's crust is broken into giant puzzle pieces called tectonic plates.",
+      "scene": 1,
+      "visual": "plate",
+      "point": "Crust = tectonic plates"
+    },
+    {
+      "who": "gobika",
+      "text": "They creep at fingernail speed—about 2 to 10 centimetres a year.",
+      "scene": 2,
+      "visual": "plate"
+    },
+    {
+      "who": "leela",
+      "text": "Where plates meet, jagged rock edges lock together and build huge stress.",
+      "scene": 2,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gokul",
+      "text": "When the rock finally snaps, energy shoots out as seismic waves!",
+      "scene": 3,
+      "visual": "wave",
+      "point": "Snapping rock = seismic waves"
+    },
+    {
+      "who": "leela",
+      "text": "Fast P-waves arrive first, followed by stronger side-to-side S-waves.",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "If shaking starts, remember: Drop, Cover, and Hold On!",
+      "scene": 4,
+      "visual": "earthquake"
+    },
+    {
+      "who": "gokul",
+      "text": "Subscribe to GoGo Smart Kids for more awesome science!",
+      "scene": 4,
+      "visual": "earth"
+    }
+  ]
+}

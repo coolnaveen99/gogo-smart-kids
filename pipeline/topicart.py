@@ -72,6 +72,13 @@ DRAW_ONLY = {
     "orbit", "ellipse", "apple",
     # NASA "Heart of Darkness" (craters) is a false match for a body-science heart.
     "heart",
+    # Title-only NASA/Commons hits that do not show the classroom topic:
+    # "Home Plate" (Mars rock), "Daphnis Waves" (Saturn rings), "Lunar Flashlight"
+    # (a spacecraft), "Lightning in Blue" (Jupiter clouds), "Eyes on Xanadu", etc.
+    "plate", "wave", "flashlight", "season", "star", "clock", "calendar",
+    "mountain", "sky", "rainbow", "eye", "glass", "sunset", "ear", "spoon",
+    "bell", "coin", "desk", "comb", "paper", "water", "wing", "bottle",
+    "leaf", "magnet", "lightning", "atom", "stadium", "drum",
 }
 
 _ALIAS_INDEX: list[tuple[str, str, str]] = []
@@ -677,6 +684,116 @@ def draw_icon(slug: str, size: tuple[int, int] = (800, 600)) -> Image.Image:
     elif slug == "cell":
         d.ellipse((cx - 180, cy - 130, cx + 180, cy + 130), fill=(255, 210, 180), outline=(200, 120, 90), width=8)
         circle(cx - 20, cy, 40, (80, 80, 180), (40, 40, 120), 2)
+    elif slug == "wave":
+        d.line((80, cy, 720, cy), fill=(180, 190, 200), width=3)
+        pts = []
+        for x in range(80, 721, 8):
+            y = cy + int(70 * np.sin((x - 80) / 80 * np.pi))
+            pts.append((x, y))
+        d.line(pts, fill=(30, 90, 170), width=8)
+    elif slug == "plate":
+        d.polygon([(cx - 200, cy + 40), (cx - 20, cy - 80), (cx + 40, cy + 20)], fill=(160, 110, 60), outline=(90, 60, 30), width=4)
+        d.polygon([(cx + 30, cy - 30), (cx + 220, cy + 50), (cx + 20, cy + 90)], fill=(120, 80, 50), outline=(90, 60, 30), width=4)
+        d.line((cx - 10, cy - 10, cx + 30, cy - 30), fill=(200, 60, 50), width=8)
+    elif slug == "flashlight":
+        d.rectangle((cx - 30, cy - 40, cx + 30, cy + 140), fill=(60, 60, 70), outline=(20, 20, 20), width=3)
+        d.polygon([(cx - 30, cy - 40), (cx - 70, cy - 140), (cx + 70, cy - 140), (cx + 30, cy - 40)], fill=(255, 230, 120))
+        d.rectangle((cx - 50, cy - 40, cx + 50, cy - 10), fill=(200, 200, 210))
+    elif slug == "season":
+        circle(cx - 40, cy, 90, (40, 90, 180), (200, 220, 255), 3)
+        d.polygon([(cx - 70, cy - 20), (cx - 10, cy - 50), (cx + 20, cy - 5)], fill=(40, 150, 80))
+        d.line((cx - 40, cy - 130, cx - 40, cy + 130), fill=(20, 20, 20), width=6)
+        d.line((cx - 40, cy - 130, cx - 10, cy - 200), fill=(20, 20, 20), width=6)
+        circle(cx + 200, cy - 80, 36, (255, 200, 40), (255, 230, 120), 3)
+    elif slug == "star":
+        import math
+        pts = []
+        for i in range(10):
+            ang = -math.pi / 2 + i * math.pi / 5
+            r = 120 if i % 2 == 0 else 50
+            pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+        d.polygon(pts, fill=(255, 230, 120), outline=(255, 200, 40), width=3)
+    elif slug == "clock":
+        circle(cx, cy, 140, (250, 250, 245), (40, 40, 40), 8)
+        d.line((cx, cy, cx, cy - 90), fill=(30, 30, 30), width=8)
+        d.line((cx, cy, cx + 70, cy + 20), fill=(200, 40, 40), width=6)
+        circle(cx, cy, 10, (30, 30, 30), (30, 30, 30), 1)
+    elif slug == "calendar":
+        d.rounded_rectangle((cx - 140, cy - 130, cx + 140, cy + 140), 16, fill=(250, 250, 248), outline=(40, 40, 40), width=4)
+        d.rectangle((cx - 140, cy - 130, cx + 140, cy - 70), fill=(200, 50, 50))
+        d.text((cx - 40, cy - 20), "21", fill=(30, 30, 30))
+    elif slug == "mountain":
+        d.polygon([(cx - 220, cy + 140), (cx - 60, cy - 120), (cx + 80, cy + 140)], fill=(110, 130, 90))
+        d.polygon([(cx - 40, cy + 140), (cx + 80, cy - 40), (cx + 240, cy + 140)], fill=(80, 110, 70))
+        d.polygon([(cx - 90, cy - 70), (cx - 60, cy - 120), (cx - 20, cy - 60)], fill=(240, 240, 245))
+    elif slug == "sky":
+        d.rectangle((0, 0, w, h), fill=(90, 170, 230))
+        circle(cx + 180, cy - 80, 50, (255, 230, 80), (255, 250, 160), 3)
+        d.ellipse((cx - 200, cy + 40, cx - 40, cy + 110), fill=(255, 255, 255))
+        d.ellipse((cx - 140, cy + 10, cx + 20, cy + 90), fill=(255, 255, 255))
+    elif slug == "rainbow":
+        d.rectangle((0, 0, w, h), fill=(150, 200, 235))
+        for i, col in enumerate(((220, 40, 40), (240, 140, 40), (240, 220, 50), (40, 160, 70), (40, 80, 200), (90, 40, 160))):
+            r = 280 - i * 22
+            d.arc((cx - r, cy - r + 80, cx + r, cy + r + 80), 200, 340, fill=col, width=16)
+    elif slug == "sunset":
+        d.rectangle((0, 0, w, cy + 40), fill=(230, 120, 50))
+        d.rectangle((0, cy + 40, w, h), fill=(40, 70, 120))
+        circle(cx, cy + 20, 90, (255, 200, 40), (255, 230, 100), 3)
+    elif slug == "eye":
+        d.ellipse((cx - 160, cy - 80, cx + 160, cy + 80), fill=(250, 250, 248), outline=(30, 30, 30), width=4)
+        circle(cx, cy, 50, (60, 120, 180), (30, 30, 30), 3)
+        circle(cx, cy, 20, (20, 20, 20), (20, 20, 20), 1)
+    elif slug == "ear":
+        d.ellipse((cx - 70, cy - 140, cx + 90, cy + 140), outline=(160, 110, 90), width=16)
+        d.ellipse((cx - 20, cy - 40, cx + 50, cy + 50), outline=(160, 110, 90), width=10)
+        d.arc((cx - 10, cy + 20, cx + 70, cy + 120), 200, 20, fill=(160, 110, 90), width=10)
+    elif slug == "glass":
+        d.polygon([(cx - 80, cy - 140), (cx + 80, cy - 140), (cx + 60, cy + 140), (cx - 60, cy + 140)], fill=(190, 220, 235, ), outline=(80, 110, 130), width=6)
+        d.rectangle((cx - 90, cy + 140, cx + 90, cy + 160), fill=(180, 180, 180))
+    elif slug == "spoon":
+        d.ellipse((cx - 40, cy - 160, cx + 80, cy - 20), fill=(200, 200, 210), outline=(80, 80, 90), width=4)
+        d.rectangle((cx + 10, cy - 30, cx + 40, cy + 180), fill=(200, 200, 210), outline=(80, 80, 90), width=3)
+    elif slug == "bell":
+        d.polygon([(cx - 90, cy - 20), (cx, cy - 140), (cx + 90, cy - 20)], fill=(210, 170, 40), outline=(120, 90, 20), width=4)
+        d.chord((cx - 110, cy - 60, cx + 110, cy + 80), 0, 180, fill=(210, 170, 40), outline=(120, 90, 20), width=4)
+        circle(cx, cy + 90, 14, (80, 60, 20), (80, 60, 20), 1)
+    elif slug == "drum":
+        d.ellipse((cx - 160, cy - 40, cx + 160, cy + 80), fill=(160, 80, 40), outline=(80, 40, 20), width=4)
+        d.ellipse((cx - 160, cy - 100, cx + 160, cy - 20), fill=(240, 230, 210), outline=(80, 40, 20), width=4)
+        d.line((cx - 160, cy - 40, cx - 160, cy + 40), fill=(80, 40, 20), width=4)
+        d.line((cx + 160, cy - 40, cx + 160, cy + 40), fill=(80, 40, 20), width=4)
+    elif slug == "coin":
+        circle(cx, cy, 120, (210, 180, 70), (140, 110, 30), 8)
+        circle(cx, cy, 90, (230, 200, 90), (140, 110, 30), 3)
+    elif slug == "desk":
+        d.rectangle((cx - 220, cy, cx + 220, cy + 30), fill=(150, 100, 50), outline=(80, 50, 20), width=3)
+        d.rectangle((cx - 200, cy + 30, cx - 170, cy + 160), fill=(120, 80, 40))
+        d.rectangle((cx + 170, cy + 30, cx + 200, cy + 160), fill=(120, 80, 40))
+        d.rectangle((cx - 40, cy - 40, cx + 80, cy), fill=(240, 240, 240), outline=(80, 80, 80), width=2)
+    elif slug == "comb":
+        d.rectangle((cx - 160, cy - 40, cx + 160, cy), fill=(40, 40, 50), outline=(20, 20, 20), width=2)
+        for x in range(cx - 140, cx + 150, 28):
+            d.rectangle((x, cy, x + 12, cy + 130), fill=(40, 40, 50))
+    elif slug == "paper":
+        d.polygon([(cx - 110, cy - 150), (cx + 110, cy - 150), (cx + 110, cy + 150), (cx - 110, cy + 150)], fill=(250, 250, 245), outline=(80, 80, 80), width=3)
+        for i in range(-80, 120, 36):
+            d.line((cx - 80, cy + i, cx + 80, cy + i), fill=(180, 180, 180), width=3)
+    elif slug == "water":
+        d.polygon([(cx, cy - 140), (cx + 90, cy + 20), (cx + 40, cy + 140), (cx - 40, cy + 140), (cx - 90, cy + 20)], fill=(60, 140, 210), outline=(20, 80, 150), width=4)
+    elif slug == "wing":
+        d.polygon([(cx - 260, cy + 20), (cx - 40, cy - 40), (cx + 260, cy - 10), (cx + 200, cy + 50), (cx - 200, cy + 70)], fill=(220, 225, 230), outline=(80, 80, 90), width=4)
+        d.line((cx - 40, cy - 40, cx + 180, cy + 30), fill=(120, 120, 130), width=3)
+    elif slug == "bottle":
+        d.rectangle((cx - 20, cy - 160, cx + 20, cy - 80), fill=(40, 140, 90), outline=(20, 80, 50), width=3)
+        d.polygon([(cx - 20, cy - 80), (cx - 70, cy - 20), (cx - 70, cy + 150), (cx + 70, cy + 150), (cx + 70, cy - 20), (cx + 20, cy - 80)], fill=(40, 160, 100), outline=(20, 80, 50), width=3)
+        d.rectangle((cx - 60, cy + 40, cx + 60, cy + 140), fill=(220, 80, 40))
+    elif slug == "stadium":
+        d.ellipse((cx - 220, cy - 130, cx + 220, cy + 130), fill=(40, 120, 70), outline=(80, 80, 80), width=8)
+        d.ellipse((cx - 140, cy - 70, cx + 140, cy + 70), fill=(80, 150, 80), outline=(200, 200, 200), width=3)
+    elif slug == "earthquake":
+        d.polygon([(40, 420), (200, 180), (320, 300), (500, 80), (760, 420)], fill=(120, 140, 90))
+        d.line((80, 400, 260, 220, 400, 360, 700, 140), fill=(180, 40, 40), width=10)
     else:
         circle(cx, cy, 90, (80, 140, 200), (200, 220, 255), 4)
     return im

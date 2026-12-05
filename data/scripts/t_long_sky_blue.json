@@ -1,0 +1,468 @@
+{
+  "id": "t_long_sky_blue",
+  "band": "teen",
+  "theme": "nature",
+  "title": "Why Is the Sky Blue?",
+  "title_on_screen": "Why Is the Sky Blue?",
+  "youtube_title": "Why Is the Sky Blue? Rayleigh Scattering & Sunsets Explained | GoGo Smart Kids",
+  "short_title": "Why Is the Sky Blue (And Sunsets Red)?",
+  "description": "Sunlight looks white and air is invisible, so why does the daytime sky look bright blue? Ms. Leela, Gobika, and Gokul Raam explore the visible spectrum, wavelengths of light, Rayleigh scattering, a safe milk-and-water torch experiment, and why sunsets over Marina Beach turn orange and red. For Class 4 to 10 (ages 9-15).\n\nChapters: white light is a rainbow, light waves, Rayleigh scattering, the glass of water experiment, why sunsets turn red, skies on other worlds, recap and quick quiz.",
+  "safety": "Have an adult nearby when pouring water into a glass near electronics, and never shine a torch directly into anyone's eyes.",
+  "playlists": [
+    "All Episodes | GoGo Smart Kids",
+    "Fun Science Experiments for Kids | GoGo Smart Kids"
+  ],
+  "tags": [
+    "GoGo Smart Kids",
+    "why is the sky blue",
+    "Rayleigh scattering",
+    "light waves",
+    "sunsets",
+    "optics for kids",
+    "physics explained",
+    "Class 8 science",
+    "ages 9-15",
+    "science experiment"
+  ],
+  "lines": [
+    {
+      "who": "gobika",
+      "text": "Hi everyone, welcome back to GoGo Smart Kids! Look outside on a clear morning after the monsoon.",
+      "scene": 1,
+      "visual": "sky"
+    },
+    {
+      "who": "gokul",
+      "text": "The sky is brilliantly blue. Yet air is completely invisible, and sunlight looks plain white.",
+      "scene": 1,
+      "visual": "sun"
+    },
+    {
+      "who": "gobika",
+      "text": "Could the sky just be reflecting the blue water of the Indian Ocean?",
+      "scene": 1,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "Many people guess that, Gobika. Yet the sky is just as blue over the Thar Desert in Rajasthan!",
+      "scene": 1,
+      "visual": "sky",
+      "point": "Not a reflection of the ocean"
+    },
+    {
+      "who": "gokul",
+      "text": "That is hundreds of kilometres from any sea. So what actually paints the daytime sky blue?",
+      "scene": 1,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "The answer starts with a secret inside white sunlight. White light contains every colour of the rainbow.",
+      "scene": 1,
+      "visual": "prism",
+      "point": "White light = all rainbow colours"
+    },
+    {
+      "who": "gobika",
+      "text": "You mean VIBGYOR—violet, indigo, blue, green, yellow, orange, and red!",
+      "scene": 1,
+      "visual": "rainbow"
+    },
+    {
+      "who": "leela",
+      "text": "Exactly! In 1666, Isaac Newton proved this by passing sunlight through a glass prism to reveal a spectrum.",
+      "scene": 1,
+      "visual": "prism"
+    },
+    {
+      "who": "gokul",
+      "text": "We even see tiny rainbows at home when sunlight hits a glass bangle or a soap bubble.",
+      "scene": 1,
+      "visual": "rainbow"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Now, if sunlight carries all seven colours, why does the sky pick blue over green or yellow?",
+      "scene": 2,
+      "visual": "rainbow"
+    },
+    {
+      "who": "leela",
+      "text": "Because light travels as a wave, and every colour has a different wavelength—the distance between wave peaks.",
+      "scene": 2,
+      "visual": "wave",
+      "point": "Each colour has its own wavelength"
+    },
+    {
+      "who": "gobika",
+      "text": "Which colour has the longest waves, and which has the shortest?",
+      "scene": 2,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Red light has long, stretched waves around 700 nanometres. Blue light has short, choppy waves around 450 nanometres.",
+      "scene": 2,
+      "visual": "wave",
+      "point": "Red: ~700 nm | Blue: ~450 nm"
+    },
+    {
+      "who": "gokul",
+      "text": "One nanometre is one billionth of a metre—about 80,000 times thinner than a single strand of hair!",
+      "scene": 2,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Right! Sunlight crosses 150 million kilometres of space in 8 minutes and 20 seconds, then hits Earth's atmosphere.",
+      "scene": 2,
+      "visual": "sun",
+      "point": "Sunlight takes 8 min 20 s"
+    },
+    {
+      "who": "gobika",
+      "text": "What is our atmosphere actually made of?",
+      "scene": 3,
+      "visual": "earth"
+    },
+    {
+      "who": "leela",
+      "text": "Billions of tiny gas molecules—mostly nitrogen at 78 percent and oxygen at 21 percent.",
+      "scene": 3,
+      "visual": "sky",
+      "point": "Air = 78% nitrogen, 21% oxygen"
+    },
+    {
+      "who": "gokul",
+      "text": "Do those colourful light waves bounce off the nitrogen and oxygen molecules?",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Scientists call that Rayleigh scattering, named after Lord Rayleigh, who explained it in the 1870s.",
+      "scene": 3,
+      "visual": "sky",
+      "point": "Rayleigh scattering bounces short waves"
+    },
+    {
+      "who": "gobika",
+      "text": "Do red waves and blue waves scatter by the exact same amount?",
+      "scene": 3,
+      "visual": "rainbow"
+    },
+    {
+      "who": "leela",
+      "text": "Not at all! Short waves scatter much more strongly. Blue light scatters about six times more than red light.",
+      "scene": 3,
+      "visual": "wave",
+      "point": "Blue scatters about 6x more than red"
+    },
+    {
+      "who": "gokul",
+      "text": "Like pond waves hitting a bamboo stick! Long ripples roll past, while short ripples bounce everywhere.",
+      "scene": 3,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Brilliant comparison, Gokul. Because blue light bounces in every direction, wherever you look, blue light enters your eyes.",
+      "scene": 3,
+      "visual": "sky"
+    },
+    {
+      "who": "gobika",
+      "text": "Wait—violet has even shorter waves than blue, around 400 nanometres. Why isn't the sky violet?",
+      "scene": 3,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Great catch! First, the Sun emits less violet light than blue. Second, human eyes are far more sensitive to blue.",
+      "scene": 3,
+      "visual": "eye",
+      "point": "Eyes see blue better than violet"
+    },
+    {
+      "who": "gokul",
+      "text": "Didn't Indian physicist Sir C. V. Raman also study light scattering?",
+      "scene": 3,
+      "visual": "prism"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Inspired by the deep blue sea, he discovered Raman scattering in 1928 and won the 1930 Nobel Prize.",
+      "scene": 3,
+      "visual": "prism",
+      "point": "C. V. Raman: 1930 Nobel Prize"
+    },
+    {
+      "who": "gobika",
+      "text": "Can we build a miniature sky right here with a safe home experiment?",
+      "scene": 4,
+      "visual": "flashlight"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! Ask an adult to help you pour clean water into a tall clear glass, away from any electronics.",
+      "scene": 4,
+      "visual": "glass"
+    },
+    {
+      "who": "gokul",
+      "text": "Next, stir in just two or three drops of plain milk until the water looks slightly cloudy.",
+      "scene": 4,
+      "visual": "glass"
+    },
+    {
+      "who": "leela",
+      "text": "Those tiny floating milk droplets scatter light just like gas molecules in Earth's atmosphere.",
+      "scene": 4,
+      "visual": "glass",
+      "point": "Milk droplets mimic air molecules"
+    },
+    {
+      "who": "gobika",
+      "text": "Now dim the lights and shine a white torch from the side—never into anyone's eyes!",
+      "scene": 4,
+      "visual": "flashlight"
+    },
+    {
+      "who": "gokul",
+      "text": "Look from the side! The beam inside the cloudy water actually glows pale blue!",
+      "scene": 4,
+      "visual": "glass"
+    },
+    {
+      "who": "leela",
+      "text": "Now look at the light coming straight out the far end onto this white sheet of paper.",
+      "scene": 4,
+      "visual": "flashlight"
+    },
+    {
+      "who": "gobika",
+      "text": "It turned yellowish-orange! The blue light scattered sideways, leaving warm orange light to travel straight through.",
+      "scene": 4,
+      "visual": "sun",
+      "point": "Straight-through light looks orange"
+    },
+    {
+      "who": "leela",
+      "text": "You just recreated both a midday blue sky and a glowing sunset in one glass!",
+      "scene": 4,
+      "visual": "sky"
+    },
+    {
+      "who": "gokul",
+      "text": "Is that why sunsets at Marina Beach or Goa turn bright orange and red?",
+      "scene": 5,
+      "visual": "sunset"
+    },
+    {
+      "who": "leela",
+      "text": "Yes! At noon, the Sun is overhead, so sunlight passes through a shorter layer of air.",
+      "scene": 5,
+      "visual": "sun"
+    },
+    {
+      "who": "gobika",
+      "text": "At sunset, the Sun sits low near the horizon, so light slices through a much thicker path of air.",
+      "scene": 5,
+      "visual": "sunset",
+      "point": "Sunset light crosses more air"
+    },
+    {
+      "who": "leela",
+      "text": "Sunset light crosses up to ten times more atmosphere! Almost all blue and green waves scatter away first.",
+      "scene": 5,
+      "visual": "sunset"
+    },
+    {
+      "who": "gokul",
+      "text": "Only the long red and orange waves survive to paint the evening sky!",
+      "scene": 5,
+      "visual": "sunset"
+    },
+    {
+      "who": "gobika",
+      "text": "What about fluffy white clouds? Why aren't clouds blue?",
+      "scene": 5,
+      "visual": "cloud"
+    },
+    {
+      "who": "leela",
+      "text": "Cloud droplets are much larger than gas molecules, so they scatter all colours equally—and all colours mixed look white.",
+      "scene": 5,
+      "visual": "cloud",
+      "point": "Large droplets scatter all colours"
+    },
+    {
+      "who": "gokul",
+      "text": "What colour is the daytime sky on the Moon?",
+      "scene": 6,
+      "visual": "moon"
+    },
+    {
+      "who": "leela",
+      "text": "Pitch black! With no atmosphere to scatter sunlight, astronauts see a bright Sun in a completely black sky.",
+      "scene": 6,
+      "visual": "moon",
+      "point": "No atmosphere = black sky"
+    },
+    {
+      "who": "gobika",
+      "text": "And what about Mars?",
+      "scene": 6,
+      "visual": "mars"
+    },
+    {
+      "who": "leela",
+      "text": "Mars has thin air full of rusty iron dust, giving it a butterscotch-pink daytime sky and bluish sunsets!",
+      "scene": 6,
+      "visual": "mars"
+    },
+    {
+      "who": "gokul",
+      "text": "Time for a quick recap! First, white sunlight mixes all rainbow colours, from long red to short blue waves.",
+      "scene": 7,
+      "visual": "prism"
+    },
+    {
+      "who": "gobika",
+      "text": "Second, nitrogen and oxygen molecules scatter short blue waves about ten times more than red waves.",
+      "scene": 7,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Third, sunset light crosses more air, leaving red and orange behind. Ready for a three-question quiz?",
+      "scene": 7,
+      "visual": "sunset"
+    },
+    {
+      "who": "gobika",
+      "text": "Ready! Question one, please.",
+      "scene": 7,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Question one: Which two gases make up 99 percent of Earth's atmosphere?",
+      "scene": 7,
+      "visual": "earth"
+    },
+    {
+      "who": "gokul",
+      "text": "Nitrogen at 78 percent and oxygen at 21 percent!",
+      "scene": 7,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "Correct! Question two: Which colour has shorter waves and scatters ten times more—red or blue?",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "gobika",
+      "text": "Blue! Its waves are around 450 nanometres long.",
+      "scene": 7,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Spot on! Question three: What colour is the daytime sky on the Moon, and why?",
+      "scene": 7,
+      "visual": "moon"
+    },
+    {
+      "who": "gokul",
+      "text": "Pitch black, because the Moon has no atmosphere to scatter sunlight!",
+      "scene": 7,
+      "visual": "moon"
+    },
+    {
+      "who": "leela",
+      "text": "Three out of three! Try the glass-of-water and milk experiment at home with an adult watching.",
+      "scene": 7,
+      "visual": "glass"
+    },
+    {
+      "who": "gobika",
+      "text": "Thanks for watching GoGo Smart Kids! Hit like and subscribe if you enjoyed this lesson.",
+      "scene": 7,
+      "visual": "sky"
+    },
+    {
+      "who": "gokul",
+      "text": "Keep looking up and asking great questions. See you in the next video!",
+      "scene": 7,
+      "visual": "sunset"
+    },
+    {
+      "who": "leela",
+      "text": "Bye everyone, stay curious!",
+      "scene": 7,
+      "visual": "sky"
+    },
+    {
+      "who": "gobika",
+      "text": "See you soon!",
+      "scene": 7,
+      "visual": "sun"
+    }
+  ],
+  "short_lines": [
+    {
+      "who": "gobika",
+      "text": "Air is invisible and sunlight is white—so why is the sky blue?",
+      "scene": 1,
+      "visual": "sky"
+    },
+    {
+      "who": "leela",
+      "text": "White sunlight is actually a mix of all rainbow colours.",
+      "scene": 1,
+      "visual": "prism",
+      "point": "White light = rainbow mix"
+    },
+    {
+      "who": "gokul",
+      "text": "Red light travels in long waves, while blue travels in short waves.",
+      "scene": 2,
+      "visual": "wave"
+    },
+    {
+      "who": "leela",
+      "text": "Air molecules bounce short blue waves everywhere—called Rayleigh scattering.",
+      "scene": 2,
+      "visual": "sky",
+      "point": "Blue scatters 10x more"
+    },
+    {
+      "who": "gobika",
+      "text": "At sunset, light travels through way more air to reach us.",
+      "scene": 3,
+      "visual": "sunset"
+    },
+    {
+      "who": "leela",
+      "text": "Blue scatters away, leaving long red and orange waves behind!",
+      "scene": 3,
+      "visual": "sunset"
+    },
+    {
+      "who": "gokul",
+      "text": "And on the Moon, with no air, the daytime sky is pitch black.",
+      "scene": 4,
+      "visual": "moon"
+    },
+    {
+      "who": "gobika",
+      "text": "Subscribe to GoGo Smart Kids for more everyday science!",
+      "scene": 4,
+      "visual": "sky"
+    }
+  ]
+}
