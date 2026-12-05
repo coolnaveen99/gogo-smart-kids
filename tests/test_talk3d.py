@@ -337,21 +337,19 @@ class LessonScriptTests(unittest.TestCase):
         self.assertEqual(too_long, [])
 
 
-    def test_teen_look_is_large_and_moves(self):
+    def test_teen_episodes_use_the_classroom_renderer(self):
         import json
-        from pipeline.talk3d import render_frame_teen, write_storyboard
+        from pipeline.talk3d import render_frame, write_storyboard
 
         ep = json.loads((ROOT / "data" / "episodes" / "t_sun_scale.json").read_text(encoding="utf-8"))
-        a = render_frame_teen(0.4, "leela", "rest", [], ep["title_on_screen"], False, None, "space", 1, [("1.3 million Earths", 0.0)])
-        b = render_frame_teen(1.8, "gokul", "Ah", [], ep["title_on_screen"], False, 0.5, "space", 1, [("1.3 million Earths", 0.0)])
+        self.assertEqual(ep.get("band"), "teen")
+        a = render_frame(0.4, "leela", "rest", [], ep["title_on_screen"], False, episode_id=ep["id"])
+        b = render_frame(1.8, "gokul", "Ah", [], ep["title_on_screen"], False, open_amount=0.5, episode_id=ep["id"])
         self.assertEqual(a.shape[1], 1080)
         self.assertEqual(a.shape[0], 1920)
-        # The speaker is a close medium shot, so a large share of the frame is not the background.
-        mid = a[int(a.shape[0] * 0.45):int(a.shape[0] * 0.90), :, :]
-        self.assertGreater(float(mid.std()), 18)
-        # Camera drift plus bob means two times are not the same picture.
+        # Two times are not the same picture: the room drifts and the cast shifts.
         self.assertGreater(float(abs(a.astype("int16") - b.astype("int16")).mean()), 2.0)
-        dest = Path("/tmp/gogo-teen-storyboard.jpg")
+        dest = Path("/tmp/gogo-teen-classroom-storyboard.jpg")
         write_storyboard(ep, dest)
         self.assertTrue(dest.is_file() and dest.stat().st_size > 1000)
 

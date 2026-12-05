@@ -717,21 +717,11 @@ def write_storyboard(ep: dict, dest: Path) -> Path:
     title = ep.get("title_on_screen") or ep.get("title") or ""
     acts = (0, 1, 2, 4) if objs else (0,)
     tiles = []
-    teen = ep.get("band") == "teen"
-    theme = str(ep.get("theme") or "board")
-    spoken = [l for l in (ep.get("lines") or []) if (l.get("text") or "").strip()]
-    demo_pts = [(l.get("point") or "", 0.0) for l in spoken if l.get("point")]
     for act in acts:
-        if teen:
-            frame = render_frame_teen(
-                0.3, "gobika" if act else "leela", "rest", [], title, False,
-                None, theme, 1, demo_pts[:3],
-            )
-        else:
-            frame = render_frame(
-                0.3, "gobika" if act else "leela", "rest", [], title, False,
-                act=act, act_t=0.85, episode_id=str(ep.get("id") or ""), objects=objs,
-            )
+        frame = render_frame(
+            0.3, "gobika" if act else "leela", "rest", [], title, False,
+            act=act, act_t=0.85, episode_id=str(ep.get("id") or ""), objects=objs,
+        )
         tiles.append(Image.fromarray(frame).resize((270, 480), Image.Resampling.LANCZOS))
     sheet = Image.new("RGB", (270 * len(tiles), 480))
     for index, tile in enumerate(tiles):
@@ -779,14 +769,6 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     assert proc.stdin is not None
     title = ep.get("title_on_screen") or ep.get("title") or ""
-    teen = ep.get("band") == "teen"
-    theme = str(ep.get("theme") or "board")
-    spoken = [l for l in ep.get("lines") or [] if (l.get("text") or "").strip()]
-    point_at: list[tuple[str, float, int]] = []
-    for idx, cue in enumerate(cues):
-        pt = (spoken[idx].get("point") if idx < len(spoken) else None) or ""
-        if pt:
-            point_at.append((pt, float(cue["start"]), int(cue.get("scene") or 1)))
     try:
         for i in range(nframes):
             now = i / FPS
@@ -806,11 +788,6 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
             act = int((cue or {}).get("act") or 0)
             span = max(0.2, float((cue or {}).get("end") or 1) - float((cue or {}).get("start") or 0))
             act_t = 0.0 if cue is None else max(0.0, min(1.0, (now - float(cue["start"])) / span))
-            if teen:
-                pts = [(p, t) for p, t, sc in point_at if sc == scene and t <= now + 0.01]
-                frame = render_frame_teen(now, speaker, shape, words, title, wide, amount, theme, scene, pts)
-                proc.stdin.write(np.ascontiguousarray(frame).tobytes())
-                continue
             label = prop_label(ep, scene) if photo else ""
             frame = render_frame(
                 now, speaker, shape, words, title, wide,

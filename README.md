@@ -36,12 +36,10 @@ counting, basic shapes) are retired, so neither the 2 AM Short nor the
 5 PM long video can pick them. New episodes use `"band": "teen"` and a
 `"theme"` (`space`, `lab`, `board`, `tech`, `body`, `nature`, `quiz`, `code`).
 
-The teen look (`pipeline/look.py`) is used only when `band` is `teen`.
-It draws a topic background in code, moves the camera (slow push-in and
-drift), frames the cast as a medium shot with the speaker biggest, adds
-idle and talking bob, and slides each line's `"point"` onto a key-point
-board. Other lessons still use the classroom close-up renderer.
-Voice rates stay at the natural Indian-English settings (about -6% to -8%).
+Every episode, including ages 9-15 (`band: teen`), is rendered with the
+classroom close-up talk3d renderer (the same look as the matched rocket
+lesson). Topic wording and the teen script rules stay. Voice rates stay
+at the natural Indian-English settings (about -6% to -8%).
 
 A long script is checked with the long rules (no 22-word or repeat limit).
 **Auto-publish:** after upload, a video goes public only if its saved quality
