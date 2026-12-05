@@ -345,15 +345,43 @@ class LessonScriptTests(unittest.TestCase):
         from pipeline.talk3d import render_frame
 
         frame = render_frame(0.5, "leela", "rest", [], "", True)
-        top = frame[:360]
-        # The chalkboard is a mid green. A floor-only crop has almost none of it.
+        # The full room is extended to 16:9, so the board sits in the upper half,
+        # not only in the top 360px. A floor-only crop has almost none of it.
+        upper = frame[:540]
         board = (
-            (top[:, :, 1] > top[:, :, 0] + 15)
-            & (top[:, :, 1] > top[:, :, 2] + 10)
-            & (top[:, :, 1] > 55)
-            & (top[:, :, 1] < 160)
+            (upper[:, :, 1] > upper[:, :, 0] + 15)
+            & (upper[:, :, 1] > upper[:, :, 2] + 10)
+            & (upper[:, :, 1] > 55)
+            & (upper[:, :, 1] < 160)
         )
         self.assertGreater(int(board.sum()), 4000)
+        # The top of the frame is ceiling or wall, not floorboards.
+        top = frame[:80]
+        wood = (top[:, :, 0] > 140) & (top[:, :, 1] > 100) & (top[:, :, 1] < 160) & (top[:, :, 2] < 90)
+        self.assertLess(int(wood.sum()), 5000)
+
+    def test_wide_cast_fills_the_frame_and_stands_on_the_floor(self):
+        import numpy as np
+        from pipeline.talk3d import _cast_layout, _sprite
+
+        height = 1080
+        slots, feet = _cast_layout("leela", True, height)
+        speaker_vis = None
+        for name, (cx, body) in slots.items():
+            sprite = _sprite(name, "rest", int(body))
+            ys = np.where(sprite[:, :, 3] > 16)[0]
+            visible = int(ys.max() - ys.min() + 1)
+            frac = visible / height
+            if name == "leela":
+                self.assertGreaterEqual(frac, 0.65)
+                self.assertLessEqual(frac, 0.75)
+                self.assertGreaterEqual(feet[name], int(height * 0.93))
+                speaker_vis = frac
+            else:
+                self.assertGreaterEqual(frac, 0.50)
+                self.assertLessEqual(frac, 0.60)
+                self.assertGreaterEqual(feet[name], int(height * 0.90))
+        self.assertIsNotNone(speaker_vis)
 
     def test_contact_shadow_is_soft_not_a_black_oval(self):
         import numpy as np

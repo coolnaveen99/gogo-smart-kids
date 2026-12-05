@@ -485,22 +485,76 @@ def _paste(frame: np.ndarray, sprite: np.ndarray, x: int, y: int) -> None:
     frame[y0:y1, x0:x1] = np.clip(cut[:, :, :3] * alpha + bg * (1 - alpha), 0, 255).astype(np.uint8)
 
 
+def _portrait_classroom_slice(im: Image.Image) -> tuple[int, int]:
+    """The same vertical window the Short uses: almost the whole room."""
+    scale = max(TALL_W / im.width, TALL_H / im.height) * 1.28
+    slack = max(0.0, im.height * scale - TALL_H)
+    y0 = int(round((slack * 0.18) / scale))
+    y1 = min(im.height, y0 + int(round(TALL_H / scale)))
+    return max(0, y0), max(y0 + 1, y1)
+
+
+def _extend_to_wide(sharp: Image.Image, width: int, x0: int) -> Image.Image:
+    """Fill 16:9 by stretching the left and right edges, then keep the room sharp.
+
+    The floor band is stretched with only a light blur so feet have wood to stand on.
+    """
+    height = sharp.height
+    canvas = Image.new("RGB", (width, height))
+    strip = 80
+    left = sharp.crop((0, 0, strip, height)).resize((x0 + strip, height), Image.Resampling.LANCZOS)
+    canvas.paste(left.filter(ImageFilter.GaussianBlur(radius=10)), (0, 0))
+    right_gap = width - (x0 + sharp.width)
+    right = sharp.crop((sharp.width - strip, 0, sharp.width, height)).resize(
+        (right_gap + strip, height), Image.Resampling.LANCZOS
+    )
+    canvas.paste(right.filter(ImageFilter.GaussianBlur(radius=10)), (x0 + sharp.width - strip, 0))
+    floor_y = int(height * 0.68)
+    floor_h = height - floor_y
+    floor_strip = min(180, sharp.width // 2)
+    left_floor = sharp.crop((0, floor_y, floor_strip, height)).resize(
+        (x0 + floor_strip, floor_h), Image.Resampling.LANCZOS
+    )
+    canvas.paste(left_floor.filter(ImageFilter.GaussianBlur(radius=2)), (0, floor_y))
+    right_floor = sharp.crop((sharp.width - floor_strip, floor_y, sharp.width, height)).resize(
+        (right_gap + floor_strip, floor_h), Image.Resampling.LANCZOS
+    )
+    canvas.paste(right_floor.filter(ImageFilter.GaussianBlur(radius=2)), (x0 + sharp.width - floor_strip, floor_y))
+    canvas.paste(sharp, (x0, 0))
+    return canvas
+
+
+def _wide_classroom(im: Image.Image, now: float) -> Image.Image:
+    """Show the full classroom in 16:9. A cover crop of this tall photo is only floor."""
+    size_w, size_h = 1920, 1080
+    y0, y1 = _portrait_classroom_slice(im)
+    sharp = im.crop((0, y0, im.width, y1)).resize(
+        (max(1, int(im.width * size_h / max(1, y1 - y0))), size_h),
+        Image.Resampling.LANCZOS,
+    )
+    x0 = (size_w - sharp.width) // 2
+    drift = int(math.sin(now * 0.22) * 12)
+    x0 = max(0, min(size_w - sharp.width, x0 + drift))
+    return _extend_to_wide(sharp, size_w, x0)
+
+
 def _background(wide: bool, now: float = 0.0) -> np.ndarray:
     size = (1920, 1080) if wide else (TALL_W, TALL_H)
     im = Image.open(ASSET / "classroom.jpg").convert("RGB")
-    # classroom.jpg is a tall photo. A bottom-aligned 16:9 crop is only floorboards.
-    # Portrait is scaled in so the children sit in the room, not in empty foreground floor.
-    bump = 1.0 if wide else 1.28
-    scale = max(size[0] / im.width, size[1] / im.height) * bump
-    resized = im.resize((int(im.width * scale), int(im.height * scale)), Image.Resampling.LANCZOS)
-    left = max(0, (resized.width - size[0]) // 2)
-    slack = max(0, resized.height - size[1])
-    # 0.46 shows the chalkboard and a floor the feet can stand on.
-    # Portrait 0.18 trims a little ceiling and a lot of near-camera floor.
-    top = max(0, int(slack * (0.46 if wide else 0.18)))
-    drift = int(math.sin(now * 0.22) * 12)
-    left = max(0, min(resized.width - size[0], left + drift))
-    frame = np.asarray(resized.crop((left, top, left + size[0], top + size[1]))).astype(np.float32)
+    if wide:
+        resized = _wide_classroom(im, now)
+        frame = np.asarray(resized).astype(np.float32)
+    else:
+        # Portrait is scaled in so the children sit in the room, not in empty foreground floor.
+        scale = max(size[0] / im.width, size[1] / im.height) * 1.28
+        resized = im.resize((int(im.width * scale), int(im.height * scale)), Image.Resampling.LANCZOS)
+        left = max(0, (resized.width - size[0]) // 2)
+        slack = max(0, resized.height - size[1])
+        # 0.18 trims a little ceiling and a lot of near-camera floor.
+        top = max(0, int(slack * 0.18))
+        drift = int(math.sin(now * 0.22) * 12)
+        left = max(0, min(resized.width - size[0], left + drift))
+        frame = np.asarray(resized.crop((left, top, left + size[0], top + size[1]))).astype(np.float32)
     height, width = frame.shape[:2]
     yy = np.linspace(0.94, 1.0, height, dtype=np.float32)[:, None]
     xx = np.linspace(1.03, 0.96, width, dtype=np.float32)[None, :]
@@ -630,19 +684,33 @@ def _hand_tool(frame: np.ndarray, x: int, y: int, step: int, colour_mix: bool) -
     frame[:] = np.array(Image.alpha_composite(Image.fromarray(frame, "RGB").convert("RGBA"), tool).convert("RGB"))
 
 
+def _visible_frac(name: str) -> float:
+    """How much of the sprite canvas is actually the character, not padding."""
+    arr = _keyed(name, "rest")
+    ys = np.where(arr[:, :, 3] > 16)[0]
+    if len(ys) == 0:
+        return 1.0
+    return (int(ys.max()) - int(ys.min()) + 1) / arr.shape[0]
+
+
+def _body_for_visible(name: str, visible: int) -> int:
+    return max(1, int(round(visible / max(_visible_frac(name), 0.2))))
+
+
 def _cast_layout(speaker: str, wide: bool, height: int) -> tuple[dict, dict]:
     """Close-up on the speaker. The other two stay further back on the floor."""
     others = [name for name in ("gokul", "gobika", "leela") if name != speaker]
     if wide:
+        # Visible height, not canvas height: the cutouts have transparent padding.
         slots = {
-            speaker: (0.58, int(height * 0.86)),
-            others[0]: (0.16, int(height * 0.50)),
-            others[1]: (0.88, int(height * 0.48)),
+            speaker: (0.50, _body_for_visible(speaker, int(height * 0.70))),
+            others[0]: (0.16, _body_for_visible(others[0], int(height * 0.55))),
+            others[1]: (0.85, _body_for_visible(others[1], int(height * 0.55))),
         }
         feet = {
-            speaker: int(height * 0.97),
-            others[0]: int(height * 0.86),
-            others[1]: int(height * 0.84),
+            speaker: int(height * 0.965),
+            others[0]: int(height * 0.95),
+            others[1]: int(height * 0.95),
         }
     else:
         slots = {
