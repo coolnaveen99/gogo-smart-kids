@@ -98,6 +98,7 @@ def render_long(ep: dict, script: dict, work: Path) -> tuple[Path, Path, float]:
                 "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
                 "act": int(item.get("act") or 0),
                 "point": item.get("point") or "",
+                "visual": item.get("visual") or item.get("keyword") or "",
             })
     lang = ep.get("lang") or "en"
     suffix = "" if lang == "en" else f"_{lang}"
@@ -127,6 +128,7 @@ def render_short(ep: dict, script: dict, work: Path) -> tuple[Path, float]:
         "scene": int(item["scene"]) if isinstance(item.get("scene"), int) else 1,
         "act": int(item.get("act") or 0),
         "point": item.get("point") or "",
+        "visual": item.get("visual") or item.get("keyword") or "",
     } for item in raw if (item.get("text") or "").strip()]
     lang = ep.get("lang") or "en"
     suffix = "" if lang == "en" else f"_{lang}"

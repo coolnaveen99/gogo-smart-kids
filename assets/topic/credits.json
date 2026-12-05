@@ -1,0 +1,110 @@
+{
+  "solar-system": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Solar System",
+    "nasa_id": "PIA03153",
+    "page": "https://images.nasa.gov/details/PIA03153"
+  },
+  "sun": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "The Sun",
+    "nasa_id": "GSFC_20171208_Archive_e000790",
+    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000790"
+  },
+  "earth": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Earth",
+    "nasa_id": "as17-148-22727",
+    "page": "https://images.nasa.gov/details/as17-148-22727"
+  },
+  "mercury": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Mercury",
+    "nasa_id": "PIA11245",
+    "page": "https://images.nasa.gov/details/PIA11245"
+  },
+  "neptune": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Neptune",
+    "nasa_id": "PIA01492",
+    "page": "https://images.nasa.gov/details/PIA01492"
+  },
+  "moon": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "The Moon",
+    "nasa_id": "PIA00405",
+    "page": "https://images.nasa.gov/details/PIA00405"
+  },
+  "rocket": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "Saturn V launch",
+    "nasa_id": "6864722",
+    "page": "https://images.nasa.gov/details/6864722"
+  },
+  "space-station": {
+    "kind": "photo",
+    "source": "NASA",
+    "license": "public domain",
+    "author": "NASA",
+    "title": "International Space Station",
+    "nasa_id": "STS116-301-028",
+    "page": "https://images.nasa.gov/details/STS116-301-028"
+  },
+  "sideways-speed": {
+    "kind": "drawn",
+    "source": "GoGo Smart Kids",
+    "license": "original",
+    "title": "Sideways Speed"
+  },
+  "gravity": {
+    "kind": "drawn",
+    "source": "GoGo Smart Kids",
+    "license": "original",
+    "title": "Gravity"
+  },
+  "newtons-cannon": {
+    "kind": "drawn",
+    "source": "GoGo Smart Kids",
+    "license": "original",
+    "title": "Newton's Cannon"
+  },
+  "orbit": {
+    "kind": "drawn",
+    "source": "GoGo Smart Kids",
+    "license": "original",
+    "title": "An Orbit"
+  },
+  "ellipse": {
+    "kind": "drawn",
+    "source": "GoGo Smart Kids",
+    "license": "original",
+    "title": "Ellipse Orbit"
+  },
+  "ball-string": {
+    "kind": "drawn",
+    "source": "GoGo Smart Kids",
+    "license": "original",
+    "title": "Ball on a String"
+  }
+}

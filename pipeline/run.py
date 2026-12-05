@@ -63,6 +63,21 @@ def record(episode: str, kind: str, video_id: str, privacy: str, path: str) -> N
         })
 
 
+def _with_image_credits(description: str, work: Path) -> str:
+    """Append CC-BY / NASA credits written beside the render, if any."""
+    text = description or ""
+    for path in work.rglob("image_credits.json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        paragraph = (data.get("paragraph") or "").strip()
+        if paragraph and paragraph not in text:
+            text = text.rstrip() + "\n\n" + paragraph
+            break
+    return text
+
+
 def word_count(script: dict) -> int:
     return sum(len((l.get("text") or "").split()) for l in script.get("lines") or [])
 
@@ -106,7 +121,7 @@ def _publish_language(ep: dict, script: dict, work: Path, do_upload: bool, kind:
         vid, privacy = up.upload_video(
             path,
             (loc.get("youtube_title") if kind == "long" else loc.get("short_title") or loc.get("youtube_title") or loc.get("title"))[:100],
-            loc.get("description") or loc.get("title") or "",
+            _with_image_credits(loc.get("description") or loc.get("title") or "", work),
             tags,
             srt=srt,
             is_short=(kind == "short"),
@@ -181,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
                 vid, privacy = up.upload_video(
                     long_path,
                     (ep.get("youtube_title") or ep["title"])[:100],
-                    ep.get("description") or ep["title"],
+                    _with_image_credits(ep.get("description") or ep["title"], work),
                     tags,
                     srt=srt,
                     thumbnail=thumb,
@@ -197,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
             begin(ep["id"], "short")
             try:
                 stitle = (ep.get("short_title") or ep["title"])[:100]
-                vid, privacy = up.upload_video(short_path, stitle, ep.get("description") or ep["title"], tags, is_short=True, thumbnail=thumb)
+                vid, privacy = up.upload_video(short_path, stitle, _with_image_credits(ep.get("description") or ep["title"], work), tags, is_short=True, thumbnail=thumb)
             except SystemExit:
                 fail(ep["id"], "short", "upload refused")
                 raise

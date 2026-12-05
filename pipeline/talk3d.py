@@ -23,6 +23,10 @@ from pipeline.config import FONT_BOLD, ROOT
 from pipeline.bench import action_panel
 from pipeline.scriptcheck import validate_episode, validate_script
 from pipeline.lessonscript import lesson_photo, objects_of, precise_lines, prop_label
+from pipeline.topicart import (
+    collected_credits, credits_paragraph, keyword_for_line, label_for, paint_topic,
+    pop_alpha, prefetch_for_lines, reset_credits,
+)
 from pipeline.scriptread import Word
 from pipeline.stage3d import H as TALL_H
 from pipeline.stage3d import W as TALL_W
@@ -755,6 +759,10 @@ def render_frame(
     objects: list[str] | None = None,
     from_speaker: str | None = None,
     switch_t: float = 1.0,
+    topic_image: Path | None = None,
+    topic_label: str = "",
+    topic_alpha: float = 1.0,
+    topic_scale: float = 1.0,
 ) -> np.ndarray:
     frame = _background(wide, now).copy()
     objects = list(objects or [])
@@ -801,6 +809,11 @@ def render_frame(
             _hand_balloon(frame, hand[0], hand[1])
         elif "paint" in blob:
             _hand_tool(frame, hand[0], hand[1], act, True)
+    if topic_image is not None and topic_alpha > 0.02:
+        frame = paint_topic(
+            frame, topic_image, wide=wide, label=topic_label,
+            alpha=topic_alpha, scale=topic_scale,
+        )
     return _caption(frame, words if words else [], now, title if not wide else "")
 
 
@@ -891,6 +904,12 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     levels = loudness_track(voice, nframes)
     photo = lesson_photo(str(ep.get("id") or ""))
     objects = objects_of(ep)
+    reset_credits()
+    topic_paths = prefetch_for_lines(
+        list(ep.get("lines") or []),
+        theme=str(ep.get("theme") or ""),
+        title=str(ep.get("title") or ep.get("title_on_screen") or ""),
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         "ffmpeg", "-y",
@@ -908,6 +927,8 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
     from_speaker = None
     to_speaker = None
     switch_at = 0.0
+    topic_slug = None
+    topic_started = 0.0
     try:
         for i in range(nframes):
             now = i / FPS
@@ -936,11 +957,25 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
             span = max(0.2, float((cue or {}).get("end") or 1) - float((cue or {}).get("start") or 0))
             act_t = 0.0 if cue is None else max(0.0, min(1.0, (now - float(cue["start"])) / span))
             label = prop_label(ep, scene) if photo else ""
+            slug = keyword_for_line(
+                cue or {}, previous=topic_slug,
+                theme=str(ep.get("theme") or ""),
+                title=title,
+            )
+            if slug and slug != topic_slug:
+                topic_slug = slug
+                topic_started = now if i else -1.0  # first frame already visible
+            t_alpha, t_scale = pop_alpha(now, topic_started) if topic_slug else (0.0, 1.0)
+            if i == 0 and topic_slug:
+                t_alpha, t_scale = 1.0, 1.0
+            topic_path = topic_paths.get(topic_slug or "")
             frame = render_frame(
                 now, speaker, shape, words, title, wide,
                 open_amount=amount, prop=photo, prop_label=label,
                 act=act, act_t=act_t, episode_id=str(ep.get("id") or ""), objects=objects,
                 from_speaker=from_speaker, switch_t=switch_t,
+                topic_image=topic_path, topic_label=label_for(topic_slug or ""),
+                topic_alpha=t_alpha, topic_scale=t_scale,
             )
             proc.stdin.write(np.ascontiguousarray(frame).tobytes())
     finally:
@@ -950,6 +985,13 @@ def assemble_talk(ep: dict, out: Path, work: Path, *, speak: bool = True, wide: 
         raise RuntimeError(f"3d encode failed ({code})")
     _grade_like_a_camera(out)
     (work / "cues.json").write_text(json.dumps({"cues": cues, "mouth": track, "mouth_source": source}, indent=2), encoding="utf-8")
+    paragraph = credits_paragraph()
+    (work / "image_credits.json").write_text(
+        json.dumps({"paragraph": paragraph, "items": collected_credits()}, indent=2),
+        encoding="utf-8",
+    )
+    if paragraph:
+        print(paragraph, flush=True)
     return cues
 
 
