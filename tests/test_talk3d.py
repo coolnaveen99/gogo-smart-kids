@@ -249,7 +249,11 @@ class LessonScriptTests(unittest.TestCase):
         cx = int(xs.mean())
         plate = frame[row - 16: row - 4, max(0, cx - 30): cx + 30]
         self.assertGreater(int(plate.size), 0)
-        self.assertLess(float(plate.mean()), 80)
+        # The plate must stay dark enough that gold type remains readable,
+        # even when a character stands behind it.
+        self.assertLess(float(plate.mean()), 120)
+        gold_px = band[gold]
+        self.assertGreater(float(gold_px.mean()) - float(plate.mean()), 40)
 
     def test_the_pour_changes_the_plate(self):
         from pipeline.talk3d import render_frame
@@ -382,6 +386,48 @@ class LessonScriptTests(unittest.TestCase):
                 self.assertLessEqual(frac, 0.60)
                 self.assertGreaterEqual(feet[name], int(height * 0.90))
         self.assertIsNotNone(speaker_vis)
+
+    def test_short_cast_stands_on_the_floor(self):
+        import numpy as np
+        from pipeline.talk3d import _cast_layout, _sprite, _visible_sole
+
+        height = 1920
+        width = 1080
+        # The wall/floor line in the Short crop is around 0.66 of the frame.
+        floor_line = int(height * 0.70)
+        for speaker in ("leela", "gobika", "gokul"):
+            slots, feet = _cast_layout(speaker, False, height)
+            for name, (cx, body) in slots.items():
+                self.assertGreaterEqual(feet[name], int(height * 0.90), name)
+                sprite = _sprite(name, "rest", int(body))
+                ys = np.where(sprite[:, :, 3] > 16)[0]
+                xs = np.where(sprite[:, :, 3] > 16)[1]
+                visible = int(ys.max() - ys.min() + 1)
+                frac = visible / height
+                y = feet[name] - _visible_sole(sprite)
+                vis_top = y + int(ys.min())
+                vis_bot = y + int(ys.max())
+                vis_left = int(width * cx - sprite.shape[1] / 2) + int(xs.min())
+                vis_right = int(width * cx - sprite.shape[1] / 2) + int(xs.max())
+                self.assertGreaterEqual(vis_top, 0, name)
+                self.assertLess(vis_bot, height, name)
+                self.assertGreaterEqual(vis_bot, floor_line, name)
+                self.assertGreaterEqual(vis_left, 0, name)
+                self.assertLess(vis_right, width, name)
+                if name == speaker:
+                    self.assertGreaterEqual(frac, 0.65)
+                    self.assertLessEqual(frac, 0.80)
+                else:
+                    self.assertGreaterEqual(frac, 0.42)
+                    self.assertLessEqual(frac, 0.58)
+                    # Heads stay below the Short topic card (bottom ~28% of the frame).
+                    self.assertGreater(vis_top, int(height * 0.30), name)
+
+    def test_breath_does_not_lift_feet_off_the_floor(self):
+        from pipeline.talk3d import _pose
+        dx, dy, scale = _pose(0.8, "gobika", "gobika")
+        self.assertEqual(dy, 0)
+        self.assertNotEqual(scale, 1.0)
 
     def test_contact_shadow_is_soft_not_a_black_oval(self):
         import numpy as np

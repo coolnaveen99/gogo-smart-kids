@@ -439,7 +439,9 @@ def _pose(now: float, name: str, speaker: str) -> tuple[int, int, float]:
     """A slow breath. A fast bounce is what makes a cutout look generated."""
     phase = {"gobika": 0.2, "leela": 1.7, "gokul": 2.8}.get(name, 0.0)
     energy = 1.0 if name == speaker else 0.35
-    dy = int(math.sin(now * 1.15 + phase) * 3 * energy)
+    # Keep dy at 0 so a breath never lifts the shoes off the floor.
+    # The scale change grows the sprite upward from the foot anchor.
+    dy = 0
     dx = int(math.sin(now * 0.37 + phase) * 2)
     scale = 1.0 + 0.008 * math.sin(now * 1.15 + phase) * energy
     return dx, dy, scale
@@ -697,6 +699,14 @@ def _visible_frac(name: str) -> float:
     return (int(ys.max()) - int(ys.min()) + 1) / arr.shape[0]
 
 
+def _visible_sole(sprite: np.ndarray) -> int:
+    """Row of the lowest visible pixel, used so feet sit on the floor mark."""
+    ys = np.where(sprite[:, :, 3] > 16)[0]
+    if len(ys) == 0:
+        return max(0, sprite.shape[0] - 1)
+    return int(ys.max())
+
+
 def _body_for_visible(name: str, visible: int) -> int:
     return max(1, int(round(visible / max(_visible_frac(name), 0.2))))
 
@@ -717,15 +727,19 @@ def _cast_layout(speaker: str, wide: bool, height: int) -> tuple[dict, dict]:
             others[1]: int(height * 0.95),
         }
     else:
+        # Side characters used to be parked at ~65% of the frame, which is
+        # the wall and shelves. The wooden floor starts below that line.
+        # Keep them a little higher than the speaker for depth, but clearly
+        # on the floor, and small enough that heads stay under the topic card.
         slots = {
-            speaker: (0.50, int(height * 0.88)),
-            others[0]: (0.14, int(height * 0.38)),
-            others[1]: (0.86, int(height * 0.36)),
+            speaker: (0.50, _body_for_visible(speaker, int(height * 0.72))),
+            others[0]: (0.22, _body_for_visible(others[0], int(height * 0.50))),
+            others[1]: (0.78, _body_for_visible(others[1], int(height * 0.50))),
         }
         feet = {
             speaker: int(height * 0.97),
-            others[0]: int(height * 0.66),
-            others[1]: int(height * 0.64),
+            others[0]: int(height * 0.93),
+            others[1]: int(height * 0.93),
         }
     return slots, feet
 
@@ -796,8 +810,10 @@ def render_frame(
                 lip = np.asarray(Image.fromarray(lip, "RGBA").resize((sprite.shape[1], sprite.shape[0]), Image.Resampling.BILINEAR))
             sprite = _cover_mouth(sprite, lip)
         x = int(width * cx - sprite.shape[1] / 2) + dx
-        y = feet[name] - sprite.shape[0] + dy
-        _shadow(frame, int(width * cx) + dx, min(height - 12, feet[name] - 8 + dy // 2), int(sprite.shape[1] * 0.24))
+        # Plant the visible sole on the floor mark, ignoring transparent padding.
+        sole = _visible_sole(sprite)
+        y = feet[name] - sole
+        _shadow(frame, int(width * cx) + dx, min(height - 12, feet[name] - 2), int(sprite.shape[1] * 0.24))
         _paste(frame, sprite, x, y)
         if name == speaker:
             hand = (int(width * cx) + dx, int(y + sprite.shape[0] * 0.55))
