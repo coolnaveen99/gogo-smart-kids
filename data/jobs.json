@@ -122,5 +122,31 @@
     "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_circuit/t_circuit_1080x1920.qc.json",
     "attempt": 1,
     "started": 1796609502.2829757
+  },
+  "t_long_seasons:long": {
+    "status": "UPLOADED",
+    "episode": "t_long_seasons",
+    "kind": "long",
+    "video_id": "GF1all6gPac",
+    "privacy": "public",
+    "url": "https://youtu.be/GF1all6gPac",
+    "channel_id": "UCPuF9N6npxcGVcYZUfb4e4w",
+    "path": "out/t_long_seasons_long.mp4",
+    "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/t_long_seasons_long.qc.json",
+    "attempt": 1,
+    "started": 1796620517.8721476
+  },
+  "t_long_seasons:short": {
+    "status": "UPLOADED",
+    "episode": "t_long_seasons",
+    "kind": "short",
+    "video_id": "d2j0leB4_MY",
+    "privacy": "public",
+    "url": "https://youtu.be/d2j0leB4_MY",
+    "channel_id": "UCPuF9N6npxcGVcYZUfb4e4w",
+    "path": "out/t_long_seasons_short.mp4",
+    "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/t_long_seasons_short.qc.json",
+    "attempt": 1,
+    "started": 1796620523.8770967
   }
 }
