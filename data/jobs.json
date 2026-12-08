@@ -174,5 +174,18 @@
     "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/t_long_earthquakes_short.qc.json",
     "attempt": 1,
     "started": 1796693078.5622947
+  },
+  "t_magnet_domains:short": {
+    "status": "UPLOADED",
+    "episode": "t_magnet_domains",
+    "kind": "short",
+    "video_id": "bHsOQKuMIq8",
+    "privacy": "public",
+    "url": "https://youtu.be/bHsOQKuMIq8",
+    "channel_id": "UCPuF9N6npxcGVcYZUfb4e4w",
+    "path": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_magnet_domains/t_magnet_domains_1080x1920.mp4",
+    "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_magnet_domains/t_magnet_domains_1080x1920.qc.json",
+    "attempt": 1,
+    "started": 1796713299.7859569
   }
 }
