@@ -252,5 +252,18 @@
     "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/t_long_sound_short.qc.json",
     "attempt": 1,
     "started": 1796871283.8663487
+  },
+  "t_photosynthesis:short": {
+    "status": "UPLOADED",
+    "episode": "t_photosynthesis",
+    "kind": "short",
+    "video_id": "x0DkytV_ZbM",
+    "privacy": "public",
+    "url": "https://youtu.be/x0DkytV_ZbM",
+    "channel_id": "UCPuF9N6npxcGVcYZUfb4e4w",
+    "path": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_photosynthesis/t_photosynthesis_1080x1920.mp4",
+    "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_photosynthesis/t_photosynthesis_1080x1920.qc.json",
+    "attempt": 1,
+    "started": 1796893562.6396272
   }
 }
