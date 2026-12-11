@@ -291,5 +291,18 @@
     "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/t_long_atoms_short.qc.json",
     "attempt": 1,
     "started": 1796967469.2934062
+  },
+  "t_rocket_push:short": {
+    "status": "UPLOADED",
+    "episode": "t_rocket_push",
+    "kind": "short",
+    "video_id": "4DlWFnnx984",
+    "privacy": "public",
+    "url": "https://youtu.be/4DlWFnnx984",
+    "channel_id": "UCPuF9N6npxcGVcYZUfb4e4w",
+    "path": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_rocket_push/t_rocket_push_1080x1920.mp4",
+    "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_rocket_push/t_rocket_push_1080x1920.qc.json",
+    "attempt": 1,
+    "started": 1796985755.1804519
   }
 }
