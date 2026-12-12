@@ -330,5 +330,18 @@
     "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/t_long_flight_short.qc.json",
     "attempt": 1,
     "started": 1797053656.510263
+  },
+  "t_internet_packets:short": {
+    "status": "UPLOADED",
+    "episode": "t_internet_packets",
+    "kind": "short",
+    "video_id": "VB-85HYRlNs",
+    "privacy": "public",
+    "url": "https://youtu.be/VB-85HYRlNs",
+    "channel_id": "UCPuF9N6npxcGVcYZUfb4e4w",
+    "path": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_internet_packets/t_internet_packets_1080x1920.mp4",
+    "qc": "/home/runner/work/gogo-smart-kids/gogo-smart-kids/out/daily/t_internet_packets/t_internet_packets_1080x1920.qc.json",
+    "attempt": 1,
+    "started": 1797072664.9251697
   }
 }
